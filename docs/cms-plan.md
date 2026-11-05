@@ -441,7 +441,7 @@ Odhaczać przy migracji. Lista z przeglądu komponentów, stron i wysp.
 Poza zakresem CMS, do odnotowania: brak `/favicon.ico`; domena
 `https://herev.com` wpisana na sztywno w stronach network (alternates,
 JSON-LD); komponenty nigdzie nieużywane: `TrustBand`, `StickyMobileCta`,
-`AnchorNav`, `SpecTable`.
+`AnchorNav`, `SpecTable` (usunięte 2026-11-05, T3 — bramka `knip`).
 
 ## Limity planu Free
 

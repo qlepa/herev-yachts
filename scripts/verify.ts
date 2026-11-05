@@ -11,6 +11,7 @@ const steps: Array<{ label: string; command: string; env?: NodeJS.ProcessEnv }> 
   { label: 'unit tests', command: 'pnpm test:unit' },
   { label: 'production build', command: 'pnpm build', env: { SANITY_PREVIEW: 'false' } },
   { label: 'dist tests', command: 'pnpm test:dist' },
+  { label: 'knip (dead code, unused deps)', command: 'pnpm knip --no-progress' },
 ];
 
 for (const step of steps) {

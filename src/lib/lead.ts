@@ -7,7 +7,6 @@ import { z } from 'astro/zod';
 export const LEAD_SOURCES = ['home', 'services', 'brand', 'yacht', 'stock', 'compare'] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
-export const UTM_KEYS = ['source', 'medium', 'campaign'] as const;
 /** sessionStorage key written by the inline script in `Layout.astro`. */
 export const UTM_STORAGE_KEY = 'herev-utm';
 

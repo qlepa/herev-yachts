@@ -314,7 +314,7 @@ przed deployem produkcji — do włączenia w ustawieniach repo.
   zielona; pracuje z `pnpm test:unit --watch` przy logice.
 - Przed każdym commitem: `pnpm typecheck && pnpm test:unit`; przed push:
   `pnpm verify` (= `typecheck` + `build` z `SANITY_PREVIEW=false` +
-  `test:dist` + `test:unit`). Hooki to przypomnienie, CI to bramka.
+  `test:dist` + `test:unit` + `knip`). Hooki to przypomnienie, CI to bramka.
 - Lokalny `.env` ma `SANITY_PREVIEW=true` — `pnpm verify` wymusza `false`
   przez skrypt, nie polega na pamięci agenta.
 - Bugfix = test odtwarzający defekt w tym samym commicie co fix (już w
@@ -411,7 +411,7 @@ zależności)
       w worktree pod `tmp/`, diff)
 - [x] pokrycie: `pnpm test:coverage`, próg 80 % linii na `src/lib/server/**`
       (stan: 94,8 %)
-- [x] `knip.json` (wejścia: testy i skrypty). Baseline do sprzątnięcia
+- [x] `knip.json` (od T3 `knip.jsonc`; wejścia: testy i skrypty). Baseline do sprzątnięcia
       osobno: 5 nieużywanych plików (`visual-editing.ts`, `SpecTable`,
       `TrustBand`, `StickyMobileCta`, `AnchorNav`), `tslib`,
       `@fontsource/ibm-plex-mono`; `tailwindcss` to fałszywy alarm (import
@@ -445,7 +445,10 @@ zależności)
 - [x] `docs/launch-checklist.md`: `HEALTH_KEY` (Vercel + GitHub),
       `HEALTH_URLS`, `PUBLIC_MAPBOX_TOKEN` dla nightly, Checkly po starcie,
       nightly poza ochroną gałęzi; znaleziska z pierwszego przebiegu
-- [x] Q5: `knip` jako bramka (CI + `pnpm verify`) — osobny commit
+- [x] Q5: `knip` jako bramka (CI + `pnpm verify`) — osobny commit. Usunięte
+      `SpecTable`, `TrustBand`, `StickyMobileCta`, `AnchorNav` i eksporty
+      `DEFAULT_LOCALE`, `UTM_KEYS`; fałszywe alarmy opisane w `knip.jsonc`
+      (`visual-editing.ts`, zależności z CSS, `tslib` z commita 7b8e9d2)
 
 **PR T4 — przeglądarka i wydajność**
 - [ ] Playwright + axe, ~12 scenariuszy z §3 L4, mock `/api/lead`; B7

@@ -64,7 +64,7 @@ docs/             backlog, contracts, testing-strategy, design-handoff/
 ## NEVER
 
 - Never commit/push without `pnpm verify` passing locally (typecheck +
-  unit + production build + dist tests)
+  unit + production build + dist tests + knip)
 - Never import from `src/lib/server/` into components, islands, or
   anything that ends up in the client bundle
 - Never add `client:*` without justification in the PR description;
@@ -125,7 +125,7 @@ new invariants). In short:
   built HTML (SEO, i18n, business rules). `pnpm test:content`: live Sanity
   content health, nightly only.
 - `pnpm verify` = typecheck + unit + production build (`SANITY_PREVIEW=false`
-  forced) + dist tests. Runs on `git push` (`.githooks/`, installed by
+  forced) + dist tests + knip. Runs on `git push` (`.githooks/`, installed by
   `pnpm install`). `pnpm vitest run --changed HEAD` runs on commit.
 - Bugfix = reproducing test first, same commit as the fix. Integrations are
   faked with `src/test/fakeFetch.ts` (fixtures of real responses), never
@@ -155,7 +155,7 @@ pnpm test:watch        # unit project in watch mode while coding
 pnpm test:dist         # invariants of dist/ — after pnpm build
 pnpm test:coverage     # unit + coverage threshold on src/lib/server (CI)
 pnpm test:content      # live Sanity content health (nightly; needs the read token)
-pnpm verify            # typecheck + unit + production build + dist (pre-push gate)
+pnpm verify            # typecheck + unit + production build + dist + knip (pre-push gate)
 pnpm compare:master    # migrations: HTML of master vs working tree (two builds)
-pnpm knip              # dead code / unused deps (warning in CI)
+pnpm knip              # dead code / unused deps (gate in CI and verify)
 ```

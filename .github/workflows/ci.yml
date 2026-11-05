@@ -49,10 +49,9 @@ jobs:
       - name: Build contract (dist tests)
         run: pnpm test:dist
 
-      # Dead code / unused dependencies — a warning until the baseline is clean.
+      # Dead code / unused dependencies (false positives are documented in knip.jsonc).
       - name: Knip
         run: pnpm knip --no-progress
-        continue-on-error: true
 
       - name: Coverage report
         if: always()

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/test/**/*.ts",
+    "scripts/*.ts",
+    "scripts/ui-strings/*.ts",
+    "scripts/yachts24/*.ts",
+    // Injected as a string by src/cms/integration.ts (injectScript).
+    "src/cms/visual-editing.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx,astro}", "scripts/**/*.ts"],
+  "ignoreExportsUsedInFile": true,
+  "ignoreDependencies": [
+    // @import-ed from src/styles/global.css — knip does not follow CSS.
+    "tailwindcss",
+    "@fontsource/ibm-plex-mono",
+    // Pinned on purpose: rxjs (via Sanity Studio) resolves it under pnpm on Vercel (commit 7b8e9d2).
+    "tslib"
+  ]
+}
