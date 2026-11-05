@@ -57,7 +57,8 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
       (1200 × 630), profile social, telefon (jeśli ma być na stronie),
       właściwy e-mail kontaktowy
 - [ ] Odbiorcy leadów: prawdziwe adresy wpisane (dokument jest pod
-      `private.notificationRecipients` od kroku 9.2 — niewidoczny bez tokena)
+      `private.notificationRecipients` od kroku 9.2 — niewidoczny bez tokena).
+      2026-11-05 lista jest pusta — `/api/health` (check `recipients`) to pokazuje
 - [ ] Usunięte treści testowe (posty testowe, przykładowe dokumenty)
 
 ## 4. Klucze i integracje
@@ -77,9 +78,22 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
       w danym momencie)
 - [ ] CI (`.github/workflows/ci.yml`): dodać GitHub Secrets
       `PUBLIC_SANITY_PROJECT_ID` i `PUBLIC_SANITY_DATASET`, potem usunąć
-      fallback `|| '…'` z `env:` joba
+      fallback `|| '…'` z `env:` joba (też w `nightly.yml`)
 - [ ] GitHub → Settings → Branches: ochrona `master` wymagająca joba `ci`
-      (Vercel buduje bez testów; to jedyna bramka przed produkcją)
+      (Vercel buduje bez testów; to jedyna bramka przed produkcją).
+      `nightly.yml` nie jest bramką — nie dodawać go do wymaganych
+- [ ] `/api/health`: losowy `HEALTH_KEY` (`openssl rand -hex 32`) na
+      Vercelu (`herev-yachts`, Production) i ten sam jako GitHub Secret
+      `HEALTH_KEY`; bez niego endpoint odpowiada 404, a nightly pomija
+      health z ostrzeżeniem. Sprawdzenie:
+      `curl -H "x-health-key: …" https://herev.com/api/health` → 200,
+      wszystkie `ok: true`. Po przejściu na domenę: zmienna repo
+      `HEALTH_URLS` = `https://herev.com` (plus `https://cms.herev.com`,
+      jeśli CMS dostanie ten sam komplet zmiennych)
+- [ ] GitHub Secret `PUBLIC_MAPBOX_TOKEN` dla `nightly.yml` (build na żywej
+      treści z mapą; bez niego nightly buduje stronę bez mapy)
+- [ ] Nightly zielony przez kilka dni z rzędu przed otwarciem indeksowania
+      (Actions → Nightly; awaria = issue z etykietą `nightly`)
 - [ ] Skan historii gita na sekrety (np. `gitleaks detect`) — przed
       udostępnieniem repo komukolwiek
 - [ ] Mapbox: token `pk.` z ograniczeniem URL tylko do `https://herev.com`
@@ -117,6 +131,18 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
       albo świadomie pominięte
 - [ ] Linki w treści postów do yachts24.eu, które nie są postami (strony
       usług, formularze) — sprawdzone i podmienione na Herev albo usunięte
+- [ ] Martwe linki zewnętrzne w postach (znalezione przez `lychee`
+      2026-11-05; nightly pokazuje aktualną listę):
+      `exampleyachtregistration.com` (online-yacht-registration-guide-…),
+      `boatregistration.net` (understand-yacht-registration-requirements),
+      `offshoreyachtregistration.com` (unlock-benefits-of-offshore-…),
+      `planet.at` (world-cup-2026-special-…),
+      `yachts24.eu/blog/hashtags/1031` (yacht-of-the-month-afra)
+- [ ] Dwa posty z identycznym opisem meta (test `content` 2026-11-05):
+      `en/exploring-the-rich-tradition-of-polish-boat-building`
+      i `en/the-history-of-polish-boat-building` — prawdopodobnie ten sam
+      tekst dwa razy; jeden usunąć albo przepisać opis (nightly czerwony
+      do czasu poprawki)
 
 - [ ] `public/700 SKY-…/` (zdjęcia + PDF klienta, publicznie dostępne) —
       usunięte albo przeniesione do CMS (decyzja w `docs/cms-plan.md`)
@@ -140,4 +166,8 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
 ## 6. Po starcie
 
 - [ ] Search Console: raport indeksowania po kilku dniach
+- [ ] Monitoring co 10 min: Checkly Hobby (darmowy) — check API
+      `GET https://herev.com/api/health` z nagłówkiem `x-health-key`,
+      asercje: status 200 i `json.ok == true`, alert e-mail. Nightly
+      w Actions zostaje (łapie też awarie niekrytyczne i treść)
 - [ ] Baseline cytowań AI (`docs/agency_handover.md`) — powtórka po 3 mies.

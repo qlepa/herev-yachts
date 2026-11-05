@@ -5,8 +5,9 @@ jest trackerem: sekcja „Plan wdrożenia” ma odhaczane zadania, sekcja
 „Macierz: co zmieniasz → co testujesz” obowiązuje każdego agenta (link
 z `CLAUDE.md`), „Dziennik testów” zbiera nowe niezmienniki.
 
-**Stan:** T1 zrobione (2026-10-27, na masterze). T2 zrobione (2026-10-30).
-Następny: T3 (zdrowie integracji: `/api/health`, nightly, projekt `content`).
+**Stan:** T1 zrobione (2026-10-27, na masterze). T2 zrobione (2026-10-30,
+na masterze 2026-11-05). T3 zrobione (2026-11-05). Następny: T4
+(Playwright + axe, Lighthouse CI).
 
 ## 1. Po co i przed czym
 
@@ -416,12 +417,35 @@ zależności)
       `@fontsource/ibm-plex-mono`; `tailwindcss` to fałszywy alarm (import
       z CSS)
 
-**PR T3 — zdrowie integracji**
-- [ ] `src/lib/server/health/` + `/api/health` + testy
-- [ ] `nightly.yml`: health, build na żywej treści, projekt `content`,
-      `lychee` z siecią
-- [ ] `docs/launch-checklist.md`: Checkly / ochrona gałęzi / `HEALTH_KEY`
-      na Vercelu
+**PR T3 — zdrowie integracji** ✅ 2026-11-05 (zero nowych zależności npm)
+- [x] `src/lib/server/health/` (`checks.ts` = probe'y z `fetchFn`,
+      `run.ts` = równolegle, timeout 8 s, wyjątek = nieudany check,
+      `isAuthorized` w stałym czasie) + `src/pages/api/health.ts` + testy
+      (`health/*.test.ts`, `src/test/api/health.test.ts`). Checki:
+      `env`, `sanity` (siteSettings, homePage, uiStrings × 4), `pipedrive`,
+      `resend` (klucz + domena nadawcy z `LEAD_FROM_EMAIL`), `turnstile`
+      (testowe sekrety Cloudflare = błąd) — krytyczne, 503; `recipients`,
+      `pipedriveFields` (pola kontraktu + opcje `Dealer` =
+      `pipedriveOptionLabel` każdego dealera), `mapbox` (Referer = origin
+      strony) — niekrytyczne, 200 z `ok: false`. Test okablowania pilnuje,
+      że każda zmienna z `.env.example` (poza flagami) jest w `env` i że
+      odpowiedź nie zawiera żadnego sekretu
+- [x] projekt `content` (`src/test/content/sanity.test.ts`): uiStrings
+      i homePage kompletne w 4 językach, siteSettings, posty (locale, slug
+      unikalny w języku, `translationOf` → istniejący oryginał EN, ≤ 1 post
+      na język w grupie, opis meta niepusty i unikalny w języku). Flagi
+      „świadomie jednojęzyczny” w schemacie posta nie ma — kompletności
+      tłumaczeń test nie sprawdza (do decyzji przy blogu)
+- [x] `nightly.yml` (05:00 UTC + ręcznie): job `health` (`HEALTH_URLS`,
+      pomijany bez sekretu `HEALTH_KEY`), job `content` (projekt `content`
+      → build na żywej treści → `test:dist` → `lychee` po linkach
+      zewnętrznych z cache 1 dzień; wszystkie kroki raportują w jednym
+      przebiegu), job `report` (issue z etykietą `nightly` albo komentarz
+      do otwartego)
+- [x] `docs/launch-checklist.md`: `HEALTH_KEY` (Vercel + GitHub),
+      `HEALTH_URLS`, `PUBLIC_MAPBOX_TOKEN` dla nightly, Checkly po starcie,
+      nightly poza ochroną gałęzi; znaleziska z pierwszego przebiegu
+- [x] Q5: `knip` jako bramka (CI + `pnpm verify`) — osobny commit
 
 **PR T4 — przeglądarka i wydajność**
 - [ ] Playwright + axe, ~12 scenariuszy z §3 L4, mock `/api/lead`; B7
@@ -459,3 +483,6 @@ ESLint/Prettier przy drugim deweloperze.
 | 2026-10-30 | Listingi marek `/{lang}/yachts/{brand}/` miały identyczny `meta description` (sam podtytuł floty). Test: `structure` „unique within a locale”. Fix: prefiks z nazwą marki | T2 |
 | 2026-10-30 | **B11**: `vercel.json` kierował stare URL-e `aurora-42` na `/yachts/chris-craft/aurora-42/`, a wpis ma `brand: galeon` (po publikacji szkicu = 301 na 404). Test: `links` „every vercel.json redirect lands on a built page” (szkic liczy się tylko pod URL-em, który dostanie). Fix: marka w `destination` | T2 |
 | 2026-10-30 | Nie testowane świadomie: obrazy z Sanity w listingu bloga bez `width`/`height` (CLS; `sanityImage.ts`, do decyzji przy blogu), opisy postów z CMS mogą się powtarzać (→ projekt `content`), `public/700 SKY-…/` w buildzie (→ checklist) | T2 |
+| 2026-11-05 | Pierwszy przebieg L6 lokalnie: `/api/health` → Sanity i Mapbox zielone, **lista odbiorców leadów w Sanity pusta** (powiadomienia idą tylko na `LEAD_FALLBACK_EMAIL`). Probe: `recipients` | T3 |
+| 2026-11-05 | Projekt `content`: dwa posty EN z yachts24 mają identyczny opis meta (`exploring-the-rich-tradition-of-polish-boat-building`, `the-history-of-polish-boat-building`) — do poprawy w Studio, nightly czerwony do tego czasu. Test: „meta descriptions are present and unique within a language” | T3 |
+| 2026-11-05 | `lychee`: 3152 unikalne linki zewnętrzne, 5 martwych (wszystkie w postach z yachts24; lista w checkliście §5) | T3 |

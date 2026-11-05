@@ -1,0 +1,140 @@
+# Daily health of what CI on a push cannot see (docs/testing-strategy.md §3 L6):
+# live integrations behind /api/health, content published in Sanity since the
+# last deploy, external links. A failure opens (or comments on) an issue
+# labelled `nightly`; GitHub also e-mails the failed run. Schedules may run
+# late — good enough for "once a day", not for uptime (Checkly after launch).
+name: Nightly
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HEALTH_KEY: ${{ secrets.HEALTH_KEY }}
+      # Space-separated deployments to probe; add the CMS once it carries the
+      # same env (docs/launch-checklist.md §4).
+      HEALTH_URLS: ${{ vars.HEALTH_URLS || 'https://herev-yachts.vercel.app' }}
+    steps:
+      - name: GET /api/health
+        run: |
+          if [ -z "$HEALTH_KEY" ]; then
+            echo "::warning::HEALTH_KEY secret not set — integration health skipped"
+            exit 0
+          fi
+          fail=0
+          for url in $HEALTH_URLS; do
+            code=$(curl -sS -o health.json -w '%{http_code}' --max-time 30 \
+              -H "x-health-key: $HEALTH_KEY" "$url/api/health" || echo 000)
+            echo "### $url/api/health → HTTP $code" >> "$GITHUB_STEP_SUMMARY"
+            if jq -e .checks health.json > /dev/null 2>&1; then
+              jq -r '.checks | to_entries[] | "- \(if .value.ok then "✅" else "❌" end) **\(.key)**\(if .value.critical then "" else " (non-critical)" end): \(.value.detail)"' \
+                health.json >> "$GITHUB_STEP_SUMMARY"
+              # Non-critical checks keep the endpoint at 200 but still need a human.
+              jq -e '[.checks[].ok] | all' health.json > /dev/null || fail=1
+            else
+              fail=1
+            fi
+            [ "$code" = 200 ] || fail=1
+          done
+          exit $fail
+
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SANITY_PREVIEW: 'false'
+      PUBLIC_SANITY_PROJECT_ID: ${{ secrets.PUBLIC_SANITY_PROJECT_ID || '9djarxf8' }}
+      PUBLIC_SANITY_DATASET: ${{ secrets.PUBLIC_SANITY_DATASET || 'production' }}
+      SANITY_API_READ_TOKEN: ${{ secrets.SANITY_API_READ_TOKEN }}
+      PUBLIC_MAPBOX_TOKEN: ${{ secrets.PUBLIC_MAPBOX_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Every step runs even if an earlier one failed, so one night reports
+      # every problem at once.
+      - name: Content health (live Sanity)
+        id: content
+        run: pnpm test:content
+        continue-on-error: true
+
+      - name: Build on live content
+        id: build
+        run: pnpm build
+        continue-on-error: true
+
+      - name: Build contract (dist tests)
+        id: dist
+        if: steps.build.outcome == 'success'
+        run: pnpm test:dist
+        continue-on-error: true
+
+      - name: Restore link-check cache
+        if: steps.build.outcome == 'success'
+        uses: actions/cache@v4
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.run_id }}
+          restore-keys: lychee-
+
+      # External links only: internal ones are checked by test:dist, which
+      # knows the vercel.json redirects; herev.com is not live yet.
+      - name: External links
+        id: links
+        if: steps.build.outcome == 'success'
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --cache --max-cache-age 1d
+            --scheme https --scheme http
+            --root-dir ${{ github.workspace }}/dist/client
+            --exclude '^https?://([a-z]+\.)?herev\.com'
+            --accept '200..=299,429'
+            --max-concurrency 16 --timeout 20
+            'dist/client/**/*.html'
+          fail: false
+
+      - name: Verdict
+        run: |
+          echo "content=${{ steps.content.outcome }} build=${{ steps.build.outcome }} dist=${{ steps.dist.outcome }} links=${{ steps.links.outputs.exit_code }}"
+          [ "${{ steps.content.outcome }}" = success ] && [ "${{ steps.build.outcome }}" = success ] \
+            && [ "${{ steps.dist.outcome }}" = success ] && [ "${{ steps.links.outputs.exit_code }}" = 0 ]
+
+  report:
+    needs: [health, content]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open or update the nightly issue
+        run: |
+          gh label create nightly --color B60205 --description "Nightly health check" --force
+          issue=$(gh issue list --state open --label nightly --json number --jq '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "Failed again on $(date -u +%F): $RUN_URL"
+          else
+            gh issue create --label nightly --title "Nightly health check failed" \
+              --body "Run: $RUN_URL — the job summary lists the failing checks. Close this issue once the nightly is green."
+          fi
