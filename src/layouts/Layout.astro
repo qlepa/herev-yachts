@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
 import interUrl    from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import { buildAlternates } from '../lib/i18n';
+import { buildAlternates, LOCALES, type Locale } from '../lib/i18n';
+import ConsentBanner from '../components/ConsentBanner.astro';
 
 interface Props {
   title?: string;
@@ -51,6 +52,10 @@ const siteOrigin = Astro.site?.origin ?? 'https://herev.com';
 // Indexing gate: set PUBLIC_INDEXING_ENABLED=true in Vercel env vars at launch.
 const indexingEnabled = import.meta.env.PUBLIC_INDEXING_ENABLED === 'true';
 const shouldNoindex = noindex || !indexingEnabled;
+
+// GA4 (Consent Mode v2): unset = no analytics and no consent banner.
+const gaId = import.meta.env.PUBLIC_GA4_ID as string | undefined;
+const consentLang = (LOCALES as readonly string[]).includes(lang) ? (lang as Locale) : undefined;
 
 const canonicalUrl = Astro.url.href;
 const settings = Astro.locals.siteSettings;
@@ -181,9 +186,19 @@ const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': ldGr
         if (any) sessionStorage.setItem('herev-utm', JSON.stringify(u));
       } catch (e) {}
     </script>
+    {gaId && (
+      <script is:inline>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+        });
+      </script>
+    )}
     <slot name="head" />
   </head>
   <body>
     <slot />
+    {gaId && consentLang && <ConsentBanner lang={consentLang} measurementId={gaId} />}
   </body>
 </html>

@@ -8,6 +8,7 @@ import {
   type LeadInput,
   type LeadSource,
 } from '../lib/lead';
+import { trackEvent } from '../lib/consent';
 
 /**
  * Enquiry form (Step 5). Replaces the visual-only <form> inside LeadModule
@@ -215,6 +216,7 @@ export default function LeadForm({
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus('done');
+      trackEvent('generate_lead', { lead_source: context.source, brand: context.brand });
     } catch {
       setStatus('error');
       if (widgetId.current && window.turnstile) {

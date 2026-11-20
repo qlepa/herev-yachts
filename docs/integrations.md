@@ -90,7 +90,7 @@ Status: **✅ Zainstalowane** | **⏳ Do potwierdzenia z klientem**
 
 | Narzędzie | Status | Plusy | Minusy |
 |-----------|--------|-------|--------|
-| **GA4** | ⏳ Do potwierdzenia | Standard, bezpłatny, integracja z Google Ads | Wymaga Consent Mode v2, GDPR skomplikowany |
+| **GA4** | ✅ Wdrożone 2026-11-20 (Consent Mode v2 basic, `PUBLIC_GA4_ID`) — `docs/demo-decisions.md` P1 | Standard, bezpłatny, integracja z Google Ads | Wymaga Consent Mode v2, GDPR skomplikowany |
 | Plausible | Alternatywa | Privacy-first, cookieless, EU-hosted, prosty | Płatny (~9€/mies.), mniej danych |
 | Umami | Alternatywa | Open source, self-hosted | Wymaga serwera |
 
@@ -100,6 +100,7 @@ Status: **✅ Zainstalowane** | **⏳ Do potwierdzenia z klientem**
 
 | Narzędzie | Status | Plusy | Minusy |
 |-----------|--------|-------|--------|
-| **vanilla-cookieconsent** | ⏳ Do potwierdzenia | Open source, 6KB, pełna kontrola nad designem, Consent Mode v2, 5 języków | Konfiguracja ręczna |
+| Własny baner (`ConsentBanner.astro`) | ✅ Wdrożone 2026-11-20 — `docs/demo-decisions.md` P2 |
+| vanilla-cookieconsent | Odrzucone (zbędna zależność przy jednej kategorii) | Open source, 6KB, pełna kontrola nad designem, Consent Mode v2, 5 języków | Konfiguracja ręczna |
 | Cookiebot | Alternatywa | Automatyczna klasyfikacja cookies, zero kodu | 5–15€/mies., obcy skrypt, ograniczony design |
 | CookieYes | Alternatywa | Podobny do Cookiebot, tańszy | Jak wyżej |

@@ -111,8 +111,12 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
       potwierdzenie do leada nie wychodzi (`onboarding@resend.dev` wysyła
       tylko na adres właściciela konta); po weryfikacji testowy lead z
       obcym adresem i sprawdzenie, że potwierdzenie dotarło w 4 językach
+- [ ] GA4: usługa w koncie Google klienta, `PUBLIC_GA4_ID` (G-…) na Vercelu
+      tylko w `herev-yachts`, Production (w `herev-cms` nie — podgląd nie
+      powinien zawyżać statystyk); w GA4 zdarzenie `generate_lead` oznaczone
+      jako kluczowe
 - [ ] GA4 + Consent Mode v2: zero żądań do Google przed zgodą (DevTools →
-      Network)
+      Network); po „Akceptuję” dane widoczne w GA4 → Realtime
 
 ## 5. Treść i jakość
 

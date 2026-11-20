@@ -1,0 +1,85 @@
+---
+/**
+ * Cookie consent banner (GA4, Consent Mode v2 basic). Rendered by Layout only
+ * when PUBLIC_GA4_ID is set — without analytics there is nothing to consent to.
+ * Hidden by default; the script shows it when no choice is stored, and any
+ * `[data-consent-open]` element (footer link) reopens it. No JS = no banner
+ * and no analytics. Logic: src/lib/consent.ts.
+ */
+import type { Locale } from '../lib/i18n';
+import { consentStrings } from '../lib/consent';
+
+interface Props {
+  lang: Locale;
+  measurementId: string;
+}
+
+const { lang, measurementId } = Astro.props;
+const t = consentStrings[lang];
+---
+
+<section
+  id="consent-banner"
+  data-measurement-id={measurementId}
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="consent-heading"
+  aria-describedby="consent-body"
+  hidden
+  class="fixed inset-x-4 bottom-4 z-50 md:left-auto md:right-6 md:bottom-6 md:max-w-[440px] bg-ink text-white rounded-soft shadow-panel border border-[var(--color-line-on-ink)] p-6"
+>
+  <p class="font-mono text-micro tracking-label uppercase text-gilt mb-3">{t.label}</p>
+  <h2 id="consent-heading" class="font-display text-title leading-tight mb-2">{t.heading}</h2>
+  <p id="consent-body" class="text-sm leading-relaxed text-[var(--color-paper-72)] mb-5">{t.body}</p>
+  <div class="grid grid-cols-2 gap-3">
+    <button
+      type="button"
+      data-consent="reject"
+      class="px-4 py-3 rounded-soft border border-white/40 bg-white/10 text-white font-body font-semibold text-sm hover:bg-white/20 transition-colors cursor-pointer"
+    >
+      {t.reject}
+    </button>
+    <button
+      type="button"
+      data-consent="accept"
+      class="px-4 py-3 rounded-soft bg-gilt text-ink font-body font-semibold text-sm hover:bg-[#b8923d] transition-colors cursor-pointer"
+    >
+      {t.accept}
+    </button>
+  </div>
+</section>
+
+<script>
+  import { loadAnalytics, readConsent, revokeAnalytics, saveConsent } from '../lib/consent';
+
+  const banner = document.getElementById('consent-banner');
+  const id = banner?.dataset.measurementId;
+  if (banner && id) {
+    const choice = readConsent();
+    if (choice?.analytics) loadAnalytics(id);
+    if (!choice) banner.hidden = false;
+
+    banner.addEventListener('click', (e) => {
+      const action = (e.target as HTMLElement).closest<HTMLElement>('[data-consent]')?.dataset.consent;
+      if (!action) return;
+      const had = readConsent()?.analytics === true;
+      const accepted = action === 'accept';
+      saveConsent(accepted);
+      if (accepted) loadAnalytics(id);
+      else if (had) {
+        revokeAnalytics();
+        // gtag.js is already running on this page; a reload stops it.
+        location.reload();
+        return;
+      }
+      banner.hidden = true;
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!(e.target as HTMLElement).closest('[data-consent-open]')) return;
+      e.preventDefault();
+      banner.hidden = false;
+      banner.querySelector<HTMLButtonElement>('[data-consent="accept"]')?.focus();
+    });
+  }
+</script>

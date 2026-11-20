@@ -141,6 +141,9 @@ schema.org (Product/Offer, Organization, BreadcrumbList,
 LocalBusiness), OG images, GA4 + baner zgód w 5 językach (Consent
 Mode v2, zero beaconów przed zgodą).
 
+✅ GA4 + baner zgód (4 języki) — 2026-11-20; decyzje P1–P5
+w `docs/demo-decisions.md`.
+
 ## Krok 8 — hardening + seed demo
 
 Edge case'y /api/lead, Lighthouse >= 95 mobile, test formularza

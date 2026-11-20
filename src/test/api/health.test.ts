@@ -29,7 +29,8 @@ const SECRETS: Record<string, string> = {
   LEAD_FALLBACK_EMAIL: 'fallback@herev.com',
 };
 /** Flags that are legitimately unset in production. */
-const OPTIONAL = new Set(['SANITY_PREVIEW', 'PUBLIC_INDEXING_ENABLED', 'HEALTH_KEY']);
+// PUBLIC_GA4_ID: unset = no analytics and no banner, the site works fully (docs/demo-decisions.md P5).
+const OPTIONAL = new Set(['SANITY_PREVIEW', 'PUBLIC_INDEXING_ENABLED', 'HEALTH_KEY', 'PUBLIC_GA4_ID']);
 
 function get(headers: Record<string, string> = { 'x-health-key': SECRETS.HEALTH_KEY }) {
   const request = new Request('https://herev.com/api/health', { headers });

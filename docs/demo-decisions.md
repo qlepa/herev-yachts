@@ -1,0 +1,14 @@
+# Decyzje do przeglądu z klientem
+
+Od 2026-11-20 pracujemy „najpierw dopieszczamy, potem klient zgłasza
+poprawki”: decyzje produktowe podejmujemy sami, a każdą zapisujemy tutaj,
+żeby na pokazie dało się je przejść punkt po punkcie. Kolumna „Jak zmienić”
+mówi, ile kosztuje odwrócenie decyzji.
+
+| # | Data | Obszar | Decyzja | Dlaczego | Jak zmienić |
+|---|---|---|---|---|---|
+| P1 | 2026-11-20 | Analityka | GA4 z Consent Mode v2 w wariancie „basic”: skrypt Google ładuje się dopiero po zgodzie, przed nią zero żądań do Google | Najprostsza zgodność z RODO/ePrivacy; „advanced” (pingi bez cookies przed zgodą) bywa kwestionowany przez UODO i CNIL | Wariant advanced = kilka linii w `src/lib/consent.ts` |
+| P2 | 2026-11-20 | Zgody | Własny baner (bez Cookiebota i bez `vanilla-cookieconsent`), jedna kategoria opcjonalna: analityka. „Odrzucam” i „Akceptuję” równie widoczne | Strona nie ma reklam ani pikseli marketingowych — nie ma czego więcej zgadzać; zero nowych zależności i pełna kontrola nad wyglądem | Kategoria „marketing” dochodzi razem z pierwszym pikselem (Google Ads, Meta) |
+| P3 | 2026-11-20 | Zgody | Wybór zapisany w `localStorage` (bez własnego cookie), z datą decyzji; link „Ustawienia cookies” w stopce otwiera baner ponownie, cofnięcie zgody usuwa cookies `_ga` | Wymóg łatwego wycofania zgody (art. 7 ust. 3 RODO) | — |
+| P4 | 2026-11-20 | Analityka | Wysłany formularz = zdarzenie GA4 `generate_lead` (źródło formularza, marka), tylko przy zgodzie | Podstawowa konwersja lead-genu; gotowe pod import do Google Ads | Nazwy parametrów w `LeadForm.tsx` |
+| P5 | 2026-11-20 | Zgody | Bez `PUBLIC_GA4_ID` nie ma ani analityki, ani banera | Bez opcjonalnych cookies baner jest zbędny (Turnstile i mapa są niezbędne do działania) | — |

@@ -187,3 +187,19 @@ describe('brand pages', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('consent (Consent Mode v2)', () => {
+  test('no page loads anything from Google before consent — gtag.js is injected by the banner script only', () => {
+    const GOOGLE = /googletagmanager\.com|google-analytics\.com|doubleclick\.net/;
+    const bad: string[] = [];
+    for (const p of pages()) {
+      for (const el of p.dom.querySelectorAll('script[src], link[href], img[src], iframe[src]')) {
+        const url = el.getAttribute('src') ?? el.getAttribute('href') ?? '';
+        if (GOOGLE.test(url)) bad.push(`${p.route}: <${el.tagName.toLowerCase()}> ${url}`);
+      }
+      const defaults = p.dom.querySelectorAll('script:not([src])').find((s) => s.text.includes("'consent', 'default'"));
+      if (defaults && !/analytics_storage: 'denied'/.test(defaults.text)) bad.push(`${p.route}: consent default is not denied`);
+    }
+    expect(bad).toEqual([]);
+  });
+});
