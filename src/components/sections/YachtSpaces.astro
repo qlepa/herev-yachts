@@ -39,7 +39,8 @@ const css = spaces
 
       <SectionLabel text={eyebrow} class="mb-6" />
 
-      <div class="flex overflow-x-auto border-b border-[var(--color-line)] mb-10" role="tablist">
+      <!-- Zero-JS switcher built from radio buttons, so it is announced as a radio group (not ARIA tabs). -->
+      <div class="flex overflow-x-auto border-b border-[var(--color-line)] mb-10" role="radiogroup" aria-label={eyebrow}>
         {spaces.map((s, i) => (
           <Fragment>
             <input type="radio" name="space" id={`space-${i}`} checked={i === 0} class="sr-only" />

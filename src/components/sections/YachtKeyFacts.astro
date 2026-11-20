@@ -36,16 +36,17 @@ const icons: Record<FactIcon, string> = {
               i < facts.length - 1 && 'md:border-r md:border-[rgba(236,239,238,.14)]',
             ]}
           >
-            <svg
-              width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-gilt"
-              aria-hidden="true"
-              set:html={icons[f.icon]}
-            />
-            <div>
-              <dd class="font-display text-[1.875rem] text-white leading-none" style="font-weight: 400;">{f.value}</dd>
-              <dt class="font-mono text-[10px] tracking-[.24em] uppercase text-[rgba(236,239,238,.6)] mt-2">{f.label}</dt>
-            </div>
+            <!-- Valid <dl>: dt before dd in the source; CSS order shows icon, value, then label. -->
+            <dt class="contents">
+              <svg
+                width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-gilt order-1"
+                aria-hidden="true"
+                set:html={icons[f.icon]}
+              />
+              <span class="order-3 -mt-1.5 font-mono text-[10px] tracking-[.24em] uppercase text-[rgba(236,239,238,.6)]">{f.label}</span>
+            </dt>
+            <dd class="order-2 font-display text-[1.875rem] text-white leading-none" style="font-weight: 400;">{f.value}</dd>
           </div>
         ))}
       </dl>

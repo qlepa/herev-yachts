@@ -337,6 +337,7 @@ export default function LeadForm({
             <input
               type="text"
               name="model"
+              aria-label={strings.model}
               value={context.model ?? ''}
               readOnly
               className="w-full bg-transparent border-b border-[rgba(236,239,238,.18)] text-[rgba(236,239,238,.6)] py-3 px-0 text-[14px] font-mono focus:outline-none"
