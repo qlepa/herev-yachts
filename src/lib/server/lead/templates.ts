@@ -204,6 +204,8 @@ interface ConfirmationCopy {
   /** Compare variant: label of the link back to the comparison. */
   comparisonLink: string;
   promise: string;
+  /** Replaces `promise` for a buyer's guide request. */
+  guidePromise: string;
   yourMessage: string;
   closing: string;
   signature: string;
@@ -219,6 +221,7 @@ const COPY: Record<Lead['lang'], ConfirmationCopy> = {
     about: 'Thank you for your interest in',
     comparisonLink: 'Your comparison',
     promise: 'An advisor will come back to you within one working day to arrange the next step.',
+    guidePromise: 'An advisor will send you the guide by e-mail within one working day — and will gladly answer any questions it raises.',
     yourMessage: 'Your message',
     closing: 'Kind regards,',
     signature: 'The Herev team',
@@ -232,6 +235,7 @@ const COPY: Record<Lead['lang'], ConfirmationCopy> = {
     about: 'Dziękujemy za zainteresowanie:',
     comparisonLink: 'Twoje porównanie',
     promise: 'Doradca odezwie się w ciągu jednego dnia roboczego, aby ustalić kolejny krok.',
+    guidePromise: 'Doradca prześle Ci poradnik e-mailem w ciągu jednego dnia roboczego — i chętnie odpowie na pytania, które się przy nim pojawią.',
     yourMessage: 'Twoja wiadomość',
     closing: 'Z wyrazami szacunku,',
     signature: 'Zespół Herev',
@@ -245,6 +249,7 @@ const COPY: Record<Lead['lang'], ConfirmationCopy> = {
     about: 'Gracias por su interés en',
     comparisonLink: 'Su comparación',
     promise: 'Un asesor se pondrá en contacto con usted en el plazo de un día laborable para acordar el siguiente paso.',
+    guidePromise: 'Un asesor le enviará la guía por correo electrónico en el plazo de un día laborable y responderá con gusto a cualquier pregunta.',
     yourMessage: 'Su mensaje',
     closing: 'Atentamente,',
     signature: 'El equipo de Herev',
@@ -258,6 +263,7 @@ const COPY: Record<Lead['lang'], ConfirmationCopy> = {
     about: 'Grazie per il suo interesse per',
     comparisonLink: 'Il suo confronto',
     promise: 'Un consulente la ricontatterà entro un giorno lavorativo per concordare il passo successivo.',
+    guidePromise: 'Un consulente le invierà la guida via e-mail entro un giorno lavorativo e risponderà volentieri a qualsiasi domanda.',
     yourMessage: 'Il suo messaggio',
     closing: 'Cordiali saluti,',
     signature: 'Il team Herev',
@@ -286,6 +292,7 @@ export function renderConfirmationMail(lead: Lead): RenderedMail {
   const what = lead.model ?? lead.comparedKeys?.join(' · ');
   const intro = copy.intro.replace('{name}', firstName(lead.name));
   const comparisonUrl = comparisonLink(lead);
+  const promise = lead.source === 'guide' ? copy.guidePromise : copy.promise;
 
   const text = [
     intro,
@@ -293,7 +300,7 @@ export function renderConfirmationMail(lead: Lead): RenderedMail {
     copy.heading,
     what ? `${copy.about} ${what}.` : undefined,
     comparisonUrl ? `${copy.comparisonLink}: ${comparisonUrl}` : undefined,
-    copy.promise,
+    promise,
     lead.message ? `\n${copy.yourMessage}:\n${lead.message}` : undefined,
     '',
     copy.closing,
@@ -314,7 +321,7 @@ export function renderConfirmationMail(lead: Lead): RenderedMail {
     comparisonUrl
       ? paragraph(`${escapeHtml(copy.comparisonLink)}: <a href="${escapeHtml(comparisonUrl)}" style="color:${PALETTE.teal};">${escapeHtml(comparisonUrl)}</a>`)
       : '',
-    paragraph(escapeHtml(copy.promise)),
+    paragraph(escapeHtml(promise)),
     lead.message
       ? `${rule()}<p style="margin:0 0 10px 0;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${PALETTE.ink55};">${escapeHtml(copy.yourMessage)}</p>${quote(lead.message)}`
       : '',
@@ -325,6 +332,6 @@ export function renderConfirmationMail(lead: Lead): RenderedMail {
   return {
     subject: copy.subject(what),
     text,
-    html: shell({ preheader: copy.promise, body, footer: escapeHtml(copy.footer) }),
+    html: shell({ preheader: promise, body, footer: escapeHtml(copy.footer) }),
   };
 }

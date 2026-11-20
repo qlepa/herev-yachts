@@ -4,7 +4,8 @@ import { z } from 'astro/zod';
  * Lead payload — one schema for the form island and `/api/lead`
  * (docs/kontrakt-api-lead.md). Isomorphic: no server imports here.
  */
-export const LEAD_SOURCES = ['home', 'services', 'brand', 'yacht', 'stock', 'compare'] as const;
+/** `guide`: the buyer's guide request on the homepage (name + e-mail; an advisor sends the guide). */
+export const LEAD_SOURCES = ['home', 'services', 'brand', 'yacht', 'stock', 'compare', 'guide'] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
 /** sessionStorage key written by the inline script in `Layout.astro`. */

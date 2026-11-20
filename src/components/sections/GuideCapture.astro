@@ -1,43 +1,57 @@
 ---
-import Btn from '../ui/Btn.astro';
+import LeadForm from '../../islands/LeadForm.tsx';
+import type { Locale } from '../../lib/i18n';
+import type { Translations } from '../../lib/i18n-strings';
+import { guideSuccess, leadFormStrings } from '../../lib/lead-strings';
+import { findTextPage } from '../../lib/textPages';
+import { stegaClean } from '@sanity/client/stega';
 
+/**
+ * Buyer's guide request (homepage). A lead with source `guide` through
+ * /api/lead: lands in Pipedrive as "{heading} — {name}", the advisor sends
+ * the guide; the confirmation e-mail says so (docs/demo-decisions.md P10).
+ */
 interface Props {
+  lang: Locale;
+  t: Translations;
   heading: string;
   body: string;
   emailPlaceholder: string;
   ctaLabel: string;
+  fallbackContact: string;
 }
 
-const { heading, body, emailPlaceholder, ctaLabel } = Astro.props;
+const { lang, t, heading, body, emailPlaceholder, ctaLabel, fallbackContact } = Astro.props;
+const strings = {
+  ...leadFormStrings(t, ctaLabel, findTextPage(Astro.locals.textPages, lang, 'privacy')),
+  email: emailPlaceholder,
+  successHeading: guideSuccess[lang].heading,
+  successBody: guideSuccess[lang].body,
+};
 ---
 
-<section class="bg-paper py-section px-gutter">
-  <div class="max-w-[720px] mx-auto text-center">
-    <h2
-      class="font-mono font-bold text-ink uppercase mb-5"
-      style="font-size: clamp(1.1rem, 2.2vw, 1.5rem); letter-spacing: var(--tracking-label);"
-    >
-      {heading}
-    </h2>
-    <p class="text-[var(--color-ink-70)] text-lg leading-relaxed mb-10" style="text-wrap: pretty;">
-      {body}
-    </p>
+<section id="guide" class="bg-ink text-white py-section px-gutter scroll-mt-[72px]">
+  <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-20 items-start">
+    <div>
+      <h2
+        class="font-mono font-bold text-gilt uppercase mb-5"
+        style="font-size: clamp(1.1rem, 2.2vw, 1.5rem); letter-spacing: var(--tracking-label); line-height: 1.5;"
+      >
+        {heading}
+      </h2>
+      <p class="text-[var(--color-paper-72)] text-lg leading-relaxed" style="text-wrap: pretty;">
+        {body}
+      </p>
+    </div>
 
-    <!--
-      Visual only — email delivery of the guide is not wired yet
-      (same status as the enquiry form until the endpoint step).
-    -->
-    <form aria-label="Yacht buyer's guide" novalidate class="flex flex-col sm:flex-row gap-3 justify-center">
-      <input
-        type="email"
-        name="email"
-        placeholder={emailPlaceholder}
-        autocomplete="email"
-        class="w-full sm:max-w-[400px] bg-white border border-[var(--color-line-strong)] rounded-soft text-ink placeholder-[var(--color-ink-55)] px-5 py-[15px] text-sm font-body focus:outline-none focus:border-ink transition-colors"
-      />
-      <Btn variant="ink" type="submit" disabled class="justify-center shrink-0">
-        {ctaLabel}
-      </Btn>
-    </form>
+    <!-- Island: same form and endpoint as every enquiry, guide variant. Below the fold. -->
+    <LeadForm
+      client:visible
+      variant="guide"
+      context={{ lang, source: 'guide', model: stegaClean(heading) }}
+      strings={strings}
+      turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+      fallbackContact={fallbackContact}
+    />
   </div>
 </section>

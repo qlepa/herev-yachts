@@ -94,7 +94,8 @@ describe('enquiry forms', () => {
         return null;
       })();
       if (!want) continue;
-      const found = forms(p);
+      // The homepage also has the buyer's guide form (source `guide`), checked below.
+      const found = forms(p).filter((c) => c.source !== 'guide');
       if (found.length !== 1) {
         bad.push(`${p.route}: ${found.length} forms`);
         continue;
@@ -102,6 +103,16 @@ describe('enquiry forms', () => {
       for (const [k, v] of Object.entries(want)) {
         if (found[0][k as keyof Context] !== v) bad.push(`${p.route}: ${k}=${found[0][k as keyof Context]}, expected ${v}`);
       }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  test("the buyer's guide form is on the homepage only, once per language", () => {
+    const bad: string[] = [];
+    for (const p of pages()) {
+      const n = forms(p).filter((c) => c.source === 'guide').length;
+      const want = /^\/[a-z]{2}\/$/.test(p.route) ? 1 : 0;
+      if (n !== want) bad.push(`${p.route}: ${n} guide forms`);
     }
     expect(bad).toEqual([]);
   });

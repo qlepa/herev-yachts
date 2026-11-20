@@ -34,6 +34,10 @@ describe('leadSchema', () => {
     expect(r.utm).toEqual({ source: undefined, medium: undefined, campaign: undefined });
   });
 
+  test("buyer's guide request: name + e-mail is enough", () => {
+    expect(leadSchema.safeParse({ ...base, source: 'guide', email: 'a@b.co', model: "The yacht buyer's guide" }).success).toBe(true);
+  });
+
   test('compare variant needs 2–3 yachts', () => {
     const ok = { ...base, source: 'compare', email: 'a@b.co', comparedKeys: ['a', 'b'] };
     expect(leadSchema.safeParse(ok).success).toBe(true);

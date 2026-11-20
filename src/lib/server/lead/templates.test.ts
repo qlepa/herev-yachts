@@ -67,6 +67,17 @@ describe('renderConfirmationMail', () => {
     expect(renderConfirmationMail({ ...lead, lang: 'it' }).text).toContain('Gentile Ann,');
   });
 
+  test("buyer's guide request: promises the guide instead of a call, in every language", () => {
+    const guide: Lead = { ...lead, source: 'guide', model: "The yacht buyer's guide", stockKey: undefined, brand: undefined, message: undefined, financing: false };
+    const en = renderConfirmationMail(guide);
+    expect(en.text).toContain('send you the guide');
+    expect(en.html).toContain('send you the guide');
+    expect(en.text).not.toContain('arrange the next step');
+    expect(renderConfirmationMail({ ...guide, lang: 'pl' }).text).toContain('prześle Ci poradnik');
+    expect(renderConfirmationMail({ ...guide, lang: 'es' }).text).toContain('le enviará la guía');
+    expect(renderConfirmationMail({ ...guide, lang: 'it' }).text).toContain('le invierà la guida');
+  });
+
   test('general enquiry without a model: neutral subject, no "about" line, no message block', () => {
     const { subject, text, html } = renderConfirmationMail({ ...lead, model: undefined, message: undefined });
     expect(subject).toBe('We have your enquiry');

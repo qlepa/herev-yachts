@@ -19,6 +19,15 @@ Kolejność obowiązkowa:
 6. Awaria Pipedrive nie gubi leada: minimum mail Resend z pełnym
    payloadem + 200 dla klienta + error log.
 
+Poradnik kupującego (2026-11-20, `docs/demo-decisions.md` P10):
+
+- Formularz „poradnik” na stronie głównej = zwykły lead z `source: 'guide'`
+  (imię + e-mail + zgoda), `model` = nagłówek sekcji poradnika. Bez nowych
+  pól w Pipedrive: tytuł dealu „{nagłówek} — {imię}”, bez dealera (brak marki).
+  Potwierdzenie do leada mówi, że doradca prześle poradnik e-mailem
+  w ciągu dnia roboczego — wysyłka PDF jest ręczna, dopóki poradnik
+  nie istnieje jako plik.
+
 Egzemplarz od ręki (decyzje Tomasza 2026-10-20):
 
 - Lead ze strony egzemplarza (`available-now/[stock]`) niesie

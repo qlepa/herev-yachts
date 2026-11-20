@@ -118,6 +118,9 @@ const networkStats = [
     />
 
     <GuideCapture
+      lang={lang}
+      t={t}
+      fallbackContact={Astro.locals.siteSettings.email}
       heading={home.guide.heading}
       body={home.guide.body}
       emailPlaceholder={home.guide.emailPlaceholder}

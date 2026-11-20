@@ -51,7 +51,8 @@ export interface LeadFormContext {
 }
 
 interface Props {
-  variant: 'compact' | 'yacht';
+  /** `guide`: name + e-mail only (buyer's guide request; the subject comes from `context.model`). */
+  variant: 'compact' | 'yacht' | 'guide';
   context: LeadFormContext;
   strings: LeadFormStrings;
   /** Compact variant: suggestions for the model field. */
@@ -247,6 +248,7 @@ export default function LeadForm({
     ) : null;
 
   const compact = variant === 'compact';
+  const guide = variant === 'guide';
 
   return (
     <form
@@ -256,7 +258,7 @@ export default function LeadForm({
       onFocusCapture={startTurnstile}
       className={compact ? undefined : 'max-w-[640px]'}
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${guide ? 'mb-8' : 'mb-4'}`}>
         <div>
           <input
             type="text"
@@ -298,6 +300,7 @@ export default function LeadForm({
         )}
       </div>
 
+      {!guide && (
       <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${compact ? 'mb-8' : 'mb-4'}`}>
         {compact ? (
           <>
@@ -342,7 +345,9 @@ export default function LeadForm({
         )}
       </div>
 
-      {!compact && (
+      )}
+
+      {!compact && !guide && (
         <div className="mb-6">
           <textarea name="message" placeholder={strings.message} rows={2} className={`${inputBase} resize-none w-full`} />
         </div>
