@@ -115,8 +115,11 @@ end-to-end (deal #2 w Pipedrive, mail powiadomienia). PR 2 (2026-10-27)
   `yachtsPage.compare`) — patrz inwentaryzacja w `docs/cms-plan.md`.
   Na później (decyzja po starcie, wg popytu w wyszukiwarce): statyczne
   strony „A vs B” dla par-rywali.
-- Wdrożyć /api/geo (Vercel geo headers: x-vercel-ip-country) i podpiąć
-  do paska personalizacji na /network + geo-IP country focus na mapie.
+- ~~Wdrożyć /api/geo (Vercel geo headers: x-vercel-ip-country) i podpiąć
+  do paska personalizacji na /network + geo-IP country focus na mapie.~~
+  **Skreślone 2026-11-20** (`docs/demo-decisions.md` P14): pasek geo zniknął
+  przy przebudowie /network (krok 6), sortowanie „Nearest” z geolokalizacją
+  przeglądarki pokrywa ten przypadek bez endpointu.
 
 ## Krok 6 — our network (hybryda)
 
