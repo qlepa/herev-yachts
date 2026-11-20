@@ -451,10 +451,15 @@ zależności)
       (`visual-editing.ts`, zależności z CSS, `tslib` z commita 7b8e9d2)
 
 **PR T4 — przeglądarka i wydajność**
-- [ ] Playwright + axe, ~12 scenariuszy z §3 L4, mock `/api/lead`; B7
-      (test → fix w `LeadForm`)
+- [x] Playwright + axe (2026-11-20): `src/test/e2e/` — zgody (GA4 dopiero po
+      „Akceptuję”, cofnięcie), formularz leada (walidacja, payload z UTM, 502,
+      400 z `fields` = B7 naprawiony), poradnik, filtr jachtów (URL ↔ UI),
+      porównywarka, przełącznik języka, 404, menu mobilne, konsola + axe
+      (WCAG 2.2 AA bez `color-contrast` — tokeny) na 10 szablonach; desktop
+      + mobile. Lokalnie `pnpm test:e2e` (build z testowym GA4, Edge bez
+      pobierania przeglądarek), w CI po knip na tym samym buildzie
 - [ ] `@lhci/cli` + `budget.json`; krok w CI (warn) i nightly (error)
-- [ ] cache przeglądarek w Actions
+- [ ] cache przeglądarek w Actions (dziś `playwright install chromium` przy każdym przebiegu, ~1 min)
 
 **Później (zależne od decyzji / kont):** e2e na żywych integracjach
 przeciw Vercel Preview; testy Consent Mode po GA4; Checkly po starcie;

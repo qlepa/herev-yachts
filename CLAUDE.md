@@ -123,7 +123,9 @@ new invariants). In short:
   would treat it as a route), architecture rules (`src/test/architecture.test.ts`).
   `astro:content` works in tests (global setup runs `astro sync`).
 - `pnpm test:dist` (`dist` project) after `pnpm build`: invariants of the
-  built HTML (SEO, i18n, business rules). `pnpm test:content`: live Sanity
+  built HTML (SEO, i18n, business rules). `pnpm test:e2e`: Playwright + axe
+  (`src/test/e2e/*.spec.ts`, `/api/lead` mocked, third parties blocked) — CI
+  runs it; locally before pushing UI/island changes. `pnpm test:content`: live Sanity
   content health, nightly only.
 - `pnpm verify` = typecheck + unit + production build (`SANITY_PREVIEW=false`
   forced) + dist tests + knip. Runs on `git push` (`.githooks/`, installed by
@@ -156,6 +158,7 @@ pnpm test:watch        # unit project in watch mode while coding
 pnpm test:dist         # invariants of dist/ — after pnpm build
 pnpm test:coverage     # unit + coverage threshold on src/lib/server (CI)
 pnpm test:content      # live Sanity content health (nightly; needs the read token)
+pnpm test:e2e          # browser tests (Playwright + axe) on a fresh build with a test GA4 id
 pnpm verify            # typecheck + unit + production build + dist + knip (pre-push gate)
 pnpm compare:master    # migrations: HTML of master vs working tree (two builds)
 pnpm knip              # dead code / unused deps (gate in CI and verify)

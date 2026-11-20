@@ -44,6 +44,9 @@ interface Props {
   compare: CompareEntry;
 }
 
+/** Accessible name of the sort select. Code-only until the filter labels move to the CMS. */
+const SORT_LABEL: Record<Locale, string> = { en: 'Sort', pl: 'Sortuj', es: 'Ordenar', it: 'Ordina' };
+
 const LENGTH_BUCKETS = [
   { key: '0-8',   label: '< 8 m',     min: 0,  max: 8   },
   { key: '8-11',  label: '8 – 11 m',  min: 8,  max: 11  },
@@ -458,6 +461,7 @@ export default function YachtFilter({ yachts, filterT, compare }: Props) {
               </div>
 
               <select
+                aria-label={SORT_LABEL[compare.lang as Locale] ?? SORT_LABEL.en}
                 value={sort}
                 onChange={(e) => setSort(e.target.value as 'longest' | 'shortest')}
                 className="bg-white border font-mono text-[11px] tracking-mono text-ink px-3 py-2.5 focus:outline-none cursor-pointer transition-colors appearance-none pr-8"
@@ -524,7 +528,6 @@ export default function YachtFilter({ yachts, filterT, compare }: Props) {
           onClick={() => setMobileFiltersOpen(true)}
           className="flex-1 flex items-center justify-center gap-2.5 py-4 font-mono text-[10px] tracking-label uppercase text-white transition-colors"
           style={{ background: 'var(--color-ink)' }}
-          aria-label="Open filters"
         >
           <svg width="14" height="11" viewBox="0 0 14 11" fill="none" aria-hidden="true">
             <rect x="0" y="0" width="14" height="1.5" fill="currentColor" />
@@ -556,7 +559,6 @@ export default function YachtFilter({ yachts, filterT, compare }: Props) {
             background: activeLengthLabel ? 'var(--color-teal)' : 'var(--color-ink)',
             color: 'white',
           }}
-          aria-label="Filter by length"
         >
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
             <path d="M1 12L12 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -571,8 +573,9 @@ export default function YachtFilter({ yachts, filterT, compare }: Props) {
       <div
         className="fixed inset-0 z-50 md:hidden transition-opacity duration-300"
         style={{ opacity: mobileFiltersOpen ? 1 : 0, pointerEvents: mobileFiltersOpen ? 'auto' : 'none' }}
+        role="dialog"
         aria-modal="true"
-        aria-label="Filters"
+        aria-label={filterT.refine}
       >
         {/* Backdrop */}
         <div
@@ -643,8 +646,9 @@ export default function YachtFilter({ yachts, filterT, compare }: Props) {
       <div
         className="fixed inset-0 z-50 md:hidden transition-opacity duration-300"
         style={{ opacity: mobileLengthOpen ? 1 : 0, pointerEvents: mobileLengthOpen ? 'auto' : 'none' }}
+        role="dialog"
         aria-modal="true"
-        aria-label="Filter by length"
+        aria-label={filterT.lengthLabel}
       >
         {/* Backdrop */}
         <div

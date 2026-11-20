@@ -75,6 +75,19 @@ export function leadFieldErrors(issues: z.ZodError['issues']): Partial<Record<Le
   return out;
 }
 
+const FIELD_ERRORS: readonly LeadFieldError[] = ['name', 'contact', 'email', 'phone', 'consent'];
+
+/**
+ * Field names from a 400 `{ error: 'validation', fields }` response → the form's field errors
+ * (B7: the server can reject what the client let through, e.g. an older bundle).
+ */
+export function fieldErrorsFromServer(fields: unknown): Partial<Record<LeadFieldError, true>> {
+  if (!Array.isArray(fields)) return {};
+  const out: Partial<Record<LeadFieldError, true>> = {};
+  for (const f of fields) if ((FIELD_ERRORS as readonly unknown[]).includes(f)) out[f as LeadFieldError] = true;
+  return out;
+}
+
 /** The compact form has one "e-mail or phone" field. */
 export function splitContact(value: string): { email?: string; phone?: string } {
   const v = value.trim();

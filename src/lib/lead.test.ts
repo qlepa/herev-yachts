@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { leadFieldErrors, leadSchema, splitContact } from './lead';
+import { fieldErrorsFromServer, leadFieldErrors, leadSchema, splitContact } from './lead';
 
 const base = {
   lang: 'en',
@@ -32,6 +32,11 @@ describe('leadSchema', () => {
     expect(r.model).toBeUndefined();
     expect(r.message).toBeUndefined();
     expect(r.utm).toEqual({ source: undefined, medium: undefined, campaign: undefined });
+  });
+
+  test('fieldErrorsFromServer keeps known form fields only (B7)', () => {
+    expect(fieldErrorsFromServer(['email', 'consent', 'utm', 42])).toEqual({ email: true, consent: true });
+    expect(fieldErrorsFromServer(undefined)).toEqual({});
   });
 
   test("buyer's guide request: name + e-mail is enough", () => {

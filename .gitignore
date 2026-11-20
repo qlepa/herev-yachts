@@ -31,3 +31,7 @@ pnpm-debug.log*
 coverage/
 # scratch builds (scripts/compare-master.ts)
 tmp/
+
+# Playwright
+/test-results/
+/playwright-report/

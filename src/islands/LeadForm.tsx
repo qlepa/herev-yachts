@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
+  fieldErrorsFromServer,
   leadFieldErrors,
   leadSchema,
   splitContact,
@@ -217,6 +218,18 @@ export default function LeadForm({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...input, turnstileToken }),
       });
+      if (res.status === 400) {
+        // B7: the server's field list points at the field to fix instead of a generic error.
+        const body = (await res.json().catch(() => ({}))) as { error?: string; fields?: unknown };
+        const fieldErrors = body.error === 'validation' ? fieldErrorsFromServer(body.fields) : {};
+        if (Object.keys(fieldErrors).length) {
+          setErrors(fieldErrors);
+          setStatus('idle');
+          setToken(undefined);
+          if (widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current);
+          return;
+        }
+      }
       if (!res.ok) throw new Error(String(res.status));
       setStatus('done');
       trackEvent('generate_lead', { lead_source: context.source, brand: context.brand });

@@ -24,6 +24,9 @@ jobs:
       PUBLIC_SANITY_PROJECT_ID: ${{ secrets.PUBLIC_SANITY_PROJECT_ID || '9djarxf8' }}
       PUBLIC_SANITY_DATASET: ${{ secrets.PUBLIC_SANITY_DATASET || 'production' }}
       SANITY_API_READ_TOKEN: ${{ secrets.SANITY_API_READ_TOKEN }}
+      # Test GA4 id: the build carries the cookie banner, so dist and browser
+      # tests check the consent path (no request to Google before consent).
+      PUBLIC_GA4_ID: G-E2ETEST000
     steps:
       - uses: actions/checkout@v4
 
@@ -52,6 +55,21 @@ jobs:
       # Dead code / unused dependencies (false positives are documented in knip.jsonc).
       - name: Knip
         run: pnpm knip --no-progress
+
+      # Browser smoke tests on the same build (docs/testing-strategy.md §3 L4).
+      - name: Install Chromium for Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Browser tests (Playwright + axe)
+        run: pnpm exec playwright test
+
+      - name: Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
 
       - name: Coverage report
         if: always()
