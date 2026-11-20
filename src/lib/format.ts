@@ -24,3 +24,16 @@ export function formatPrice(price: number, currency: CurrencyKey, locale: Locale
     minimumFractionDigits: 0,
   }).format(price);
 }
+
+const CABIN_FORMS: Record<Locale, Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }> = {
+  en: { one: 'cabin', other: 'cabins' },
+  pl: { one: 'kabina', few: 'kabiny', many: 'kabin', other: 'kabiny' },
+  es: { one: 'cabina', other: 'cabinas' },
+  it: { one: 'cabina', other: 'cabine' },
+};
+
+/** "1 cabin", "3 cabins", "5 kabin" — the plural form the language needs. Code-only: a single CMS label cannot decline. */
+export function cabinCount(n: number, locale: Locale): string {
+  const forms = CABIN_FORMS[locale];
+  return `${n} ${forms[new Intl.PluralRules(intlLocale[locale]).select(n)] ?? forms.other}`;
+}

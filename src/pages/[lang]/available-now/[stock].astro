@@ -54,7 +54,8 @@ const taxLabel = data.taxStatus === 'tax-paid' ? t.stock.taxPaid : t.stock.exTax
 const heroImage = await getStockHero(data.translationKey, data.draft);
 const ogImage = await ogImageUrl(heroImage, Astro.site);
 
-const specLine = [categoryLabel, String(data.year), `${data.lengthM} M`].filter(Boolean).join(' · ');
+// Non-breaking space: the unit never wraps away from its number.
+const specLine = [categoryLabel, String(data.year), `${data.lengthM}\u00a0M`].filter(Boolean).join(' · ');
 
 const galleryImages = await getStockGallery(data.translationKey);
 

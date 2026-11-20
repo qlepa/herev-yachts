@@ -44,6 +44,9 @@ const { Content } = await render(brandEntry);
 
 // Fetch brand hero
 const heroImage = await getBrandHero(brand);
+// The CMS label is an uppercase text link ("VIEW ALL MODELS →"); as a button it reads in sentence case, without the arrow.
+const viewAllPlain = t.brandPage.viewAllLabel.replace(/\s*→\s*$/, '').toLocaleLowerCase(lang);
+const viewRangeLabel = viewAllPlain.charAt(0).toLocaleUpperCase(lang) + viewAllPlain.slice(1);
 const ogImage = await ogImageUrl(heroImage, Astro.site);
 
 // Fetch yachts for this brand in this locale
@@ -92,9 +95,9 @@ const alternates = entryLocales(brandEntries.map((e) => e.id)).map((l) => ({ lan
         heading={brandEntry.data.name}
         subtext=""
         cta1Label={t.brandPage.enquireCta}
-        cta1Href="#fleet"
-        cta2Label={t.lead.cta.replace(' →', '')}
-        cta2Href={`/${lang}/#lead`}
+        cta1Href="#lead"
+        cta2Label={viewRangeLabel}
+        cta2Href="#fleet"
         image={heroImage}
         imageAlt={`${brandEntry.data.name} yacht`}
       />

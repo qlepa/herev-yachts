@@ -1,4 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { cabinCount } from '../lib/format';
+import type { Locale } from '../lib/i18n';
 import { COMPARE_MAX, compareHref } from '../lib/compare';
 
 export interface YachtCardData {
@@ -54,7 +56,7 @@ function WaterlineBar({ loaM }: { loaM: number }) {
   const pct = Math.min(100, Math.max(0, ((loaM - 8) / (16 - 8)) * 100));
   return (
     <div className="flex items-center gap-3 mb-4">
-      <span className="font-mono font-bold text-[10px] tracking-mono text-[var(--color-ink-55)] w-11 shrink-0">
+      <span className="font-mono font-bold text-[10px] tracking-mono text-[var(--color-ink-55)] w-14 shrink-0 whitespace-nowrap">
         {loaM.toFixed(2)} M
       </span>
       <div className="flex-1 h-[3px] relative rounded-none" style={{ background: 'var(--color-line)' }}>
@@ -70,7 +72,7 @@ function WaterlineBar({ loaM }: { loaM: number }) {
 function YachtCard({
   yacht,
   viewLabel,
-  cabinsLabel,
+  lang,
   compareLabel,
   compared,
   compareDisabled,
@@ -78,7 +80,7 @@ function YachtCard({
 }: {
   yacht: YachtCardData;
   viewLabel: string;
-  cabinsLabel: string;
+  lang: Locale;
   compareLabel: string;
   compared: boolean;
   compareDisabled: boolean;
@@ -130,7 +132,7 @@ function YachtCard({
         >
           {yacht.cabins > 0 ? (
             <span className="font-mono text-[10px] tracking-mono text-[var(--color-ink-55)] uppercase">
-              {yacht.cabins} {cabinsLabel}
+              {cabinCount(yacht.cabins, lang)}
             </span>
           ) : (
             <span />
@@ -485,7 +487,7 @@ export default function YachtFilter({ yachts, filterT, compare }: Props) {
                     key={y.translationKey}
                     yacht={y}
                     viewLabel={filterT.viewLabel}
-                    cabinsLabel={filterT.cabins}
+                    lang={compare.lang as Locale}
                     compareLabel={compare.label}
                     compared={compared.includes(y.translationKey)}
                     compareDisabled={!compared.includes(y.translationKey) && compared.length >= COMPARE_MAX}

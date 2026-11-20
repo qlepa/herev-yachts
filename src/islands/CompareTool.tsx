@@ -238,11 +238,12 @@ export default function CompareTool({
               {n === 0 && <div className="md:hidden" />}
             </div>
           </div>
-          <div className="md:hidden mt-4 print:hidden">{n < COMPARE_MAX && picker}</div>
         </div>
       </div>
 
       <div className="max-w-[1440px] mx-auto px-gutter">
+        {/* Phones: the picker scrolls with the page — the sticky bar keeps only the yachts. */}
+        {n < COMPARE_MAX && <div className="md:hidden pt-5 print:hidden">{picker}</div>}
         {/* ─── Controls ─── */}
         {ready && (
           <div className="flex flex-wrap items-center gap-3 py-6 print:hidden">

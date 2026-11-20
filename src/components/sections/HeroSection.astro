@@ -146,11 +146,16 @@ const { eyebrow, heading, subtext, specLine, cta1Label, cta1Href, cta2Label, cta
     <!-- Gradient overlays -->
     <div
       class="absolute inset-0 pointer-events-none"
-      style="background: linear-gradient(180deg, rgba(15,37,46,.65) 0%, rgba(15,37,46,.20) 45%, rgba(15,37,46,.55) 100%);"
+      style="background: linear-gradient(180deg, rgba(15,37,46,.65) 0%, rgba(15,37,46,.15) 35%, rgba(15,37,46,.55) 65%, rgba(15,37,46,.85) 100%);"
+    />
+    <!-- Left-aligned copy: darken the text side so the eyebrow stays legible on a white hull. -->
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background: linear-gradient(90deg, rgba(15,37,46,.6) 0%, rgba(15,37,46,.25) 40%, rgba(15,37,46,0) 65%);"
     />
 
     <!-- Content -->
-    <div class="relative z-10 h-full flex flex-col justify-end px-gutter pb-12 md:pb-16 max-w-[1440px] mx-auto">
+    <div class="relative z-10 h-full flex flex-col justify-end px-gutter pb-12 md:pb-16 max-w-[1440px] mx-auto [&_h1]:[text-shadow:0_2px_18px_rgba(15,37,46,.45)] [&_p]:[text-shadow:0_1px_10px_rgba(15,37,46,.7)]">
       <SectionLabel text={eyebrow!} on="ink" class="mb-5" />
 
       <h1
@@ -171,11 +176,12 @@ const { eyebrow, heading, subtext, specLine, cta1Label, cta1Href, cta2Label, cta
           <p class="font-mono text-[rgba(255,255,255,.9)] text-[15px] tracking-[.16em] leading-none">
             {specLine}
           </p>
-          <div class="flex flex-wrap gap-3">
-            <Btn variant="gilt" href={cta1Href!}>{cta1Label}</Btn>
-            <Btn variant="ghost" href={cta2Href!}>{cta2Label}</Btn>
+          <!-- Phones: one full-width column, so three buttons line up instead of ragged widths. -->
+          <div class="grid grid-cols-1 w-full gap-3 sm:flex sm:flex-wrap sm:w-auto">
+            <Btn variant="gilt" href={cta1Href!} class="justify-center">{cta1Label}</Btn>
+            <Btn variant="ghost" href={cta2Href!} class="justify-center">{cta2Label}</Btn>
             {cta3Label && cta3Href && (
-              <Btn variant="ghost" href={cta3Href} external>{cta3Label}</Btn>
+              <Btn variant="ghost" href={cta3Href} external class="justify-center">{cta3Label}</Btn>
             )}
           </div>
         </div>

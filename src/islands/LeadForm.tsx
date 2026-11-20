@@ -394,8 +394,9 @@ export default function LeadForm({
 
       <div ref={widgetRef} className="mb-4 empty:hidden" />
 
-      <div className={compact ? '' : 'flex flex-wrap gap-3'}>
-        <button type="submit" disabled={status === 'sending'} className={`${btnGilt} ${compact ? 'w-full justify-center' : ''}`}>
+      {/* Phones: submit and the brochure link stack at full width instead of ragged widths. */}
+      <div className={compact ? '' : 'grid grid-cols-1 gap-3 sm:flex sm:flex-wrap [&_a]:justify-center'}>
+        <button type="submit" disabled={status === 'sending'} className={`${btnGilt} justify-center ${compact ? 'w-full' : ''}`}>
           {status === 'sending' ? strings.sending : strings.cta}
         </button>
         {children}

@@ -113,7 +113,8 @@ if (video && !video.posterUrl) {
 }
 
 // --- Hero ------------------------------------------------------------------
-const specLine = categoryLabel ? `${categoryLabel} · ${data.lengthM} M` : `${data.lengthM} M`;
+// Non-breaking space: the unit never wraps away from its number.
+const specLine = categoryLabel ? `${categoryLabel} · ${data.lengthM}\u00a0M` : `${data.lengthM}\u00a0M`;
 
 const keyFacts = [
   { icon: 'length' as const, value: `${data.lengthM} m`, label: tp.keyNumbers.length },
