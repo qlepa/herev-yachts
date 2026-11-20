@@ -8,6 +8,7 @@
  */
 import type { Locale } from '../lib/i18n';
 import { consentStrings } from '../lib/consent';
+import { findTextPage, textPageHref } from '../lib/textPages';
 
 interface Props {
   lang: Locale;
@@ -16,6 +17,7 @@ interface Props {
 
 const { lang, measurementId } = Astro.props;
 const t = consentStrings[lang];
+const policy = findTextPage(Astro.locals.textPages ?? [], lang, 'cookies');
 ---
 
 <section
@@ -30,7 +32,15 @@ const t = consentStrings[lang];
 >
   <p class="font-mono text-micro tracking-label uppercase text-gilt mb-3">{t.label}</p>
   <h2 id="consent-heading" class="font-display text-title leading-tight mb-2">{t.heading}</h2>
-  <p id="consent-body" class="text-sm leading-relaxed text-[var(--color-paper-72)] mb-5">{t.body}</p>
+  <p id="consent-body" class="text-sm leading-relaxed text-[var(--color-paper-72)] mb-5">
+    {t.body}
+    {policy && (
+      <>
+        {' '}
+        <a href={textPageHref(policy)} class="underline underline-offset-2 text-white hover:text-gilt transition-colors">{policy.title}</a>
+      </>
+    )}
+  </p>
   <div class="grid grid-cols-2 gap-3">
     <button
       type="button"

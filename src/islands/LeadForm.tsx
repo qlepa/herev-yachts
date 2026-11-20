@@ -31,6 +31,8 @@ export interface LeadFormStrings {
   successBody: string;
   error: string;
   privacy: string;
+  /** Published privacy policy, opened in a new tab from the consent label. */
+  privacyLink?: { href: string; text: string };
   financing: string;
   stockInterest: string;
   errors: Record<LeadFieldError, string>;
@@ -368,6 +370,19 @@ export default function LeadForm({
         />
         <span className={`text-[13px] leading-[1.5] ${errors.consent ? 'text-gilt' : 'text-[rgba(236,239,238,.7)]'}`}>
           {strings.privacy}
+          {strings.privacyLink && (
+            <>
+              {' '}
+              <a
+                href={strings.privacyLink.href}
+                target="_blank"
+                rel="noopener"
+                className="underline underline-offset-2 hover:text-gilt transition-colors"
+              >
+                {strings.privacyLink.text}
+              </a>
+            </>
+          )}
         </span>
       </label>
       {fieldError('consent')}

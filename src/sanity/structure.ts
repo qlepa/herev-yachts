@@ -17,6 +17,29 @@ export function structure(S: StructureBuilder) {
                 .title('Strona główna')
                 .id(HOME_PAGE_ID)
                 .child(S.document().schemaType('homePage').documentId(HOME_PAGE_ID)),
+              S.listItem()
+                .title('Strony tekstowe')
+                .id('textPages')
+                .child(
+                  S.list()
+                    .title('Strony tekstowe')
+                    .items(
+                      LANGUAGES.map(({ value, title }) =>
+                        S.listItem()
+                          .title(title)
+                          .id(`textPages-${value}`)
+                          .child(
+                            S.documentList()
+                              .title(`Strony tekstowe — ${title}`)
+                              .schemaType('textPage')
+                              .filter('_type == "textPage" && locale == $locale')
+                              .params({ locale: value })
+                              .defaultOrdering([{ field: 'title', direction: 'asc' }])
+                              .initialValueTemplates([S.initialValueTemplateItem(`textPage-${value}`)]),
+                          ),
+                      ),
+                    ),
+                ),
             ]),
         ),
       S.divider(),

@@ -1,0 +1,66 @@
+---
+import { toHTML } from '@portabletext/to-html';
+import { stegaClean } from '@sanity/client/stega';
+import Layout from '../../../layouts/Layout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { LOCALES, type Locale } from '../../../lib/i18n';
+import { lastUpdatedLabel } from '../../../lib/textPages';
+import { loadTranslations } from '../../../lib/server/cms/uiStrings';
+import { getTextPage, listTextPageParams } from '../../../lib/server/cms/textPages';
+
+export async function getStaticPaths() {
+  return (await listTextPageParams()).map((params) => ({ params }));
+}
+
+// Data from params: on the CMS deployment this page renders on demand (drafts).
+const { lang, slug } = Astro.params as { lang: Locale; slug: string };
+const page = LOCALES.includes(lang) ? await getTextPage(lang, slug, Astro.locals.draftMode === true) : null;
+if (!page) {
+  if (Astro.isPrerendered) throw new Error(`Text page ${lang}/${slug} listed but not found`);
+  return new Response(null, { status: 404 });
+}
+const alternates = page.translations.map((p) => ({ lang: p.locale, href: `/${p.locale}/legal/${p.slug}/` }));
+const t = await loadTranslations(lang, Astro);
+
+const bodyHtml = toHTML(page.body as never);
+/** First paragraph as the meta description when SEO is empty. */
+const firstParagraph = (page.body as Array<{ _type?: string; style?: string; children?: Array<{ text?: string }> }>)
+  .find((b) => b._type === 'block' && b.style === 'normal')
+  ?.children?.map((c) => c.text ?? '')
+  .join('');
+
+const pageTitle = stegaClean(page.seo?.title ?? `${page.title} ${Astro.locals.siteSettings.titleSuffix}`);
+const pageDescription = stegaClean(page.seo?.description ?? firstParagraph?.slice(0, 160));
+const updated = new Date(page.updatedAt).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Layout lang={lang} title={pageTitle} description={pageDescription} alternates={alternates}>
+  <SiteHeader lang={lang} variant="ink" currentPath={`/${lang}/legal/${slug}/`} nav={t.nav} alternates={alternates} />
+
+  <main>
+    <article>
+      <section class="pt-section pb-12 bg-paper border-b border-[var(--color-line)]">
+        <div class="max-w-[1440px] mx-auto px-gutter">
+          <h1
+            class="font-display text-h1 text-ink max-w-[800px] mb-6"
+            style="font-weight: 400; letter-spacing: var(--tracking-tight); line-height: 1.08;"
+          >
+            {page.title}
+          </h1>
+          <p class="text-label text-[var(--color-ink-55)] tracking-[var(--tracking-label)] uppercase">
+            {lastUpdatedLabel[lang]} · <time datetime={page.updatedAt}>{updated}</time>
+          </p>
+        </div>
+      </section>
+
+      <section class="py-section bg-white">
+        <div class="max-w-[1440px] mx-auto px-gutter">
+          <div class="max-w-[720px] prose-blog" set:html={bodyHtml} />
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <SiteFooter lang={lang} t={t.footer} />
+</Layout>

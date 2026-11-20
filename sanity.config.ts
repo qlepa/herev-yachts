@@ -48,7 +48,13 @@ export default defineConfig({
     types: schemaTypes,
     // A new post is created in the language it is added from, dated today.
     templates: (prev) => [
-      ...prev.filter((template) => template.schemaType !== 'post'),
+      ...prev.filter((template) => template.schemaType !== 'post' && template.schemaType !== 'textPage'),
+      ...LANGUAGES.map(({ value, title }) => ({
+        id: `textPage-${value}`,
+        title: `Strona tekstowa — ${title}`,
+        schemaType: 'textPage',
+        value: () => ({ locale: value, purpose: 'other', updatedAt: new Date().toISOString().slice(0, 10) }),
+      })),
       ...LANGUAGES.map(({ value, title }) => ({
         id: `post-${value}`,
         title: `Wpis na blogu — ${title}`,

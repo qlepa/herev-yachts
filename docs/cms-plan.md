@@ -16,7 +16,7 @@ Jeden krok = jeden PR (zasady w `CLAUDE.md`).
 - **Otwarte z 9.1:** domena `cms.herev.com` (czeka na klienta), powiadomienia
   Vercela o nieudanym buildzie, test podglądu w Safari
 - **Blokery:** brak
-- **Ostatnia aktualizacja:** 2026-10-14
+- **Ostatnia aktualizacja:** 2026-11-20 (9.3c — kod)
 
 ## Decyzje
 
@@ -323,10 +323,21 @@ Kryteria wyjścia 9.3a:
 - [ ] Migracja treści + zdjęć `src/assets/site/*`
 - [ ] Presentation: lokalizacje + `mainDocuments` dla tych stron
 
-**9.3c — strony tekstowe**
-- [ ] Strony tekstowe: dokument na język (jak blog: `locale` +
-      `translationOf`), trasa, linki w stopce tylko do opublikowanych
-      (treści od klienta: `docs/launch-checklist.md` §5)
+**9.3c — strony tekstowe** (kod zrobiony 2026-11-20)
+- [x] Strony tekstowe: dokument na język (jak blog: `locale` +
+      `translationOf`), trasa `/{lang}/legal/{slug}/`, linki w stopce tylko
+      do opublikowanych (treści od klienta: `docs/launch-checklist.md` §5)
+- [x] Pole „Rodzaj” (prywatność / cookies / regulamin / inna, najwyżej jedna
+      strona danego rodzaju w języku): polityka prywatności podlinkowana przy
+      zgodzie w formularzu, polityka cookies w okienku zgody na cookies
+- [x] Szablony obu polityk w 4 językach jako wersje robocze:
+      `scripts/seed-text-pages.ts` (`scripts/text-pages/templates.ts`)
+
+Ręcznie (Tomasz):
+- [ ] Filtr webhooka: dopisać `"textPage"`
+      (`_type in ["post", "uiStrings", "siteSettings", "homePage", "textPage"]`)
+- [ ] `npx sanity exec scripts/seed-text-pages.ts --with-user-token -- --dataset production`
+      → w Studio pojawią się wersje robocze do uzupełnienia (`[■ …]`)
 
 Kryteria wyjścia 9.3 (całość):
 - [ ] Tekst HTML przed i po bez różnic (poza URL-ami obrazów i celowymi

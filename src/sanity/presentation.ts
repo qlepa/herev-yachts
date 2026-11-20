@@ -39,9 +39,20 @@ export const resolve: PresentationPluginOptions['resolve'] = {
             : [],
       }),
     }),
+    textPage: defineLocations({
+      select: { title: 'title', slug: 'slug.current', locale: 'locale' },
+      resolve: (doc) => ({
+        locations:
+          doc?.slug && doc.locale ? [{ title: doc.title || 'Strona tekstowa', href: `/${doc.locale}/legal/${doc.slug}/` }] : [],
+      }),
+    }),
   },
   mainDocuments: defineDocuments([
     { route: '/:lang', type: 'homePage' },
+    {
+      route: '/:lang/legal/:slug',
+      filter: '_type == "textPage" && locale == $lang && slug.current == $slug',
+    },
     {
       route: '/:lang/blog/:slug',
       filter: '_type == "post" && locale == $lang && slug.current == $slug',

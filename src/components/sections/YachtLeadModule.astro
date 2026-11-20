@@ -7,6 +7,7 @@ import LeadForm from '../../islands/LeadForm.tsx';
 import type { Locale } from '../../lib/i18n';
 import type { Translations } from '../../lib/i18n-strings';
 import { leadFormStrings } from '../../lib/lead-strings';
+import { findTextPage } from '../../lib/textPages';
 
 interface Props {
   lang: Locale;
@@ -96,7 +97,7 @@ const {
         client:visible
         variant="yacht"
         context={{ lang, source, brand, yachtKey, stockKey, model: modelValue }}
-        strings={leadFormStrings(t, t.yachtPage.sendEnquiry)}
+        strings={leadFormStrings(t, t.yachtPage.sendEnquiry, findTextPage(Astro.locals.textPages, lang, 'privacy'))}
         showFinancing
         showStockInterest={showStockInterest}
         turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}

@@ -12,6 +12,7 @@ import { loadTranslations } from '../../lib/server/cms/uiStrings';
 import { getYachtBrochure, getYachtHero, getYachtLayouts } from '../../lib/images';
 import { brandDisplayMap, getStockEntries } from '../../lib/stock';
 import { leadFormStrings } from '../../lib/lead-strings';
+import { findTextPage } from '../../lib/textPages';
 import { staticPathProps } from '../../lib/staticPaths';
 import type { CompareYacht } from '../../lib/compare';
 
@@ -125,7 +126,7 @@ const pageDescription = tc.subheading;
         strings={tc}
         specLabels={t.yachtPage.specs}
         specGroupLabels={t.yachtPage.specsGroups}
-        leadStrings={leadFormStrings(t, tc.lead.cta)}
+        leadStrings={leadFormStrings(t, tc.lead.cta, findTextPage(Astro.locals.textPages, lang, 'privacy'))}
         turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
         fallbackContact={Astro.locals.siteSettings.email}
       />

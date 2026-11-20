@@ -158,6 +158,10 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
 - [ ] **Polityka prywatności i polityka cookies od klienta** (we wszystkich
       językach startu) — wpisane w Studio jako „Strona tekstowa”
       i opublikowane; link w stopce pojawia się dopiero po publikacji.
+      Punkt wyjścia: szablony z `scripts/seed-text-pages.ts` (wersje robocze,
+      pola `[■ …]` do uzupełnienia przez prawnika klienta). Po publikacji
+      zmienić w Studio tekst stopki „© MMXXVI HEREV · LEGAL · PRIVACY ·
+      COOKIES” na sam copyright — linki są obok.
       Bez nich zgoda w formularzu leada odwołuje się do polityki, której
       nie ma na stronie (RODO)
 - [ ] Lighthouse mobile ≥ 95: strona główna, marka, jacht

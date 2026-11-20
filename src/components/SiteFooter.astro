@@ -2,6 +2,7 @@
 import type { Locale } from '../lib/i18n';
 import type { Translations } from '../lib/i18n-strings';
 import { consentStrings } from '../lib/consent';
+import { textPageHref } from '../lib/textPages';
 
 interface Props {
   lang: Locale;
@@ -11,6 +12,8 @@ interface Props {
 const { lang, t } = Astro.props;
 // The banner (and so this link) exists only when GA4 is configured.
 const hasConsent = Boolean(import.meta.env.PUBLIC_GA4_ID);
+// Published text pages in this language (privacy, cookies, terms, others) — none published = no links.
+const legalLinks = (Astro.locals.textPages ?? []).filter((p) => p.locale === lang);
 ---
 
 <footer class="bg-ink text-white">
@@ -29,6 +32,9 @@ const hasConsent = Boolean(import.meta.env.PUBLIC_GA4_ID);
       </div>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-micro tracking-mono text-[var(--color-paper-72)]">
         <p class="opacity-50">{t.legal}</p>
+        {legalLinks.map((p) => (
+          <a href={textPageHref(p)} class="uppercase underline-offset-4 hover:underline hover:text-white">{p.title}</a>
+        ))}
         {hasConsent && (
           <button type="button" data-consent-open class="uppercase underline-offset-4 hover:underline hover:text-white cursor-pointer">
             {consentStrings[lang].settings}
