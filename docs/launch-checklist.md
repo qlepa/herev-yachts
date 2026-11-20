@@ -27,8 +27,10 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
       środowisko Production. Nigdy w `herev-cms`
 - [ ] Sprawdzić w źródle strony: produkcja `index,follow`, CMS
       `noindex,nofollow`, strona 404 `noindex`
-- [ ] `public/og.jpg` (1200×630) — dziś brak, podglądy linków są puste
-- [ ] `/favicon.ico` — dziś brak (jest tylko PNG)
+- [x] `public/og.jpg` (1200×630) — 2026-11-20; strony jachtu, marki
+      i egzemplarza mają własny kadr z hero; obrazek z Ustawień w Studio
+      (jeśli ustawiony) ma pierwszeństwo przed `og.jpg`
+- [x] `/favicon.ico` — 2026-11-20 (16 + 32 px z istniejących PNG)
 - [ ] `sameAs` w JSON-LD Organization (LinkedIn, social media)
 - [ ] Google Search Console + Bing Webmaster Tools: weryfikacja domeny,
       zgłoszenie `https://herev.com/sitemap-index.xml`; IndexNow w Bingu
@@ -150,9 +152,9 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
 
 - [ ] `public/700 SKY-…/` (zdjęcia + PDF klienta, publicznie dostępne) —
       usunięte albo przeniesione do CMS (decyzja w `docs/cms-plan.md`)
-- [ ] `public/favicon.ico` (przeglądarki i czytniki RSS proszą o niego bez
-      linku w HTML; link usunięty w T2, bo plik nie istniał) — wygenerować
-      z `favicon-32.png`, bez przywracania linku
+- [x] `public/favicon.ico` (przeglądarki i czytniki RSS proszą o niego bez
+      linku w HTML; link usunięty w T2, bo plik nie istniał) — 2026-11-20,
+      bez przywracania linku
 - [ ] **Polityka prywatności i polityka cookies od klienta** (we wszystkich
       językach startu) — wpisane w Studio jako „Strona tekstowa”
       i opublikowane; link w stopce pojawia się dopiero po publikacji.

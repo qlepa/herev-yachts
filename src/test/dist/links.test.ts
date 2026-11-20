@@ -106,6 +106,22 @@ describe('images', () => {
     expect(bad).toEqual([]);
   });
 
+  test('every page has an absolute og:image; own-origin ones are built files; detail pages use their own hero', () => {
+    const bad: string[] = [];
+    for (const p of pages()) {
+      const url = p.dom.querySelector('meta[property="og:image"]')?.getAttribute('content');
+      if (!url || !/^https?:\/\//.test(url)) {
+        bad.push(`${p.route}: og:image ${url ?? 'missing'}`);
+        continue;
+      }
+      const u = new URL(url);
+      if (u.hostname === 'herev.com' && !fileForPath(u.pathname)) bad.push(`${p.route}: ${u.pathname} not built`);
+      const detail = /^\/[a-z]{2}\/(yachts\/[^/]+\/[^/]+|brands\/[^/]+|available-now\/[^/]+)\/$/.test(p.route);
+      if (detail && u.pathname === '/og.jpg') bad.push(`${p.route}: generic og.jpg instead of the hero`);
+    }
+    expect(bad).toEqual([]);
+  });
+
   test('brochure PDFs are files, never data: URIs', () => {
     const bad = pages()
       .filter((p) => p.html.includes('data:application/pdf'))

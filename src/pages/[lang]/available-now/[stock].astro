@@ -14,6 +14,7 @@ import { entryLocales, LOCALES, type Locale } from '../../../lib/i18n';
 import type { CategoryKey } from '../../../content.config';
 import { loadTranslations } from '../../../lib/server/cms/uiStrings';
 import { getStockHero, getStockGallery } from '../../../lib/images';
+import { ogImageUrl } from '../../../lib/ogImage';
 import { formatPrice } from '../../../lib/format';
 import { brandDisplayMap } from '../../../lib/stock';
 import leadPic from '../../../assets/site/lead-image.avif';
@@ -51,6 +52,7 @@ const priceLabel = formatPrice(data.price, data.currency, lang);
 const taxLabel = data.taxStatus === 'tax-paid' ? t.stock.taxPaid : t.stock.exTax;
 
 const heroImage = await getStockHero(data.translationKey, data.draft);
+const ogImage = await ogImageUrl(heroImage, Astro.site);
 
 const specLine = [categoryLabel, String(data.year), `${data.lengthM} M`].filter(Boolean).join(' · ');
 
@@ -84,7 +86,7 @@ const seoTitle       = data.seo?.title       ?? `${fullName} ${data.year} ${Astr
 const seoDescription = data.seo?.description ?? `${fullName} (${data.year}), ${priceLabel} ${taxLabel}.`;
 ---
 
-<Layout lang={lang} title={seoTitle} description={seoDescription} alternates={alternates}>
+<Layout lang={lang} title={seoTitle} description={seoDescription} image={ogImage} alternates={alternates}>
 
   <SiteHeader
     lang={lang}

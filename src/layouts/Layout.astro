@@ -9,7 +9,7 @@ interface Props {
   title?: string;
   description?: string;
   lang?: string;
-  /** Absolute URL for OG image. Falls back to the share image from the CMS settings (none if unset). */
+  /** Absolute URL for OG image. Falls back to the share image from the CMS settings, then /og.jpg. */
   image?: string;
   /** true for 404, /admin and any other non-indexable pages. */
   noindex?: boolean;
@@ -59,7 +59,7 @@ const consentLang = (LOCALES as readonly string[]).includes(lang) ? (lang as Loc
 
 const canonicalUrl = Astro.url.href;
 const settings = Astro.locals.siteSettings;
-const ogImage = image ?? settings.ogImageUrl;
+const ogImage = image ?? settings.ogImageUrl ?? `${siteOrigin}/og.jpg`;
 
 // Auto-generate alternates when no explicit prop passed.
 // Normalise relative hrefs from existing pages to absolute.

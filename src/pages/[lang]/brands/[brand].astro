@@ -11,6 +11,7 @@ import { entryLocales, type Locale } from '../../../lib/i18n';
 import type { BrandKey, CategoryKey } from '../../../content.config';
 import { loadTranslations } from '../../../lib/server/cms/uiStrings';
 import { getBrandHero, getYachtHero } from '../../../lib/images';
+import { ogImageUrl } from '../../../lib/ogImage';
 import { metresToFeet } from '../../../lib/format';
 import leadPic from '../../../assets/site/lead-image.avif';
 import { staticPathProps } from '../../../lib/staticPaths';
@@ -43,6 +44,7 @@ const { Content } = await render(brandEntry);
 
 // Fetch brand hero
 const heroImage = await getBrandHero(brand);
+const ogImage = await ogImageUrl(heroImage, Astro.site);
 
 // Fetch yachts for this brand in this locale
 const yachtEntries = await getCollection(
@@ -72,7 +74,7 @@ const alternates = entryLocales(brandEntries.map((e) => e.id)).map((l) => ({ lan
 
 ---
 
-<Layout lang={lang} title={seoTitle} description={seoDescription} alternates={alternates}>
+<Layout lang={lang} title={seoTitle} description={seoDescription} image={ogImage} alternates={alternates}>
 
   <SiteHeader
     lang={lang}

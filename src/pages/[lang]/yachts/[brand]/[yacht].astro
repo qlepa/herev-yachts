@@ -30,6 +30,7 @@ import {
   getYachtSpaceImages,
   getYachtBrochure,
 } from '../../../../lib/images';
+import { ogImageUrl } from '../../../../lib/ogImage';
 import { parseVideoUrl } from '../../../../lib/video';
 import { metresToFeet } from '../../../../lib/format';
 import { getNewStockForModel, toStockCards } from '../../../../lib/stock';
@@ -80,6 +81,7 @@ const withName = (s: string) => s.replace('{name}', data.name).replace('{brand}'
 
 // --- Media -----------------------------------------------------------------
 const heroImage = await getYachtHero(data.translationKey, data.draft);
+const ogImage = await ogImageUrl(heroImage, Astro.site);
 const galleryImages = await getYachtGallery(data.translationKey);
 const layoutImages = await getYachtLayouts(data.translationKey);
 const featureImages = await getYachtFeatureImages(data.translationKey);
@@ -178,7 +180,7 @@ const seoTitle       = data.seo?.title       ?? `${fullName} ${Astro.locals.site
 const seoDescription = data.seo?.description ?? data.tagline ?? `${fullName}, ${data.lengthM}m.`;
 ---
 
-<Layout lang={lang} title={seoTitle} description={seoDescription} alternates={alternates}>
+<Layout lang={lang} title={seoTitle} description={seoDescription} image={ogImage} alternates={alternates}>
 
   <SiteHeader
     lang={lang}
