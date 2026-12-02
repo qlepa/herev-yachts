@@ -3,8 +3,8 @@
 Kontekst stały: CLAUDE.md. Kontrakty: README-CONTENT.md,
 docs/kontrakt-api-lead.md, docs/kontrakt-locations.md.
 Cel (od 2026-12-02): gotowy produkt, pokazany klientowi dopiero wtedy,
-gdy uznamy go za skończony; uwagi klienta po pokazie. Po drodze nikogo
-nie pytamy — decyzje w docs/demo-decisions.md.
+gdy uznamy go za skończony; uwagi klienta po pokazie. Po drodze nie
+czekamy na klienta — decyzje w docs/demo-decisions.md.
 Bez ram czasowych — liczy się kompletność poniższych kroków.
 
 ## Krok 1 — szkielet ✅ DONE
