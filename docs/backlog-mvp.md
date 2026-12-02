@@ -69,7 +69,7 @@ NIE rozbudowuj), Studio /admin, webhook -> deploy hook, template posta
 i listingu. Locale: en/pl/es/it (zgodnie z istniejącą treścią — pierwotny
 plan "pl/en" zaktualizowany po odkryciu, że blog już miał 4 języki). Ustawienia: dokument singleton "notificationRecipients"
 (lista adresów e-mail) edytowalny w Studio — konsumowany przez
-/api/lead w kroku 5. Scenariusz demo: user wpisuje w Studio 3 dowolne
+/api/lead w kroku 5. Scenariusz testu: user wpisuje w Studio 3 dowolne
 adresy, zapisuje, formularz wysyła na wszystkie trzy bez rebuilda.
 
 ## Krok 5 — wyspy + endpoint
@@ -149,21 +149,23 @@ Mode v2, zero beaconów przed zgodą).
 ✅ GA4 + baner zgód (4 języki) — 2026-11-20; decyzje P1–P5
 w `docs/demo-decisions.md`.
 
-## Krok 8 — hardening + seed demo
+## Krok 8 — hardening + dane startowe
 
 Edge case'y /api/lead, Lighthouse >= 95 mobile, test formularza
-i porównywarki w 5 językach. Seed danych demo: jachty per brand,
+i porównywarki w 4 językach. Dane startowe: jachty per brand,
 lokalizacje świat (realne showroomy z publicznych stron brandów,
-jeśli dane produkcyjne nie dotarły) — na preview deploy, nie prod.
+dopóki nie ma danych od klienta) — w jakości produkcyjnej, podmienialne
+na dane klienta bez zmian w kodzie.
 
 ## Krok 9 — cała treść w CMS (Sanity) + podgląd przed publikacją
 
 Plan, decyzje, podkroki 9.1–9.6 i postęp: **`docs/cms-plan.md`**
 (tracker — czytać na początku każdej sesji nad CMS-em).
 
-## Poza MVP — nie implementuj, nie przygotowuj
+## Poza pierwszą wersją — nie implementuj, nie przygotowuj
 
-Konfigurator, newsletter, pełnotekstowa wyszukiwarka
+Konfigurator, pełnotekstowa wyszukiwarka
 z podpowiedziami, automatyczny routing regionalny leadów, blog w 3.
 języku. (Preview mode Sanity przeniesiony do kroku 9 — decyzja
-2026-10-07.)
+2026-10-07. Newsletter wraca do zakresu — decyzja 2026-10-14; krok
+i dostawca do ustalenia.)

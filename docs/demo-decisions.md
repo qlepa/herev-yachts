@@ -1,7 +1,8 @@
 # Decyzje do przeglądu z klientem
 
-Od 2026-12-02 projekt robi jedna osoba: budujemy całość, aż uznamy, że
-jest gotowa, i dopiero wtedy pokazujemy ją klientowi — jego uwagi
+Od 2026-12-02 projekt robi jedna osoba: budujemy wersję produkcyjną (nie
+POC ani demo), aż uznamy, że jest gotowa, i dopiero wtedy pokazujemy ją
+klientowi — jego uwagi
 przychodzą po pokazie. Nie czekamy na klienta: decyzje produktowe, UX,
 treści i zakresu podejmujemy bez niego, a każdą zapisujemy tutaj, żeby na
 pokazie dało się je przejść punkt po punkcie (zasady: CLAUDE.md →

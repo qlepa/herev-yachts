@@ -145,6 +145,10 @@ they judge it ready, then presents it to the client. The client's
 remarks come only after that presentation — nobody else (client,
 content team, agency) is in the loop before then.
 
+- The target is the production version, not a POC or demo: every step
+  ships deployable, production-quality code — no throwaway shortcuts
+  "for the presentation" to be rewritten later. Placeholders are only
+  for client content (texts, photos, data), never for code.
 - The user decides. Product, UX, scope, copy, design, changes to
   external contracts, ambiguity in the brief = ask the user BEFORE
   writing code, with a recommendation (not an open question).
