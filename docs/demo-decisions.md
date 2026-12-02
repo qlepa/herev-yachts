@@ -1,9 +1,12 @@
 # Decyzje do przeglądu z klientem
 
-Od 2026-11-20 pracujemy „najpierw dopieszczamy, potem klient zgłasza
-poprawki”: decyzje produktowe podejmujemy sami, a każdą zapisujemy tutaj,
-żeby na pokazie dało się je przejść punkt po punkcie. Kolumna „Jak zmienić”
-mówi, ile kosztuje odwrócenie decyzji.
+Od 2026-12-02 projekt robi jedna osoba: budujemy całość, aż uznamy, że
+jest gotowa, i dopiero wtedy pokazujemy ją klientowi — jego uwagi
+przychodzą po pokazie. Nikt nie jest pytany po drodze: decyzje produktowe,
+UX, treści i zakresu podejmujemy sami, a każdą zapisujemy tutaj, żeby na
+pokazie dało się je przejść punkt po punkcie (zasady: CLAUDE.md →
+„Working mode”). Kolumna „Jak zmienić” mówi, ile kosztuje odwrócenie
+decyzji.
 
 | # | Data | Obszar | Decyzja | Dlaczego | Jak zmienić |
 |---|---|---|---|---|---|

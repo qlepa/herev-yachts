@@ -10,8 +10,8 @@ Details on demand: `docs/backlog-mvp.md` (work plan),
 `docs/cms-plan.md` (CMS migration plan + progress tracker — read first
 when working on the CMS), `docs/kontrakt-api-lead.md` (lead endpoint contract),
 `docs/kontrakt-locations.md` (locations data contract),
-`README-CONTENT.md` (content delivery format, Polish — binds the
-content team), `docs/design-handoff/` (visual reference, read-only).
+`README-CONTENT.md` (content delivery format, Polish — binds whoever
+delivers content after handover), `docs/design-handoff/` (visual reference, read-only).
 
 ## Principles
 
@@ -68,12 +68,14 @@ docs/             backlog, contracts, testing-strategy, design-handoff/
   unit + production build + dist tests + knip)
 - Never import from `src/lib/server/` into components, islands, or
   anything that ends up in the client bundle
-- Never add `client:*` without justification in the PR description;
+- Never add `client:*` without justification in the commit message;
   islands live only in `src/islands/`
 - Never change the content format (`src/content/`, image naming
-  conventions in `src/assets/`, locations.json format) — these are
-  external APIs with the people delivering data; changes require user
-  approval and are NOT refactoring
+  conventions in `src/assets/`, locations.json format) as a side
+  effect — it becomes the contract with whoever delivers data after
+  handover. A deliberate change is allowed when a task needs it: update
+  `README-CONTENT.md` / the contract docs in the same commit and log it
+  in `docs/demo-decisions.md`; it is NOT refactoring
 - Never "normalize" `pipedriveOptionLabel` — it must match the option
   label configured in Pipedrive character-for-character
 - Never hardcode email recipients — the endpoint reads them from
@@ -82,32 +84,37 @@ docs/             backlog, contracts, testing-strategy, design-handoff/
   the page does not exist
 - Never hardcode colors/spacing/fonts — tokens from `@theme` only
 - Never add UI component libraries (shadcn etc.) or new npm
-  dependencies without justification in the PR
+  dependencies without justification in the commit message
 - Never fire analytics beacons before consent (Consent Mode v2)
 - Never put secrets outside env; only `PUBLIC_`-prefixed variables
   may reach the client bundle
 
-## Do NOT Modify Without Explicit Instruction
+## Change Deliberately (never as a side effect)
+
+Allowed when the task needs it; check every consumer, then log the
+decision in `docs/demo-decisions.md`:
 
 - `src/styles/global.css` `@theme` section — tokens cascade everywhere
 - Collection schemas in terms of fields and semantics (code shape is
   fine to change)
-- `docs/design-handoff/` — historical reference, read-only
 - `scripts/import-locations` input/output format
+
+Read-only: `docs/design-handoff/` (historical reference).
 
 ## Definition of Done
 
 **New page:** 4 locale versions (en/pl/es/it — or missing content explicitly noted)
 + meta title/description + hreflang + images via astro:assets
 + Lighthouse mobile >= 95 not regressed (landing/brand/yacht)
-**New island:** justification in PR + `client:visible` (other
+**New island:** justification in the commit message + `client:visible` (other
 directives need separate justification) + data passed as build-time
 props, no client fetching
 **Endpoint change:** Zod validation shared with the client + unit test
 for logic in `src/lib/server/` (Vitest) + integration failure paths
 never lose a lead
 **Content/schema change:** build validates (build error, not silent
-fallback) + user approval if an external format is affected
+fallback) + contract docs updated and decision logged if an external
+format is affected
 **Every change:** tests per the matrix in `docs/testing-strategy.md` §7
 + `pnpm verify` green before push
 
@@ -136,16 +143,30 @@ new invariants). In short:
   snapshot tests; `scripts/compare-dist.ts` for migrations (HTML before =
   HTML after).
 
-## Escalation
+## Working mode (since 2026-12-02)
 
-Product decisions, changes to external contracts, ambiguity in the
-brief = ask the user BEFORE writing code. User = architect and
-reviewer; one backlog step = one PR.
+One-person project: the user builds the whole site (with Claude) until
+they judge it ready, then presents it to the client. The client's
+remarks come only after that presentation — nobody else (client,
+content team, agency) is in the loop before then.
+
+- Don't wait for anyone and don't ask about product, UX, scope, copy,
+  design or brief ambiguities: pick the most sensible option, build it,
+  and log it in `docs/demo-decisions.md` (what, why, cost to reverse).
+  That list is what the client reviews at the presentation.
+- Missing client input (content, photos, legal texts, domain, client
+  accounts) is never a blocker: use realistic placeholders/fixtures,
+  note the real-input item in `docs/launch-checklist.md`, move on.
+- Ask the user only for what only they can do or give (secrets/tokens,
+  paid accounts, manual dashboard steps), before `git push` (deploys
+  production), and before irreversible/destructive actions.
+- One backlog step = one commit straight on `master` (no branches/PRs).
 
 ## When Compacting Context
 
 Preserve: list of modified files, current backlog step, any violated
-rule from this file, open questions for the user.
+rule from this file, decisions not yet logged in `docs/demo-decisions.md`,
+anything waiting on the user (secrets, push, manual steps).
 
 ## Commands
 
