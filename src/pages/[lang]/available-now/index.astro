@@ -8,6 +8,7 @@ import { getLocalePaths, type Locale } from '../../../lib/i18n';
 import { loadTranslations } from '../../../lib/server/cms/uiStrings';
 import { getStockEntries, toStockCards } from '../../../lib/stock';
 import { staticPathProps } from '../../../lib/staticPaths';
+import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 
 export function getStaticPaths() {
   return getLocalePaths();
@@ -70,6 +71,7 @@ const pageDescription = t.stock.subheading;
       </div>
     </section>
 
+    <NewsletterSignup lang={lang} source="stock" variant="section" />
   </main>
 
   <SiteFooter lang={lang} t={t.footer} />

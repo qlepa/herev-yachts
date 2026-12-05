@@ -136,9 +136,11 @@ describe('sitemap', () => {
     expect(readFileSync(path.join(DIST, 'sitemap-index.xml'), 'utf8')).toContain(`${SITE}/sitemap-0.xml`);
   });
 
-  test('URL set = every page except 404 (one entry per page, nothing that is not a page)', () => {
+  test('URL set = every page except 404 and the newsletter confirmation (one entry per page, nothing that is not a page)', () => {
     const expected = pages()
       .filter((p) => !is404(p))
+      // The newsletter confirmation page is noindex and left out of the sitemap (A9).
+      .filter((p) => !p.route.includes('/newsletter/'))
       .map((p) => SITE + p.route)
       .sort();
     expect(entries().map((e) => e.loc).sort()).toEqual(expected);

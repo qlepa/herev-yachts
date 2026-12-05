@@ -31,7 +31,8 @@ const SECRETS: Record<string, string> = {
 };
 /** Flags that are legitimately unset in production. */
 // PUBLIC_GA4_ID: unset = no analytics (the banner offers only "viewed yachts"), the site works fully (P5, P19).
-const OPTIONAL = new Set(['SANITY_PREVIEW', 'PUBLIC_INDEXING_ENABLED', 'HEALTH_KEY', 'PUBLIC_GA4_ID']);
+// BREVO_*: newsletter is optional — without it the form is simply not rendered (A9).
+const OPTIONAL = new Set(['SANITY_PREVIEW', 'PUBLIC_INDEXING_ENABLED', 'HEALTH_KEY', 'PUBLIC_GA4_ID', 'BREVO_API_KEY', 'BREVO_NEWSLETTER_LISTS', 'BREVO_DOI_TEMPLATES']);
 
 function get(headers: Record<string, string> = { 'x-health-key': SECRETS.HEALTH_KEY }) {
   const request = new Request('https://herev.com/api/health', { headers });

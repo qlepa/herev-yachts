@@ -27,6 +27,11 @@ jobs:
       # Test GA4 id: the build carries the cookie banner, so dist and browser
       # tests check the consent path (no request to Google before consent).
       PUBLIC_GA4_ID: G-E2ETEST000
+      # Placeholder Brevo config: the build renders the newsletter form so the
+      # browser tests reach it (/api/newsletter is mocked there; never called).
+      BREVO_API_KEY: e2e-placeholder
+      BREVO_NEWSLETTER_LISTS: 'en:1,pl:2,es:3,it:4'
+      BREVO_DOI_TEMPLATES: 'en:1,pl:2,es:3,it:4'
     steps:
       - uses: actions/checkout@v4
 

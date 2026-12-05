@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   BUDGET_RANGES,
   fieldErrorsFromServer,
@@ -17,6 +17,7 @@ import {
 } from '../lib/lead';
 import { trackEvent } from '../lib/consent';
 import { readViewed, type ViewedItem } from '../lib/viewed';
+import { useTurnstile } from './useTurnstile';
 import { countryFromLanguage, countryOptions } from '../lib/countries';
 import type { LeadFormMoreStrings } from '../lib/lead-strings';
 
@@ -82,32 +83,6 @@ interface Props {
 }
 
 type Status = 'idle' | 'sending' | 'done' | 'error';
-
-declare global {
-  interface Window {
-    turnstile?: {
-      render: (el: HTMLElement, opts: Record<string, unknown>) => string;
-      reset: (id: string) => void;
-    };
-  }
-}
-
-const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-
-function loadTurnstile(): Promise<void> {
-  if (window.turnstile) return Promise.resolve();
-  return new Promise((resolve, reject) => {
-    const existing = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);
-    const script = existing ?? document.createElement('script');
-    script.addEventListener('load', () => resolve(), { once: true });
-    script.addEventListener('error', () => reject(new Error('turnstile script')), { once: true });
-    if (!existing) {
-      script.src = TURNSTILE_SRC;
-      script.async = true;
-      document.head.appendChild(script);
-    }
-  });
-}
 
 function readUtm(): LeadInput['utm'] {
   try {
@@ -256,55 +231,8 @@ export default function LeadForm({
     setViewed(readViewed().filter((i) => !own.has(i.key)));
   }, [more, variant, context.yachtKey, context.stockKey, context.comparedKeys]);
   const [errors, setErrors] = useState<Partial<Record<LeadFieldError, true>>>({});
-  const widgetRef = useRef<HTMLDivElement>(null);
-  const widgetId = useRef<string | undefined>(undefined);
-  const tokenRef = useRef<string | undefined>(undefined);
-  const tokenWaiters = useRef<Array<(t: string | undefined) => void>>([]);
-  const started = useRef(false);
-
-  const setToken = (t: string | undefined) => {
-    tokenRef.current = t;
-    if (t) {
-      tokenWaiters.current.forEach((w) => w(t));
-      tokenWaiters.current = [];
-    }
-  };
-
   // Turnstile only once the visitor starts filling in the form.
-  const startTurnstile = () => {
-    if (started.current || !turnstileSiteKey) return;
-    started.current = true;
-    loadTurnstile()
-      .then(() => {
-        if (!widgetRef.current || !window.turnstile) return;
-        widgetId.current = window.turnstile.render(widgetRef.current, {
-          sitekey: turnstileSiteKey,
-          appearance: 'interaction-only',
-          language: context.lang,
-          callback: (t: string) => setToken(t),
-          'expired-callback': () => setToken(undefined),
-          'error-callback': () => setToken(undefined),
-        });
-      })
-      .catch(() => {
-        started.current = false;
-      });
-  };
-
-  useEffect(() => () => tokenWaiters.current.forEach((w) => w(undefined)), []);
-
-  const waitForToken = (): Promise<string | undefined> => {
-    if (!turnstileSiteKey) return Promise.resolve(undefined);
-    if (tokenRef.current) return Promise.resolve(tokenRef.current);
-    startTurnstile();
-    return new Promise((resolve) => {
-      const timer = setTimeout(() => resolve(undefined), 15_000);
-      tokenWaiters.current.push((t) => {
-        clearTimeout(timer);
-        resolve(t);
-      });
-    });
-  };
+  const turnstile = useTurnstile(turnstileSiteKey, context.lang);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -345,7 +273,7 @@ export default function LeadForm({
     setStatus('sending');
 
     try {
-      const turnstileToken = await waitForToken();
+      const turnstileToken = await turnstile.waitForToken();
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -358,8 +286,7 @@ export default function LeadForm({
         if (Object.keys(fieldErrors).length) {
           setErrors(fieldErrors);
           setStatus('idle');
-          setToken(undefined);
-          if (widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current);
+          turnstile.reset();
           return;
         }
       }
@@ -370,10 +297,7 @@ export default function LeadForm({
       trackEvent('generate_lead', { lead_source: context.source, brand: context.brand });
     } catch {
       setStatus('error');
-      if (widgetId.current && window.turnstile) {
-        setToken(undefined);
-        window.turnstile.reset(widgetId.current);
-      }
+      turnstile.reset();
     }
   };
 
@@ -404,7 +328,7 @@ export default function LeadForm({
       aria-label="Enquiry form"
       noValidate
       onSubmit={onSubmit}
-      onFocusCapture={startTurnstile}
+      onFocusCapture={turnstile.start}
       className={compact ? undefined : 'max-w-[640px]'}
     >
       {showIntent && more && (
@@ -581,7 +505,7 @@ export default function LeadForm({
       </label>
       {fieldError('consent')}
 
-      <div ref={widgetRef} className="mb-4 empty:hidden" />
+      <div ref={turnstile.widgetRef} className="mb-4 empty:hidden" />
 
       {/* Phones: submit and the brochure link stack at full width instead of ragged widths. */}
       <div className={compact ? '' : 'grid grid-cols-1 gap-3 sm:flex sm:flex-wrap [&_a]:justify-center'}>

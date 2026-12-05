@@ -38,7 +38,7 @@ export default defineConfig({
         locales: { en: 'en', pl: 'pl', es: 'es', it: 'it' },
       },
       // `/` is only a redirect stub to /en/ — not a page for crawlers.
-      filter: (page) => !page.includes('/404') && !page.includes('/admin') && page !== 'https://herev.com/',
+      filter: (page) => !page.includes('/404') && !page.includes('/admin') && !page.includes('/newsletter/') && page !== 'https://herev.com/',
     }),
     ...(cmsMode ? [cmsPreview()] : []),
   ],

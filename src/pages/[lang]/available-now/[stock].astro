@@ -9,6 +9,7 @@ import YachtGallery from '../../../components/sections/YachtGallery.astro';
 import YachtSpecs from '../../../components/sections/YachtSpecs.astro';
 import YachtLeadModule from '../../../components/sections/YachtLeadModule.astro';
 import RecordView from '../../../components/RecordView.astro';
+import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import TextLink from '../../../components/ui/TextLink.astro';
 import MobileCta from '../../../components/ui/MobileCta.astro';
 import { entryLocales, LOCALES, type Locale } from '../../../lib/i18n';
@@ -197,6 +198,7 @@ const seoDescription = data.seo?.description ?? `${fullName} (${data.year}), ${p
       modelValue={`${fullName} (${data.year})`}
     />
 
+    <NewsletterSignup lang={lang} source="stock" variant="section" />
     <RecordView itemKey={data.translationKey} name={`${fullName} (${data.year})`} />
     <MobileCta enquireLabel={t.yachtPage.mobileCta.enquire} />
 

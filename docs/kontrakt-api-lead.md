@@ -159,3 +159,19 @@ paleta zinlinowana, wartości hex lustrzane do `@theme`):
   `uiStrings` (nie są UI strony); ewentualne przeniesienie = osobna decyzja.
   Do czasu weryfikacji domeny w Resend potwierdzenia na obce adresy są
   odrzucane przez `onboarding@resend.dev` i lądują w logu jako warn.
+
+## Newsletter: POST /api/newsletter (A9, P24, 2026-12-05)
+
+- Payload (schemat `newsletterSchema`, `src/lib/newsletter.ts`): `email`,
+  `lang`, `source` (`footer` | `stock`), `consent: true`, `consentText`,
+  `turnstileToken`. Kolejność jak przy leadzie: Turnstile → schemat → Brevo.
+- Brevo, double opt-in (`POST /v3/contacts/doubleOptinConfirmation`): kontakt
+  trafia na listę dopiero po kliknięciu linku w mailu potwierdzającym.
+  Jedna lista i jeden szablon DOI na język — bez własnych atrybutów kontaktu
+  (`src/lib/server/newsletter/brevo.ts`). Link prowadzi na
+  `/{lang}/newsletter/confirmed/` (noindex, poza mapą strony).
+- Env: `BREVO_API_KEY`, `BREVO_NEWSLETTER_LISTS`, `BREVO_DOI_TEMPLATES`
+  (`"en:3,pl:4,es:5,it:6"`). Brak którejkolwiek = formularz nie jest
+  renderowany, endpoint odpowiada `503 unavailable`.
+- Odpowiedzi: `200 {ok:true}` (sprawdź skrzynkę), `400 {error:'turnstile'|
+  'validation', fields}`, `502 {error:'delivery'}` (szczegóły Brevo w logu).

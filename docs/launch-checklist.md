@@ -113,6 +113,10 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
       `Viewing / sea trial`, `Financing`), `Viewed yachts`, `Country`,
       `Purchase timeline`, `Budget`, `Trade-in`, `Quiz answers` (`docs/kontrakt-api-lead.md`);
       bez nich wartości lądują w notatce dealu
+- [ ] Brevo (newsletter, P24): konto, nadawca/domena zweryfikowana, 4 listy
+      i 4 szablony double opt-in (link `{{ params.DOIurl }}`), zmienne
+      `BREVO_API_KEY`, `BREVO_NEWSLETTER_LISTS`, `BREVO_DOI_TEMPLATES` na Vercelu;
+      testowy zapis w 4 językach. Bez nich formularz zapisu się nie pokazuje
 - [ ] `LEAD_FROM_EMAIL` (zweryfikowany nadawca Resend) i `LEAD_FALLBACK_EMAIL`
       ustawione na Vercelu
 - [ ] Resend: zweryfikowana domena nadawcy (SPF, DKIM, DMARC) — bez niej

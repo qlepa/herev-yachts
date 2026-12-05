@@ -418,7 +418,7 @@ Odhaczać przy migracji. Lista z przeglądu komponentów, stron i wysp.
 - [ ] (2026-12-05, A1/A2/A4) Nowe teksty tylko w kodzie: sekcja „Jak to
       działa” na stronie głównej (`src/lib/home-strings.ts`), podpisy liczb
       liczonych z danych i teksty kart dealerów (`src/lib/network-strings.ts`),
-      quiz doboru łodzi (`src/lib/quiz-strings.ts`), porównania rywali i link ze stron marek (`compareTeaser`
+      quiz doboru łodzi (`src/lib/quiz-strings.ts`), newsletter (`src/lib/newsletter.ts`), porównania rywali i link ze stron marek (`compareTeaser`
       w `src/lib/home-strings.ts`), intencja / oglądane / krok 2 formularza (`leadFormMore`
       w `src/lib/lead-strings.ts`), baner cookies (`src/lib/consent.ts`)
 

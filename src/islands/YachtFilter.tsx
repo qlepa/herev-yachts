@@ -206,7 +206,7 @@ function FilterSections({
           <ul className="space-y-2">
             {[...categoryCounts.entries()].map(([key, { label, count }]) => (
               <li key={key}>
-                <label className="flex items-center justify-between gap-2 cursor-pointer group">
+                <label className="flex items-center justify-between gap-2 min-h-6 cursor-pointer group">
                   <span className="flex items-center gap-2">
                     <input
                       type="checkbox"
@@ -233,7 +233,7 @@ function FilterSections({
         <ul className="space-y-2">
           {[...brandCounts.entries()].map(([key, { label, count }]) => (
             <li key={key}>
-              <label className="flex items-center justify-between gap-2 cursor-pointer group">
+              <label className="flex items-center justify-between gap-2 min-h-6 cursor-pointer group">
                 <span className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -260,7 +260,7 @@ function FilterSections({
           <ul className="space-y-2">
             {LENGTH_BUCKETS.filter((b) => bucketCounts.has(b.key)).map((b) => (
               <li key={b.key}>
-                <label className="flex items-center justify-between gap-2 cursor-pointer group">
+                <label className="flex items-center justify-between gap-2 min-h-6 cursor-pointer group">
                   <span className="flex items-center gap-2">
                     <input
                       type="radio"

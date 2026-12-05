@@ -3,6 +3,7 @@ import type { Locale } from '../lib/i18n';
 import type { Translations } from '../lib/i18n-strings';
 import { consentStrings } from '../lib/consent';
 import { textPageHref } from '../lib/textPages';
+import NewsletterSignup from './NewsletterSignup.astro';
 
 interface Props {
   lang: Locale;
@@ -23,6 +24,7 @@ const legalLinks = (Astro.locals.textPages ?? []).filter((p) => p.locale === lan
 ---
 
 <footer class="bg-ink text-white">
+  <div class="max-w-[1440px] mx-auto px-gutter pt-10 empty:hidden border-t border-[var(--color-line-on-ink)]"><NewsletterSignup lang={lang} source="footer" /></div>
   <div class="max-w-[1440px] mx-auto px-gutter py-8 border-t border-[var(--color-line-on-ink)]">
     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <nav aria-label="Brands" class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-micro tracking-mono text-[var(--color-paper-72)] uppercase">

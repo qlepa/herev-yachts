@@ -1,0 +1,35 @@
+---
+/** Where the Brevo confirmation link lands (A9). Not for search engines. */
+import Layout from '../../../layouts/Layout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import Btn from '../../../components/ui/Btn.astro';
+import { getLocalePaths, type Locale } from '../../../lib/i18n';
+import { loadTranslations } from '../../../lib/server/cms/uiStrings';
+import { newsletterStrings } from '../../../lib/newsletter';
+import { staticPathProps } from '../../../lib/staticPaths';
+
+export function getStaticPaths() {
+  return getLocalePaths();
+}
+
+const { lang } = Astro.params as { lang: Locale };
+// Rendered on demand on the CMS deployment, where getStaticPaths does not run.
+if (!(await staticPathProps(Astro, getStaticPaths))) return new Response(null, { status: 404 });
+const t = await loadTranslations(lang, Astro);
+const s = newsletterStrings[lang];
+---
+
+<Layout lang={lang} title={`${s.confirmedHeading} ${Astro.locals.siteSettings.titleSuffix}`} description={s.body} noindex={true}>
+  <SiteHeader lang={lang} variant="ink" currentPath="" nav={t.nav} />
+
+  <main class="min-h-[60vh] flex items-center bg-paper">
+    <div class="max-w-[720px] mx-auto px-gutter py-section text-center w-full">
+      <h1 class="font-display text-h1 text-ink mb-4" style="font-weight: 400;">{s.confirmedHeading}</h1>
+      <p class="text-body text-[var(--color-ink-70)] leading-relaxed mb-8">{s.confirmedBody}</p>
+      <Btn variant="outline" href={`/${lang}/`}>{s.confirmedBack}</Btn>
+    </div>
+  </main>
+
+  <SiteFooter lang={lang} t={t.footer} />
+</Layout>

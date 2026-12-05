@@ -85,7 +85,7 @@ poprawki adresów z `docs/locations-import-report.md`.
 Wejście na stronie głównej i stronach marek; decyzja o statycznych
 stronach „A vs B” dla par rywali (SEO).
 
-### A6. Alert o łodziach od ręki (K7, cel drugi) — P1
+### A6. Alert o łodziach od ręki (K7, cel drugi) — P1 → włączony w A9 (P24)
 Zapis kryteriów (marka, długość, budżet) + e-mail; mail przy nowym
 egzemplarzu. Wymaga decyzji o dostawcy wysyłek (razem z A9).
 
@@ -96,7 +96,7 @@ egzemplarzu. Wymaga decyzji o dostawcy wysyłek (razem z A9).
 Zapytanie o finansowanie/leasing z poziomu modelu i egzemplarza (dziś
 checkbox + sekcja obiecująca rozmowę).
 
-### A9. Newsletter — P1
+### A9. Newsletter — P1 ✅ kod 2026-12-05 (P24; czeka na konto Brevo)
 W zakresie od 2026-10-14. Dostawca, zgoda, miejsce na stronie —
 rekomendacja razem z A6 (ten sam dostawca list mailowych).
 
@@ -153,6 +153,8 @@ w 4 językach.
 - Test edycji strony głównej z podglądu (kryterium 9.3a).
 - Docelowe PDF-y poradnika (`public/guide/`, te same nazwy).
 - Dane dealerów.
+- Brevo (A9): konto, 4 listy (po jednej na język), 4 szablony DOI, klucz API
+  → `BREVO_API_KEY`, `BREVO_NEWSLETTER_LISTS`, `BREVO_DOI_TEMPLATES` na Vercelu.
 
 ## Etap B — pokaz klientowi
 

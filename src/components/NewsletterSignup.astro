@@ -1,0 +1,66 @@
+---
+/**
+ * Newsletter sign-up block (A9, P24) — footer and the available-now pages.
+ * Rendered only when Brevo is configured (BREVO_API_KEY, BREVO_NEWSLETTER_LISTS,
+ * BREVO_DOI_TEMPLATES — read at build, only the yes/no reaches the page):
+ * no form that cannot work.
+ */
+import NewsletterForm from '../islands/NewsletterForm';
+import type { Locale } from '../lib/i18n';
+import { newsletterStrings, type NewsletterInput } from '../lib/newsletter';
+import { findTextPage, textPageHref } from '../lib/textPages';
+
+interface Props {
+  lang: Locale;
+  source: NewsletterInput['source'];
+  /** Larger heading for the invitation on the available-now pages. */
+  variant?: 'footer' | 'section';
+}
+
+const { lang, source, variant = 'footer' } = Astro.props;
+const env = import.meta.env;
+const enabled = Boolean(env.BREVO_API_KEY && env.BREVO_NEWSLETTER_LISTS && env.BREVO_DOI_TEMPLATES);
+const s = newsletterStrings[lang];
+const policy = findTextPage(Astro.locals.textPages ?? [], lang, 'privacy');
+const privacyLink = policy ? { href: textPageHref(policy), text: policy.title } : undefined;
+const heading = variant === 'section' ? s.stockHeading : s.heading;
+const body = variant === 'section' ? s.stockBody : s.body;
+---
+
+{enabled && variant === 'section' && (
+  <section class="bg-ink text-white py-section">
+    <div class="max-w-[1440px] mx-auto px-gutter grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1fr] lg:gap-16 items-start">
+      <div>
+        <h2 class="font-display text-h2 text-white leading-tight m-0 mb-3" style="font-weight: 400;">{heading}</h2>
+        <p class="text-[var(--color-paper-72)] text-body leading-relaxed m-0 max-w-[460px]">{body}</p>
+      </div>
+      <NewsletterForm
+        client:visible
+        lang={lang}
+        source={source}
+        strings={s}
+        privacyLink={privacyLink}
+        turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+      />
+    </div>
+  </section>
+)}
+
+{enabled && variant === 'footer' && (
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-[1fr_auto] md:items-start">
+    <div>
+      <p class="font-display text-white leading-tight m-0 mb-2 text-[1.25rem]" style="font-weight: 400;">
+        {heading}
+      </p>
+      <p class="text-[var(--color-paper-72)] text-sm leading-relaxed m-0 max-w-[460px]">{body}</p>
+    </div>
+    <NewsletterForm
+      client:visible
+      lang={lang}
+      source={source}
+      strings={s}
+      privacyLink={privacyLink}
+      turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+    />
+  </div>
+)}
