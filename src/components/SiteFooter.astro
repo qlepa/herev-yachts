@@ -4,6 +4,7 @@ import type { Translations } from '../lib/i18n-strings';
 import { consentStrings } from '../lib/consent';
 import { textPageHref } from '../lib/textPages';
 import NewsletterSignup from './NewsletterSignup.astro';
+import { aboutStrings } from '../lib/about-strings';
 
 interface Props {
   lang: Locale;
@@ -33,7 +34,8 @@ const legalLinks = (Astro.locals.textPages ?? []).filter((p) => p.locale === lan
         ))}
       </nav>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-micro tracking-mono text-[var(--color-paper-72)]">
-        <p class="opacity-50">{t.legal}</p>
+        <p>{t.legal}</p>
+        <a href={`/${lang}/about/`} class="uppercase underline-offset-4 hover:underline hover:text-white">{aboutStrings[lang].title}</a>
         {legalLinks.map((p) => (
           <a href={textPageHref(p)} class="uppercase underline-offset-4 hover:underline hover:text-white">{p.title}</a>
         ))}

@@ -251,3 +251,15 @@ describe('rival comparisons (A5)', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('placeholders (A10)', () => {
+  test('no "[■ …]" placeholder on a page search engines may index', () => {
+    const bad: string[] = [];
+    for (const p of pages()) {
+      const robots = p.dom.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '';
+      if (/noindex/.test(robots)) continue;
+      if (p.dom.querySelector('body')?.text.includes('[■')) bad.push(p.route);
+    }
+    expect(bad).toEqual([]);
+  });
+});

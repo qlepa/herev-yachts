@@ -79,14 +79,14 @@ const langLabels: Record<Locale, string> = {
 
     <!-- Desktop: lang switcher + CTA -->
     <div class="hidden md:flex items-center gap-6 shrink-0">
-      <div class="flex items-center gap-[6px] font-mono text-micro tracking-mono opacity-60">
+      <div class="flex items-center gap-[6px] font-mono text-micro tracking-mono">
         {LOCALES.map((l, i) => (
           <>
             <a
               href={localePath(l)}
               class:list={[
                 'hover:opacity-100 transition-opacity',
-                l === lang ? 'opacity-100 font-bold' : 'opacity-60',
+                l === lang ? 'opacity-100 font-bold' : 'opacity-75',
               ]}
             >
               {langLabels[l]}
@@ -160,7 +160,7 @@ const langLabels: Record<Locale, string> = {
           href={localePath(l)}
           class:list={[
             'transition-opacity hover:opacity-100',
-            l === lang ? 'text-gilt opacity-100 font-bold' : 'text-white opacity-40',
+            l === lang ? 'text-gilt opacity-100 font-bold' : 'text-white opacity-75',
           ]}
         >
           {langLabels[l]}

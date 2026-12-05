@@ -324,10 +324,10 @@ export default function CompareTool({
                   </p>
                   {g.rows.map((r) => (
                     <div key={r.label} className="md:grid md:grid-cols-[200px_1fr] md:gap-8 py-3.5 border-b border-[var(--color-line)]">
-                      <span className="block font-mono text-[11px] tracking-[.08em] text-ink/55 mb-1.5 md:mb-0 md:self-center">{r.label}</span>
+                      <span className="block font-mono text-[11px] tracking-[.08em] text-[var(--color-ink-55)] mb-1.5 md:mb-0 md:self-center">{r.label}</span>
                       <div className="grid gap-3 md:gap-6" style={columns(n)}>
                         {r.values.map((v, i) => (
-                          <span key={i} className={`font-mono text-[13px] md:text-[14px] ${r.same ? 'text-ink/70' : 'font-bold text-ink'}`}>
+                          <span key={i} className={`font-mono text-[13px] md:text-[14px] ${r.same ? 'text-[var(--color-ink-70)]' : 'font-bold text-ink'}`}>
                             {v}
                           </span>
                         ))}
@@ -344,7 +344,7 @@ export default function CompareTool({
                   </p>
                   {anyStock && (
                     <div className="md:grid md:grid-cols-[200px_1fr] md:gap-8 py-3.5 border-b border-[var(--color-line)]">
-                      <span className="block font-mono text-[11px] tracking-[.08em] text-ink/55 mb-1.5 md:mb-0 md:self-center">{s.extras.availableNow}</span>
+                      <span className="block font-mono text-[11px] tracking-[.08em] text-[var(--color-ink-55)] mb-1.5 md:mb-0 md:self-center">{s.extras.availableNow}</span>
                       <div className="grid gap-3 md:gap-6" style={columns(n)}>
                         {selected.map((y) => (
                           <span key={y.translationKey} className="font-mono text-[12px]">
@@ -353,7 +353,7 @@ export default function CompareTool({
                                 {s.extras.viewUnit}
                               </a>
                             ) : (
-                              <span className="text-ink/40">—</span>
+                              <span className="text-[var(--color-ink-55)]">—</span>
                             )}
                           </span>
                         ))}
@@ -362,7 +362,7 @@ export default function CompareTool({
                   )}
                   {anyBrochure && (
                     <div className="md:grid md:grid-cols-[200px_1fr] md:gap-8 py-3.5 border-b border-[var(--color-line)]">
-                      <span className="block font-mono text-[11px] tracking-[.08em] text-ink/55 mb-1.5 md:mb-0 md:self-center">{s.extras.brochure}</span>
+                      <span className="block font-mono text-[11px] tracking-[.08em] text-[var(--color-ink-55)] mb-1.5 md:mb-0 md:self-center">{s.extras.brochure}</span>
                       <div className="grid gap-3 md:gap-6" style={columns(n)}>
                         {selected.map((y) => (
                           <span key={y.translationKey} className="font-mono text-[12px]">
@@ -371,7 +371,7 @@ export default function CompareTool({
                                 {s.extras.download}
                               </a>
                             ) : (
-                              <span className="text-ink/40">—</span>
+                              <span className="text-[var(--color-ink-55)]">—</span>
                             )}
                           </span>
                         ))}
@@ -397,7 +397,7 @@ export default function CompareTool({
                   {selected.map((y) => (
                     <div key={y.translationKey} className="flex flex-col gap-4">
                       <p className="font-mono font-bold text-[11px] tracking-mono uppercase text-ink md:hidden">{y.fullName}</p>
-                      {y.layouts.length === 0 && <span className="font-mono text-[12px] text-ink/40">—</span>}
+                      {y.layouts.length === 0 && <span className="font-mono text-[12px] text-[var(--color-ink-55)]">—</span>}
                       {y.layouts.map((l) => (
                         <figure key={l.src} className="bg-white">
                           <figcaption className="font-mono font-bold text-[10px] tracking-[.24em] uppercase text-ink text-center pt-4 pb-2">{l.title}</figcaption>

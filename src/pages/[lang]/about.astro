@@ -1,0 +1,100 @@
+---
+/** About Herev (A10): who runs the portal, how it stays independent, the network, data. Zero JS. */
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SectionLabel from '../../components/ui/SectionLabel.astro';
+import TextLink from '../../components/ui/TextLink.astro';
+import AdvisoryGrid from '../../components/sections/AdvisoryGrid.astro';
+import { getLocalePaths, type Locale } from '../../lib/i18n';
+import { loadTranslations } from '../../lib/server/cms/uiStrings';
+import { aboutStrings } from '../../lib/about-strings';
+import { howItWorks } from '../../lib/home-strings';
+import { atLeast, networkCounts } from '../../lib/locations';
+import { findTextPage, textPageHref } from '../../lib/textPages';
+import { staticPathProps } from '../../lib/staticPaths';
+
+export function getStaticPaths() {
+  return getLocalePaths();
+}
+
+const { lang } = Astro.params as { lang: Locale };
+// Rendered on demand on the CMS deployment, where getStaticPaths does not run.
+if (!(await staticPathProps(Astro, getStaticPaths))) return new Response(null, { status: 404 });
+const t = await loadTranslations(lang, Astro);
+const s = aboutStrings[lang];
+const how = howItWorks[lang];
+const counts = networkCounts();
+const privacy = findTextPage(Astro.locals.textPages ?? [], lang, 'privacy');
+const email = Astro.locals.siteSettings.email;
+const howHrefs = [`/${lang}/compare/`, `/${lang}/#lead`, `/${lang}/network/`];
+const steps = how.steps.map((step, i) => ({
+  number: String(i + 1).padStart(2, '0'),
+  title: step.title,
+  body: step.body,
+  link: { href: howHrefs[i]!, label: step.link },
+}));
+---
+
+<Layout lang={lang} title={`${s.title} ${Astro.locals.siteSettings.titleSuffix}`} description={s.description}>
+  <SiteHeader lang={lang} variant="ink" currentPath={`/${lang}/about/`} nav={t.nav} />
+
+  <main>
+    <section class="bg-paper pt-14 pb-section">
+      <div class="max-w-[1440px] mx-auto px-gutter">
+        <SectionLabel text={s.eyebrow} class="mb-4" />
+        <h1 class="font-display text-h1 text-ink mb-5 max-w-[760px]" style="font-weight: 400; letter-spacing: var(--tracking-tight);">{s.heading}</h1>
+        <p class="text-body text-[var(--color-ink-70)] leading-relaxed max-w-[640px] m-0">{s.intro}</p>
+      </div>
+    </section>
+
+    <AdvisoryGrid eyebrow={how.eyebrow} heading={how.heading} steps={steps} />
+
+    <section class="bg-paper py-section">
+      <div class="max-w-[1440px] mx-auto px-gutter">
+        <SectionLabel text={s.independence.eyebrow} class="mb-4" />
+        <h2 class="font-display text-h2 text-ink mb-10 max-w-[560px]" style="font-weight: 400;">{s.independence.heading}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {s.independence.points.map((point) => (
+            <div>
+              <h3 class="font-display text-h3 text-ink mb-3" style="font-weight: 400;">{point.title}</h3>
+              <p class="text-[var(--color-ink-70)] text-body leading-relaxed m-0">{point.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-ink text-white py-section">
+      <div class="max-w-[1440px] mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          <SectionLabel text={s.network.eyebrow} on="ink" class="mb-4" />
+          <h2 class="font-display text-h2 text-white mb-4" style="font-weight: 400;">{s.network.heading}</h2>
+          <p class="text-[var(--color-paper-72)] text-body leading-relaxed mb-6">
+            {s.network.body.replace('{locations}', atLeast(counts.locations)).replace('{countries}', String(counts.countries))}
+          </p>
+          <TextLink href={`/${lang}/network/`} on="ink">{s.network.link}</TextLink>
+        </div>
+        <div>
+          <SectionLabel text={s.data.eyebrow} on="ink" class="mb-4" />
+          <h2 class="font-display text-h2 text-white mb-4" style="font-weight: 400;">{s.data.heading}</h2>
+          <p class="text-[var(--color-paper-72)] text-body leading-relaxed mb-6">{s.data.body}</p>
+          {privacy && <TextLink href={textPageHref(privacy)} on="ink">{s.data.link}</TextLink>}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-paper py-section">
+      <div class="max-w-[1440px] mx-auto px-gutter"><div class="max-w-[760px]">
+        <SectionLabel text={s.company.eyebrow} class="mb-4" />
+        <h2 class="font-display text-h2 text-ink mb-4" style="font-weight: 400;">{s.company.heading}</h2>
+        <p class="text-body text-[var(--color-ink-70)] leading-relaxed mb-4">{s.company.body}</p>
+        <p class="text-body text-[var(--color-ink-70)] m-0">
+          {s.company.contact} <a href={`mailto:${email}`} class="text-teal underline underline-offset-2">{email}</a>
+        </p>
+      </div></div>
+    </section>
+  </main>
+
+  <SiteFooter lang={lang} t={t.footer} />
+</Layout>

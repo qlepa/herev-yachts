@@ -16,7 +16,7 @@ const PALETTE = {
   gilt: '#C9A45E',
   mist: '#C6CDCC',
   ink70: '#4C5E65',
-  ink55: '#6E7C82',
+  ink55: '#637177', // ink at 65% on white (P25)
 } as const;
 
 const FONT = "'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";

@@ -171,6 +171,9 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
       „nieznaleziony” i „przybliżona” w `docs/locations-import-report.md`
       poprawione (arkusz albo `scripts/import-locations/overrides.json`),
       ponowny import
+- [ ] **Strona „O Herev”**: dane firmy i skąd Herev ma przychody w miejsce
+      `[■ …]` w 4 językach (`src/lib/about-strings.ts`) — test dist nie
+      przepuści zaślepek na stronach indeksowanych
 - [ ] **Poradnik kupującego — docelowe PDF-y** w 4 językach w miejsce
       zaślepek: `public/guide/herev-yacht-buyers-guide-{en,pl,es,it}.pdf`
       (te same nazwy plików; mail z poradnikiem linkuje do nich)

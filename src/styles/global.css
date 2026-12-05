@@ -13,7 +13,7 @@
   --color-paper: #ECEFEE;
   --color-white: #FFFFFF;
   --color-teal:  #2C6E77;
-  --color-brass: #94702F;
+  --color-brass: #85642A; /* darkened from #94702F for 4.5:1 small text on paper (P25) */
   --color-gilt:  #C9A45E;
   --color-mist:  #C6CDCC;
 
@@ -22,7 +22,7 @@
   --color-line:        rgba(15,37,46,.14);
   --color-line-strong: rgba(15,37,46,.28);
   --color-ink-70:      rgba(15,37,46,.70);
-  --color-ink-55:      rgba(15,37,46,.55);
+  --color-ink-55:      rgba(15,37,46,.65); /* name kept; .55 → .65 for 4.5:1 on paper (P25) */
   --color-paper-72:    rgba(236,239,238,.72);
   --color-line-on-ink: rgba(236,239,238,.14);
 

@@ -100,7 +100,7 @@ checkbox + sekcja obiecująca rozmowę).
 W zakresie od 2026-10-14. Dostawca, zgoda, miejsce na stronie —
 rekomendacja razem z A6 (ten sam dostawca list mailowych).
 
-### A10. Zaufanie i jakość wizualna (K8) — P2
+### A10. Zaufanie i jakość wizualna (K8) — P2 ✅ częściowo 2026-12-05 (P25, P26): kontrast, strona „O Herev”; ⏳ zdjęcia hero marek od Tomasza; nagrody → A12
 Strona „O Herev / Jak to działa” (kto stoi za portalem, bezpłatność dla
 kupującego, co dzieje się z danymi); nagrody marek; osobne zdjęcia hero
 5 marek (dziś jedno z flagami Prestige); kontrast małego tekstu
@@ -115,6 +115,8 @@ SHIPYARDS”; plany pokładów z fixture'ów.
 Lista modeli: `docs/client/DRZEWO PRODUKTOWE(1).xlsx` (od Tomasza, poza
 repo) — 60 modeli 4 marek z typem, długością, kabinami, broszurą PDF
 i linkiem do producenta; Chris-Craft do dostarczenia.
+Marka dostaje pole „nagrody” (decyzja z A10, P26) — wpisywane w Studio,
+bez publikowania nagród, których nie da się sprawdzić.
 
 ### A13. CMS 9.5 — łodzie dostępne od ręki
 `docs/cms-plan.md` (cena opcjonalna, „sprzedany”).
@@ -153,6 +155,8 @@ w 4 językach.
 - Test edycji strony głównej z podglądu (kryterium 9.3a).
 - Docelowe PDF-y poradnika (`public/guide/`, te same nazwy).
 - Dane dealerów.
+- Zdjęcia hero 5 marek (dziś jeden plik z flagami Prestige) → `src/assets/brands/{marka}/hero.avif`.
+- Strona „O Herev”: dane firmy i model przychodów w miejsce `[■ …]` (`src/lib/about-strings.ts`).
 - Brevo (A9): konto, 4 listy (po jednej na język), 4 szablony DOI, klucz API
   → `BREVO_API_KEY`, `BREVO_NEWSLETTER_LISTS`, `BREVO_DOI_TEMPLATES` na Vercelu.
 

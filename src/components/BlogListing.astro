@@ -112,7 +112,7 @@ const pageTitle =
             {page > 1 ? (
               <a href={pageHref(page - 1)} rel="prev" class="text-teal hover:text-ink transition-colors duration-200">{p.newer}</a>
             ) : (
-              <span class="text-[var(--color-ink-55)] opacity-40" aria-hidden="true">{p.newer}</span>
+              <span class="text-[var(--color-ink-55)]" aria-hidden="true">{p.newer}</span>
             )}
             <ol class="flex flex-wrap items-center gap-2">
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
@@ -134,7 +134,7 @@ const pageTitle =
             {page < totalPages ? (
               <a href={pageHref(page + 1)} rel="next" class="text-teal hover:text-ink transition-colors duration-200">{p.older}</a>
             ) : (
-              <span class="text-[var(--color-ink-55)] opacity-40" aria-hidden="true">{p.older}</span>
+              <span class="text-[var(--color-ink-55)]" aria-hidden="true">{p.older}</span>
             )}
           </nav>
         )}
