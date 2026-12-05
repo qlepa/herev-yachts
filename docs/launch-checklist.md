@@ -112,7 +112,9 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
 - [ ] Resend: zweryfikowana domena nadawcy (SPF, DKIM, DMARC) — bez niej
       potwierdzenie do leada nie wychodzi (`onboarding@resend.dev` wysyła
       tylko na adres właściciela konta); po weryfikacji testowy lead z
-      obcym adresem i sprawdzenie, że potwierdzenie dotarło w 4 językach
+      obcym adresem i sprawdzenie, że potwierdzenie dotarło w 4 językach.
+      Dotyczy też poradnika — bez domeny poradnik nie dociera do nikogo poza
+      właścicielem konta
 - [ ] GA4: usługa w koncie Google klienta, `PUBLIC_GA4_ID` (G-…) na Vercelu
       tylko w `herev-yachts`, Production (w `herev-cms` nie — podgląd nie
       powinien zawyżać statystyk); w GA4 zdarzenie `generate_lead` oznaczone
@@ -155,6 +157,9 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
 - [x] `public/favicon.ico` (przeglądarki i czytniki RSS proszą o niego bez
       linku w HTML; link usunięty w T2, bo plik nie istniał) — 2026-11-20,
       bez przywracania linku
+- [ ] **Poradnik kupującego — docelowe PDF-y** w 4 językach w miejsce
+      zaślepek: `public/guide/herev-yacht-buyers-guide-{en,pl,es,it}.pdf`
+      (te same nazwy plików; mail z poradnikiem linkuje do nich)
 - [ ] **Polityka prywatności i polityka cookies od klienta** (we wszystkich
       językach startu) — wpisane w Studio jako „Strona tekstowa”
       i opublikowane; link w stopce pojawia się dopiero po publikacji.

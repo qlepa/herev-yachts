@@ -69,6 +69,6 @@ test('buyer’s guide request is a lead with source "guide"', async ({ page, lea
   await form.locator('[name=email]').fill('jan@example.com');
   await form.locator('[name=privacy]').check();
   await form.getByRole('button').click();
-  await expect(page.locator('#guide [role=status]')).toContainText('Poradnik jest w drodze.');
+  await expect(page.locator('#guide [role=status]')).toContainText('Sprawdź skrzynkę.');
   expect(lead.payloads[0]).toMatchObject({ source: 'guide', lang: 'pl', name: 'Jan Kowalski', email: 'jan@example.com' });
 });

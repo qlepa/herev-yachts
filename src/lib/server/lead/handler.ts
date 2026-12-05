@@ -14,6 +14,8 @@ export interface LeadDeps {
   sendMail: (message: { to: string[]; subject: string; text: string; html: string; replyTo?: string }) => Promise<void>;
   /** Used when Sanity has no recipients. */
   fallbackEmail: string | undefined;
+  /** Origin of the incoming request — absolute links in the confirmation (guide PDF). */
+  siteOrigin: string;
   log: Pick<Console, 'error' | 'warn'>;
   now?: () => number;
 }
@@ -127,7 +129,7 @@ export async function handleLead(rawBody: unknown, deps: LeadDeps): Promise<Lead
   // affects the outcome. Replies go to the dealer when one is known.
   if (lead.email) {
     try {
-      await deps.sendMail({ ...renderConfirmationMail(lead), to: [lead.email], replyTo: dealer?.email });
+      await deps.sendMail({ ...renderConfirmationMail(lead, deps.siteOrigin), to: [lead.email], replyTo: dealer?.email });
     } catch (err) {
       deps.log.warn(`lead: confirmation to ${lead.email} failed — ${err instanceof Error ? err.message : err}`);
     }

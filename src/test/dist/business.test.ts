@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import type { HTMLElement } from 'node-html-parser';
-import { clientScripts, contentEntries, isBlog, pages, islandProps } from './pages';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { guidePdfPath } from '../../lib/lead';
+import { clientScripts, contentEntries, DIST, isBlog, pages, islandProps } from './pages';
 
 /**
  * Business rules visible in the rendered HTML (docs/testing-strategy.md §3 L3):
@@ -212,5 +215,14 @@ describe('consent (Consent Mode v2)', () => {
       if (defaults && !/analytics_storage: 'denied'/.test(defaults.text)) bad.push(`${p.route}: consent default is not denied`);
     }
     expect(bad).toEqual([]);
+  });
+});
+
+describe("buyer's guide", () => {
+  test('the PDF the confirmation e-mail links to ships for every language', () => {
+    const missing = (['en', 'pl', 'es', 'it'] as const)
+      .map((lang) => guidePdfPath(lang))
+      .filter((p) => !existsSync(path.join(DIST, p)));
+    expect(missing).toEqual([]);
   });
 });

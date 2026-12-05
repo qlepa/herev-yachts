@@ -8,6 +8,14 @@ import { z } from 'astro/zod';
 export const LEAD_SOURCES = ['home', 'services', 'brand', 'yacht', 'stock', 'compare', 'guide'] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
+/**
+ * The buyer's guide PDF per language, served from `public/guide/`. Replace
+ * the file to publish a new edition; the confirmation e-mail links to it.
+ */
+export function guidePdfPath(lang: Lead['lang']): string {
+  return `/guide/herev-yacht-buyers-guide-${lang}.pdf`;
+}
+
 /** sessionStorage key written by the inline script in `Layout.astro`. */
 export const UTM_STORAGE_KEY = 'herev-utm';
 

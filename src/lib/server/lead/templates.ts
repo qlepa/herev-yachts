@@ -1,4 +1,4 @@
-import type { Lead } from '../../lead';
+import { guidePdfPath, type Lead } from '../../lead';
 import type { Dealer, DealResult } from './pipedrive';
 
 /**
@@ -204,8 +204,8 @@ interface ConfirmationCopy {
   /** Compare variant: label of the link back to the comparison. */
   comparisonLink: string;
   promise: string;
-  /** Replaces `promise` for a buyer's guide request. */
-  guidePromise: string;
+  /** Buyer's guide request: the mail delivers the PDF link instead of an enquiry receipt. */
+  guide: { subject: string; heading: string; ready: string; linkLabel: string; followUp: string };
   yourMessage: string;
   closing: string;
   signature: string;
@@ -221,7 +221,13 @@ const COPY: Record<Lead['lang'], ConfirmationCopy> = {
     about: 'Thank you for your interest in',
     comparisonLink: 'Your comparison',
     promise: 'An advisor will come back to you within one working day to arrange the next step.',
-    guidePromise: 'An advisor will send you the guide by e-mail within one working day — and will gladly answer any questions it raises.',
+    guide: {
+      subject: "Your yacht buyer's guide",
+      heading: 'Your guide is ready.',
+      ready: 'Thank you for your interest — here is your copy of the guide:',
+      linkLabel: "Download The Yacht Buyer's Guide (PDF)",
+      followUp: 'Questions as you read? Simply reply to this e-mail — an advisor will gladly help.',
+    },
     yourMessage: 'Your message',
     closing: 'Kind regards,',
     signature: 'The Herev team',
@@ -235,7 +241,13 @@ const COPY: Record<Lead['lang'], ConfirmationCopy> = {
     about: 'Dziękujemy za zainteresowanie:',
     comparisonLink: 'Twoje porównanie',
     promise: 'Doradca odezwie się w ciągu jednego dnia roboczego, aby ustalić kolejny krok.',
-    guidePromise: 'Doradca prześle Ci poradnik e-mailem w ciągu jednego dnia roboczego — i chętnie odpowie na pytania, które się przy nim pojawią.',
+    guide: {
+      subject: 'Twój poradnik kupującego jacht',
+      heading: 'Poradnik jest gotowy.',
+      ready: 'Dziękujemy za zainteresowanie — oto Twój egzemplarz poradnika:',
+      linkLabel: 'Pobierz poradnik kupującego jacht (PDF)',
+      followUp: 'Pojawiły się pytania? Po prostu odpowiedz na tego e-maila — doradca chętnie pomoże.',
+    },
     yourMessage: 'Twoja wiadomość',
     closing: 'Z wyrazami szacunku,',
     signature: 'Zespół Herev',
@@ -249,7 +261,13 @@ const COPY: Record<Lead['lang'], ConfirmationCopy> = {
     about: 'Gracias por su interés en',
     comparisonLink: 'Su comparación',
     promise: 'Un asesor se pondrá en contacto con usted en el plazo de un día laborable para acordar el siguiente paso.',
-    guidePromise: 'Un asesor le enviará la guía por correo electrónico en el plazo de un día laborable y responderá con gusto a cualquier pregunta.',
+    guide: {
+      subject: 'Su guía del comprador de yates',
+      heading: 'Su guía está lista.',
+      ready: 'Gracias por su interés. Aquí tiene su ejemplar de la guía:',
+      linkLabel: 'Descargar la guía del comprador de yates (PDF)',
+      followUp: '¿Le surgen preguntas al leerla? Basta con responder a este correo: un asesor le ayudará con gusto.',
+    },
     yourMessage: 'Su mensaje',
     closing: 'Atentamente,',
     signature: 'El equipo de Herev',
@@ -263,7 +281,13 @@ const COPY: Record<Lead['lang'], ConfirmationCopy> = {
     about: 'Grazie per il suo interesse per',
     comparisonLink: 'Il suo confronto',
     promise: 'Un consulente la ricontatterà entro un giorno lavorativo per concordare il passo successivo.',
-    guidePromise: 'Un consulente le invierà la guida via e-mail entro un giorno lavorativo e risponderà volentieri a qualsiasi domanda.',
+    guide: {
+      subject: "La sua guida all'acquisto dello yacht",
+      heading: 'La sua guida è pronta.',
+      ready: 'Grazie per il suo interesse. Ecco la sua copia della guida:',
+      linkLabel: "Scarica la guida all'acquisto dello yacht (PDF)",
+      followUp: 'Domande durante la lettura? Risponda semplicemente a questa e-mail: un consulente la aiuterà volentieri.',
+    },
     yourMessage: 'Il suo messaggio',
     closing: 'Cordiali saluti,',
     signature: 'Il team Herev',
@@ -286,13 +310,42 @@ function firstName(name: string): string {
   return name.trim().split(/\s+/)[0] ?? name;
 }
 
-export function renderConfirmationMail(lead: Lead): RenderedMail {
+const signOff = (copy: ConfirmationCopy) =>
+  `<p style="margin:0;font-size:15px;line-height:1.65;color:${PALETTE.ink};">${escapeHtml(copy.closing)}<br><span style="font-family:${FONT_DISPLAY};font-size:17px;">${escapeHtml(copy.signature)}</span></p>`;
+
+/** Buyer's guide request: delivers the PDF link (no enquiry receipt). */
+function renderGuideMail(lead: Lead, siteOrigin: string): RenderedMail {
+  const copy = COPY[lead.lang];
+  const guide = copy.guide;
+  const intro = copy.intro.replace('{name}', firstName(lead.name));
+  const url = new URL(guidePdfPath(lead.lang), siteOrigin).href;
+
+  const text = [intro, '', guide.ready, `${guide.linkLabel}: ${url}`, '', guide.followUp, '', copy.closing, copy.signature, '', copy.footer].join('\n');
+  const body = [
+    heading(guide.heading),
+    paragraph(escapeHtml(intro)),
+    paragraph(escapeHtml(guide.ready)),
+    `<p style="margin:6px 0 24px 0;"><a href="${escapeHtml(url)}" style="display:inline-block;padding:13px 22px;background:${PALETTE.teal};color:${PALETTE.white};font-size:14px;font-weight:600;text-decoration:none;border-radius:4px;">${escapeHtml(guide.linkLabel)}</a></p>`,
+    paragraph(escapeHtml(guide.followUp)),
+    rule(),
+    signOff(copy),
+  ].join('\n');
+
+  return { subject: guide.subject, text, html: shell({ preheader: guide.ready, body, footer: escapeHtml(copy.footer) }) };
+}
+
+/**
+ * `siteOrigin`: origin of the request that delivered the lead (server-side,
+ * never from the payload) — absolute links in the mail point there.
+ */
+export function renderConfirmationMail(lead: Lead, siteOrigin: string): RenderedMail {
+  if (lead.source === 'guide') return renderGuideMail(lead, siteOrigin);
   const copy = COPY[lead.lang];
   // The compare form sends the model names in `model`; the keys are the fallback.
   const what = lead.model ?? lead.comparedKeys?.join(' · ');
   const intro = copy.intro.replace('{name}', firstName(lead.name));
   const comparisonUrl = comparisonLink(lead);
-  const promise = lead.source === 'guide' ? copy.guidePromise : copy.promise;
+  const promise = copy.promise;
 
   const text = [
     intro,
@@ -326,7 +379,7 @@ export function renderConfirmationMail(lead: Lead): RenderedMail {
       ? `${rule()}<p style="margin:0 0 10px 0;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${PALETTE.ink55};">${escapeHtml(copy.yourMessage)}</p>${quote(lead.message)}`
       : '',
     rule(),
-    `<p style="margin:0;font-size:15px;line-height:1.65;color:${PALETTE.ink};">${escapeHtml(copy.closing)}<br><span style="font-family:${FONT_DISPLAY};font-size:17px;">${escapeHtml(copy.signature)}</span></p>`,
+    signOff(copy),
   ].join('\n');
 
   return {

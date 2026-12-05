@@ -24,9 +24,11 @@ Poradnik kupującego (2026-11-20, `docs/demo-decisions.md` P10):
 - Formularz „poradnik” na stronie głównej = zwykły lead z `source: 'guide'`
   (imię + e-mail + zgoda), `model` = nagłówek sekcji poradnika. Bez nowych
   pól w Pipedrive: tytuł dealu „{nagłówek} — {imię}”, bez dealera (brak marki).
-  Potwierdzenie do leada mówi, że doradca prześle poradnik e-mailem
-  w ciągu dnia roboczego — wysyłka PDF jest ręczna, dopóki poradnik
-  nie istnieje jako plik.
+  Od 2026-12-05 (P16) potwierdzenie do leada dostarcza poradnik: link do
+  `/guide/herev-yacht-buyers-guide-{lang}.pdf` (`guidePdfPath` w
+  `src/lib/lead.ts`) w domenie, na którą przyszedł request (origin z serwera,
+  nigdy z payloadu). Pliki w `public/guide/` — nowe wydanie = podmiana pliku;
+  test `dist` pilnuje, że wszystkie 4 istnieją.
 
 Egzemplarz od ręki (decyzje Tomasza 2026-10-20):
 

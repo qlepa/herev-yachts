@@ -66,6 +66,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       return sendMail(message, { apiKey: resendKey, from });
     },
     fallbackEmail: (env.LEAD_FALLBACK_EMAIL as string | undefined) || undefined,
+    siteOrigin: new URL(request.url).origin,
     log: console,
   });
   return json(result.status, result.body);

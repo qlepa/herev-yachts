@@ -25,6 +25,7 @@ function deps(overrides: Partial<LeadDeps> = {}) {
     loadRecipients: vi.fn(async () => ['a@herev.com', 'b@herev.com']),
     sendMail: vi.fn(async () => {}),
     fallbackEmail: 'fallback@herev.com',
+    siteOrigin: 'https://herev.com',
     log: { error: vi.fn(), warn: vi.fn() },
     ...overrides,
   };

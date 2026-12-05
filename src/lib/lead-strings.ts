@@ -30,8 +30,8 @@ export function leadFormStrings(t: Translations, cta = t.lead.cta, privacyPage?:
 
 /** After a buyer's guide request. Code-only until the guide section's texts get these fields in the CMS. */
 export const guideSuccess: Record<Locale, { heading: string; body: string }> = {
-  en: { heading: 'The guide is on its way.', body: 'An advisor will send it to your inbox within one working day.' },
-  pl: { heading: 'Poradnik jest w drodze.', body: 'Doradca prześle go na Twój adres e-mail w ciągu jednego dnia roboczego.' },
-  es: { heading: 'La guía está en camino.', body: 'Un asesor se la enviará por correo electrónico en el plazo de un día laborable.' },
-  it: { heading: 'La guida è in arrivo.', body: 'Un consulente te la invierà via e-mail entro un giorno lavorativo.' },
+  en: { heading: 'Check your inbox.', body: 'We have sent the guide to your e-mail address — it should arrive within a few minutes.' },
+  pl: { heading: 'Sprawdź skrzynkę.', body: 'Wysłaliśmy poradnik na Twój adres e-mail — powinien dotrzeć w ciągu kilku minut.' },
+  es: { heading: 'Revise su bandeja de entrada.', body: 'Le hemos enviado la guía por correo electrónico; debería llegar en unos minutos.' },
+  it: { heading: 'Controlla la tua casella di posta.', body: 'Ti abbiamo inviato la guida via e-mail: dovrebbe arrivare entro pochi minuti.' },
 };
