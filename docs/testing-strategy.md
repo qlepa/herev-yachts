@@ -458,7 +458,12 @@ zależności)
       (WCAG 2.2 AA bez `color-contrast` — tokeny) na 10 szablonach; desktop
       + mobile. Lokalnie `pnpm test:e2e` (build z testowym GA4, Edge bez
       pobierania przeglądarek), w CI po knip na tym samym buildzie
-- [ ] `@lhci/cli` + `budget.json`; krok w CI (warn) i nightly (error)
+- [x] `@lhci/cli` 0.15.1 (2026-12-05, A16): `lighthouserc.cjs` + `pnpm test:lighthouse`
+      (`scripts/lighthouse.ts`, lokalnie Edge), 3 szablony × 3 przebiegi, mediana;
+      wydajność < 0,95 ostrzega, < 0,90 błąd; dostępność ≥ 0,95; budżety bajtów per
+      typ zasobu jako asercje `resource-summary` (zamiast `budget.json` — LHCI nie
+      łączy pliku budżetów z asercjami). CI: krok z `continue-on-error`, nightly:
+      twardo (w werdykcie). `serve-dist.ts` kompresuje tekst gzipem jak Vercel
 - [ ] cache przeglądarek w Actions (dziś `playwright install chromium` przy każdym przebiegu, ~1 min)
 
 **Później (zależne od decyzji / kont):** e2e na żywych integracjach

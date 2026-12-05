@@ -111,11 +111,20 @@ jobs:
             'dist/client/**/*.html'
           fail: false
 
+      # Lighthouse, strict (docs/testing-strategy.md §3 L5): performance < 0.90
+      # or a byte budget exceeded fails the nightly (lighthouserc.cjs).
+      - name: Lighthouse
+        id: lighthouse
+        if: steps.build.outcome == 'success'
+        run: pnpm test:lighthouse
+        continue-on-error: true
+
       - name: Verdict
         run: |
-          echo "content=${{ steps.content.outcome }} build=${{ steps.build.outcome }} dist=${{ steps.dist.outcome }} links=${{ steps.links.outputs.exit_code }}"
+          echo "content=${{ steps.content.outcome }} build=${{ steps.build.outcome }} dist=${{ steps.dist.outcome }} links=${{ steps.links.outputs.exit_code }} lighthouse=${{ steps.lighthouse.outcome }}"
           [ "${{ steps.content.outcome }}" = success ] && [ "${{ steps.build.outcome }}" = success ] \
-            && [ "${{ steps.dist.outcome }}" = success ] && [ "${{ steps.links.outputs.exit_code }}" = 0 ]
+            && [ "${{ steps.dist.outcome }}" = success ] && [ "${{ steps.links.outputs.exit_code }}" = 0 ] \
+            && [ "${{ steps.lighthouse.outcome }}" = success ]
 
   report:
     needs: [health, content]

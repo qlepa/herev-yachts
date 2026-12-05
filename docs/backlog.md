@@ -131,10 +131,13 @@ Strony docelowe pod Google Ads / Meta (jeden cel, zgodność z reklamą);
 raport leadów według celu (katalog / od ręki / poradnik / porównanie /
 quiz); decyzja Consent Mode basic vs advanced przy koncie Google Ads.
 
-### A16. Hardening
+### A16. Hardening — Lighthouse CI ✅ 2026-12-05 (pomiar: główna 0,97, marka 0,97, jacht 0,95; dostępność 1,0)
 Edge case'y `/api/lead`, Lighthouse ≥ 95 mobile (CI: `@lhci/cli` +
 budżet — `docs/testing-strategy.md` T4), formularze i porównywarka
 w 4 językach.
+⏳ Decyzja: wideo w hero strony głównej to ~15,7 MB z Vimeo, także na
+telefonach (Lighthouse go nie karze, ale to koszt danych użytkownika) —
+rekomendacja: na mobile i przy „oszczędzaniu danych” tylko zdjęcie.
 
 ### A17. Sprzątanie po CMS + dokumentacja
 `src/content/{yachts,brands,stock}`, `src/assets/*`, nieużywane helpery;

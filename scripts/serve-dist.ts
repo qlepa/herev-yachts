@@ -7,6 +7,7 @@
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
+import { createGzip } from 'node:zlib';
 
 const ROOT = path.resolve(import.meta.dirname, '../dist/client');
 const PORT = Number(process.argv[2] ?? 4400);
@@ -44,6 +45,10 @@ createServer((req, res) => {
   }
   const file = resolveFile(req.url ?? '/');
   const served = file ?? path.join(ROOT, 'en/404/index.html');
-  res.writeHead(file ? 200 : 404, { 'content-type': TYPES[path.extname(served)] ?? 'application/octet-stream' });
-  createReadStream(served).pipe(res);
+  const type = TYPES[path.extname(served)] ?? 'application/octet-stream';
+  // Text compressed like on Vercel, so Lighthouse measures what production serves.
+  const gzip = /^(text\/|application\/(json|xml)|image\/svg)/.test(type) && /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''));
+  res.writeHead(file ? 200 : 404, { 'content-type': type, ...(gzip && { 'content-encoding': 'gzip', vary: 'accept-encoding' }) });
+  const stream = createReadStream(served);
+  (gzip ? stream.pipe(createGzip()) : stream).pipe(res);
 }).listen(PORT, () => console.log(`dist/client on http://localhost:${PORT}`));

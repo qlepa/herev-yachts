@@ -68,6 +68,12 @@ jobs:
       - name: Browser tests (Playwright + axe)
         run: pnpm exec playwright test
 
+      # Lighthouse on the same build (docs/testing-strategy.md §3 L5): a warning
+      # here, because GitHub runners make scores noisy; the nightly is strict.
+      - name: Lighthouse (warning only)
+        run: pnpm test:lighthouse
+        continue-on-error: true
+
       - name: Playwright traces
         if: failure()
         uses: actions/upload-artifact@v4

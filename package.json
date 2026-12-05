@@ -21,7 +21,8 @@
     "verify": "node scripts/verify.ts",
     "compare:master": "node scripts/compare-master.ts",
     "prepare": "node scripts/setup-hooks.ts",
-    "test:e2e": "node scripts/e2e.ts"
+    "test:e2e": "node scripts/e2e.ts",
+    "test:lighthouse": "node scripts/lighthouse.ts"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.1",
@@ -56,6 +57,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
     "@axe-core/playwright": "4.14.0",
+    "@lhci/cli": "0.15.1",
     "@playwright/test": "1.65.1",
     "@types/jsdom": "^30.0.0",
     "@vitest/coverage-v8": "4.1.10",

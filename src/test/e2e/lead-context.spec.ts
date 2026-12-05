@@ -38,10 +38,11 @@ test('step 2: optional answers go to /api/lead-details with the token from the l
   await expect(form.getByRole('radio', { name: 'Financing options' })).toBeChecked();
   await fillYachtForm(form);
   await form.getByRole('button', { name: /Send/ }).click();
-  expect(lead.payloads[0]).toMatchObject({ intent: 'financing', financing: true });
 
+  // Step 2 shows once /api/lead answered — only then is the payload recorded.
   const step2 = page.getByRole('form', { name: 'Help your advisor prepare' });
   await expect(step2).toBeVisible();
+  expect(lead.payloads[0]).toMatchObject({ intent: 'financing', financing: true });
   await step2.getByLabel('When are you planning to buy?').selectOption('3to12m');
   await step2.getByLabel('Budget').selectOption('1to3m');
   await step2.getByRole('radio', { name: 'Yes' }).check();
