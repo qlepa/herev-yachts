@@ -114,6 +114,7 @@ nie gubi. Do założenia w Pipedrive (Ustawienia → Pola danych → Deal):
 | `Purchase timeline` | Tekst | krok 2, np. `3–12 months` |
 | `Budget` | Tekst | krok 2, np. `€1m–3m` |
 | `Trade-in` | Tekst | krok 2: `Yes — {łódź}` / `Yes` / `No` |
+| `Quiz answers` | Tekst | quiz doboru łodzi (`source: 'quiz'`, P23), np. `use: weekend · people: family · …`; `model` = 3 polecone jachty |
 
 `/api/health` (check `pipedriveFields`) wypisuje pola, których brakuje.
 

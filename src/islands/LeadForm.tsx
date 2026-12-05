@@ -58,6 +58,8 @@ export interface LeadFormContext {
   comparedKeys?: string[];
   /** Page's model/unit name — shown read-only in the yacht variant. */
   model?: string;
+  /** Boat finder answers for the advisor (A7). */
+  quiz?: string;
 }
 
 interface Props {
@@ -327,6 +329,7 @@ export default function LeadForm({
       stockInterest: data.get('stockInterest') === 'on',
       intent: showIntent ? intent : undefined,
       viewed: viewed.length ? viewed.map((i) => i.name) : undefined,
+      quiz: context.quiz,
       consent: (data.get('privacy') === 'on') as true,
       consentText: strings.privacy,
       utm: readUtm(),

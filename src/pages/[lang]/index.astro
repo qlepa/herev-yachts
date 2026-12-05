@@ -21,6 +21,7 @@ import { getStockEntries, toStockCards } from '../../lib/stock';
 import { atLeast, networkCounts } from '../../lib/locations';
 import { statLabel } from '../../lib/network-strings';
 import { compareTeaser, howItWorks } from '../../lib/home-strings';
+import { quizStrings } from '../../lib/quiz-strings';
 import { compareHref, rivalPairs } from '../../lib/compare';
 import CompareTeaser from '../../components/sections/CompareTeaser.astro';
 import AdvisoryGrid from '../../components/sections/AdvisoryGrid.astro';
@@ -188,6 +189,7 @@ const networkStats = [
       cardCta={ct.cardCta}
       cta={ct.cta}
       ctaHref={compareHref(lang, [])}
+      secondary={{ href: `/${lang}/quiz/`, label: quizStrings[lang].entryLink }}
       pairs={rivalCards}
     />
 

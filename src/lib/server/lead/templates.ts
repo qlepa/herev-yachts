@@ -147,6 +147,7 @@ export function renderNotificationMail(
     ['Financing', lead.financing ? 'yes' : undefined],
     ['Intent', lead.intent && INTENT_LABELS[lead.intent]],
     ['Viewed yachts', lead.viewed?.join(', ')],
+    ['Boat finder answers', lead.quiz],
     ['Language', lead.lang],
     ['Page', lead.pageUrl],
     ['UTM', utm || undefined],

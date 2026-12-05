@@ -11,6 +11,8 @@ import type { BrandKey, CategoryKey } from '../../../content.config';
 import { loadTranslations } from '../../../lib/server/cms/uiStrings';
 import { getYachtHero } from '../../../lib/images';
 import { staticPathProps } from '../../../lib/staticPaths';
+import { quizStrings } from '../../../lib/quiz-strings';
+import TextLink from '../../../components/ui/TextLink.astro';
 
 export function getStaticPaths() {
   return getLocalePaths();
@@ -86,6 +88,11 @@ const pageDescription = t.yachtsPage.subheading;
         </h1>
         <p class="text-body text-[var(--color-ink-70)] leading-relaxed max-w-[480px]">
           {t.yachtsPage.subheading}
+        </p>
+        <!-- A7: the boat finder for visitors who don't know where to start. -->
+        <p class="text-body text-[var(--color-ink-70)] mt-5 mb-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          {quizStrings[lang].entryPrompt}
+          <TextLink href={`/${lang}/quiz/`}>{quizStrings[lang].entryLink}</TextLink>
         </p>
       </div>
     </section>

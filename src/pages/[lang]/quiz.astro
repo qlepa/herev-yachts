@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SectionLabel from '../../components/ui/SectionLabel.astro';
+import QuizTool from '../../islands/QuizTool';
+import type { QuizCandidate } from '../../islands/QuizTool';
+import { getLocalePaths, type Locale } from '../../lib/i18n';
+import { loadTranslations } from '../../lib/server/cms/uiStrings';
+import { getYachtHero } from '../../lib/images';
+import { brandDisplayMap } from '../../lib/stock';
+import { cabinCount } from '../../lib/format';
+import { leadFormMore, leadFormStrings } from '../../lib/lead-strings';
+import { quizStrings } from '../../lib/quiz-strings';
+import { findTextPage } from '../../lib/textPages';
+import { staticPathProps } from '../../lib/staticPaths';
+
+/** Boat finder (A7): five questions → three catalogue models → enquiry with the answers. */
+export function getStaticPaths() {
+  return getLocalePaths();
+}
+
+const { lang } = Astro.params as { lang: Locale };
+// Rendered on demand on the CMS deployment, where getStaticPaths does not run.
+if (!(await staticPathProps(Astro, getStaticPaths))) return new Response(null, { status: 404 });
+const t = await loadTranslations(lang, Astro);
+const s = quizStrings[lang];
+
+const lengthFmt = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const entries = await getCollection('yachts', (e) => e.id.startsWith(`${lang}/`) && !e.data.draft);
+const yachts: QuizCandidate[] = await Promise.all(
+  entries.map(async ({ data }) => {
+    const hero = await getYachtHero(data.translationKey, data.draft);
+    const thumb = hero ? await getImage({ src: hero, width: 480, format: 'webp' }) : null;
+    return {
+      key: data.translationKey,
+      brand: data.brand,
+      lengthM: data.lengthM,
+      cabins: data.cabins,
+      maxSpeedKn: data.maxSpeedKn,
+      category: data.category,
+      featured: data.featured,
+      fullName: `${brandDisplayMap[data.brand]} ${data.name}`,
+      href: `/${lang}/yachts/${data.brand}/${data.translationKey}/`,
+      imageSrc: thumb?.src ?? null,
+      facts: `${lengthFmt.format(data.lengthM)} m · ${cabinCount(data.cabins, lang)}`,
+    };
+  }),
+);
+
+const pageTitle = `${s.heading} ${Astro.locals.siteSettings.titleSuffix}`;
+---
+
+<Layout lang={lang} title={pageTitle} description={s.subheading}>
+  <SiteHeader lang={lang} variant="ink" currentPath={`/${lang}/quiz/`} nav={t.nav} />
+
+  <main>
+    <section class="bg-paper pt-14 pb-10">
+      <div class="max-w-[720px] mx-auto px-gutter">
+        <SectionLabel text={s.eyebrow} class="mb-4" />
+        <h1 class="font-display text-h1 text-ink mb-4" style="font-weight: 400; letter-spacing: var(--tracking-tight);">
+          {s.heading}
+        </h1>
+        <p class="text-body text-[var(--color-ink-70)] leading-relaxed m-0">{s.subheading}</p>
+      </div>
+    </section>
+
+    <!-- Island: stepwise questions need state; catalogue as build-time props. Top of the page, so client:visible hydrates at once. -->
+    <section class="bg-paper pb-section">
+      <QuizTool
+        client:visible
+        lang={lang}
+        yachts={yachts}
+        strings={s}
+        leadStrings={leadFormStrings(t, s.leadCta, findTextPage(Astro.locals.textPages, lang, 'privacy'))}
+        leadMore={leadFormMore[lang]}
+        turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+        fallbackContact={Astro.locals.siteSettings.email}
+      />
+    </section>
+  </main>
+
+  <SiteFooter lang={lang} t={t.footer} />
+</Layout>

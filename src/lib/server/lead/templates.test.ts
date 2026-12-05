@@ -9,6 +9,7 @@ const dealer = { dealerId: 'dealer-01', name: 'Herev Marine', email: 'info@herev
 const lead: Lead = {
   lang: 'en',
   source: 'stock',
+  quiz: undefined,
   name: 'Ann Smith',
   email: 'ann@example.com',
   stockKey: 'galeon-440-fly-2024',

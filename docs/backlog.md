@@ -89,10 +89,10 @@ stronach „A vs B” dla par rywali (SEO).
 Zapis kryteriów (marka, długość, budżet) + e-mail; mail przy nowym
 egzemplarzu. Wymaga decyzji o dostawcy wysyłek (razem z A9).
 
-### A7. Quiz doboru łodzi (K7) — P1
+### A7. Quiz doboru łodzi (K7) — P1 ✅ 2026-12-05 (`/{lang}/quiz/`, P23)
 5–6 pytań → rekomendacja modeli z katalogu → lead z kontekstem quizu.
 
-### A8. Finansowanie jako intencja (K7) — P1
+### A8. Finansowanie jako intencja (K7) — P1 ✅ w ramach A2 (intencja „Finansowanie”, kotwica #lead-financing)
 Zapytanie o finansowanie/leasing z poziomu modelu i egzemplarza (dziś
 checkbox + sekcja obiecująca rozmowę).
 

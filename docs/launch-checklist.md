@@ -111,7 +111,7 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
       formularz nie pokazuje kroku 2 (P17); `/api/health` zgłasza brak
 - [ ] Pipedrive: pola dealu z kroku A2 — `Intent` (pojedynczy wybór: `Offer`,
       `Viewing / sea trial`, `Financing`), `Viewed yachts`, `Country`,
-      `Purchase timeline`, `Budget`, `Trade-in` (`docs/kontrakt-api-lead.md`);
+      `Purchase timeline`, `Budget`, `Trade-in`, `Quiz answers` (`docs/kontrakt-api-lead.md`);
       bez nich wartości lądują w notatce dealu
 - [ ] `LEAD_FROM_EMAIL` (zweryfikowany nadawca Resend) i `LEAD_FALLBACK_EMAIL`
       ustawione na Vercelu

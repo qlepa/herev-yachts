@@ -31,6 +31,7 @@ export const DEAL_FIELD_NAMES = {
   pageUrl: 'Source page',
   intent: 'Intent',
   viewed: 'Viewed yachts',
+  quiz: 'Quiz answers',
   // Step 2 (P17), filled later by /api/lead-details
   country: 'Country',
   timeline: 'Purchase timeline',
@@ -102,6 +103,7 @@ export function dealFieldValues(lead: Lead, dealer: Dealer | undefined, consentA
     [n.pageUrl]: lead.pageUrl,
     [n.intent]: lead.intent && INTENT_LABELS[lead.intent],
     [n.viewed]: lead.viewed?.join(', '),
+    [n.quiz]: lead.quiz,
   };
 }
 

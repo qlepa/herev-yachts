@@ -22,10 +22,12 @@ interface Props {
   cardCta: string;
   cta: string;
   ctaHref: string;
+  /** Second link next to the tool, e.g. the boat finder (A7). */
+  secondary?: { href: string; label: string };
   pairs: Array<{ href: string; a: Side; b: Side }>;
 }
 
-const { eyebrow, heading, body, cardCta, cta, ctaHref, pairs } = Astro.props;
+const { eyebrow, heading, body, cardCta, cta, ctaHref, secondary, pairs } = Astro.props;
 ---
 
 {pairs.length > 0 && (
@@ -37,7 +39,10 @@ const { eyebrow, heading, body, cardCta, cta, ctaHref, pairs } = Astro.props;
           <h2 class="font-display text-h2 text-ink mb-4" style="font-weight: 400;">{heading}</h2>
           <p class="text-[var(--color-ink-70)] text-body leading-relaxed m-0">{body}</p>
         </div>
-        <TextLink href={ctaHref} class="shrink-0">{cta}</TextLink>
+        <div class="flex flex-col gap-2 shrink-0">
+          <TextLink href={ctaHref}>{cta}</TextLink>
+          {secondary && <TextLink href={secondary.href}>{secondary.label}</TextLink>}
+        </div>
       </div>
 
       <ul class="grid grid-cols-1 md:grid-cols-3 gap-5 m-0 p-0 list-none">

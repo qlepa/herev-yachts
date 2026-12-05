@@ -11,6 +11,7 @@ const TEMPLATES = [
   '/en/network/',
   '/en/compare/?y=galeon-500-fly,saxdor-400-gtc',
   '/en/services/',
+  '/en/quiz/',
   '/en/blog/',
   '/pl/',
 ];

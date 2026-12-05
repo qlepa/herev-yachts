@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
  * (docs/kontrakt-api-lead.md). Isomorphic: no server imports here.
  */
 /** `guide`: the buyer's guide request on the homepage (name + e-mail; an advisor sends the guide). */
-export const LEAD_SOURCES = ['home', 'services', 'brand', 'yacht', 'stock', 'compare', 'guide'] as const;
+export const LEAD_SOURCES = ['home', 'services', 'brand', 'yacht', 'stock', 'compare', 'guide', 'quiz'] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
 /** What the visitor asks for on a model or unit page (P17): an offer, a viewing/sea trial, financing. */
@@ -54,6 +54,8 @@ export const leadSchema = z
     intent: z.enum(LEAD_INTENTS).optional(),
     /** Yachts the visitor viewed before enquiring (only with their consent; shown in the form). */
     viewed: z.array(z.string().trim().min(1).max(120)).max(10).optional(),
+    /** Boat finder (A7): the visitor's answers, e.g. "use: weekend · people: family · …". */
+    quiz: optionalText(300),
     /** GDPR: separate, never pre-checked; the exact wording shown travels with the lead. */
     consent: z.literal(true, 'consent'),
     consentText: z.string().trim().min(1).max(600),

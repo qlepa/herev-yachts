@@ -21,6 +21,7 @@ const fields: DealField[] = [
 const lead: Lead = {
   lang: 'es',
   source: 'yacht',
+  quiz: undefined,
   name: 'Ana López',
   email: 'ana@example.com',
   phone: '+34 600 000 000',
