@@ -37,6 +37,17 @@ export const guideSuccess: Record<Locale, { heading: string; body: string }> = {
 };
 
 /**
+ * Consent of the buyer's guide form (A3): nothing goes to a dealer there, so
+ * it must not ask for that — narrower than the enquiry consent in uiStrings.
+ */
+export const guideConsent: Record<Locale, string> = {
+  en: 'I agree to Herev sending me the guide by e-mail and contacting me about it. I accept the privacy policy.',
+  pl: 'Zgadzam się, żeby Herev wysłał mi poradnik e-mailem i skontaktował się ze mną w jego sprawie. Akceptuję politykę prywatności.',
+  es: 'Acepto que Herev me envíe la guía por correo electrónico y me contacte en relación con ella. Acepto la política de privacidad.',
+  it: 'Accetto che Herev mi invii la guida via e-mail e mi contatti in merito. Accetto l’informativa sulla privacy.',
+};
+
+/**
  * Intent choice, viewed yachts and step 2 (P17). Code-only, like the guide
  * texts above. `{name}` in `viewed.remove` = the yacht's name.
  */

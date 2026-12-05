@@ -59,6 +59,10 @@ do submitu. Brak UTM = pola puste, nie błąd.
 
 Zgoda (RODO): checkbox przekazania danych dealerowi — odrębny, nie
 pre-checked, tekst per locale; do Pipedrive dosłowna treść + timestamp.
+Od 2026-12-05 (P21) brzmienie wprost: kontakt doradcy Herev + przekazanie
+danych oficjalnemu dealerowi marki (uiStrings `yachtPage.privacyCheckbox`).
+Poradnik ma węższą zgodę (`guideConsent` w `src/lib/lead-strings.ts`) —
+tam nic nie trafia do dealera.
 
 ## Implementacja (krok 5, 2026-10-26)
 

@@ -2,7 +2,7 @@
 import LeadForm from '../../islands/LeadForm.tsx';
 import type { Locale } from '../../lib/i18n';
 import type { Translations } from '../../lib/i18n-strings';
-import { guideSuccess, leadFormStrings } from '../../lib/lead-strings';
+import { guideConsent, guideSuccess, leadFormStrings } from '../../lib/lead-strings';
 import { findTextPage } from '../../lib/textPages';
 import { stegaClean } from '@sanity/client/stega';
 
@@ -25,6 +25,7 @@ const { lang, t, heading, body, emailPlaceholder, ctaLabel, fallbackContact } = 
 const strings = {
   ...leadFormStrings(t, ctaLabel, findTextPage(Astro.locals.textPages, lang, 'privacy')),
   email: emailPlaceholder,
+  privacy: guideConsent[lang],
   successHeading: guideSuccess[lang].heading,
   successBody: guideSuccess[lang].body,
 };

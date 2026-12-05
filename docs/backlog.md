@@ -70,7 +70,7 @@ lista oglądanych widoczna w formularzu z możliwością usunięcia,
 zapisywana **tylko po zgodzie na cookies** (wariant B). Formularz
 zależny od zaangażowania — później, na danych z historii przeglądania.
 
-### A3. Zgoda i polityka prywatności (K4) — P0
+### A3. Zgoda i polityka prywatności (K4) — P0 ✅ kod 2026-12-05 (CMS: ręcznie, niżej)
 Tekst zgody: kontakt doradcy Herev + przekazanie danych dealerowi marki;
 szablony polityk (`scripts/text-pages/templates.ts`) zgodne z nowym
 przepływem; kontekst przeglądania opisany w polityce.
@@ -143,6 +143,10 @@ w 4 językach.
 - A1: po wypchnięciu kodu `npx sanity exec scripts/migrate-home-copy-a1.ts
   --with-user-token -- --dataset production` (najpierw z `--dry-run`).
   Kolejność ważna: skrypt usuwa pola liczb, których potrzebuje stary kod.
+- A3: `npx sanity exec scripts/migrate-consent-a3.ts --with-user-token --
+  --dataset production` (nowe brzmienie zgody w 4 językach; najpierw
+  `--dry-run`). Szablony polityk są już zaktualizowane — `seed-text-pages`
+  wgra je jako wersje robocze.
 - Token zapisu Sanity (migracje A11–A13, seed stron prawnych).
 - Filtr webhooka Sanity: `"homePage"`, `"textPage"`.
 - `npx sanity exec scripts/seed-text-pages.ts --with-user-token -- --dataset production`.

@@ -23,3 +23,9 @@ test.each(LOCALES)('%s: intent, viewed and step-2 texts are complete', async (la
   for (const v of flat(leadFormMore[lang])) expect(v.trim()).not.toBe('');
   expect(leadFormMore[lang].viewed.remove).toContain('{name}');
 });
+
+test.each(LOCALES)('%s: the guide consent exists and does not mention passing data to a dealer', async (lang) => {
+  const { guideConsent } = await import('./lead-strings');
+  expect(guideConsent[lang].trim()).not.toBe('');
+  expect(guideConsent[lang]).not.toMatch(/dealer|concesionario|concessionario/i);
+});

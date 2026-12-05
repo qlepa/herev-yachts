@@ -71,4 +71,7 @@ test('buyer’s guide request is a lead with source "guide"', async ({ page, lea
   await form.getByRole('button').click();
   await expect(page.locator('#guide [role=status]')).toContainText('Sprawdź skrzynkę.');
   expect(lead.payloads[0]).toMatchObject({ source: 'guide', lang: 'pl', name: 'Jan Kowalski', email: 'jan@example.com' });
+  // A3: nothing goes to a dealer for the guide, so its consent must not ask for that.
+  expect(String(lead.payloads[0].consentText)).toContain('poradnik');
+  expect(String(lead.payloads[0].consentText)).not.toMatch(/dealer/i);
 });
