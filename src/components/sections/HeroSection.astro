@@ -27,6 +27,10 @@ interface Props {
 
 const { eyebrow, heading, subtext, specLine, cta1Label, cta1Href, cta2Label, cta2Href, cta3Label, cta3Href, image, imageAlt, videoSrc, posterSrc, fullscreen } =
   Astro.props;
+// Background video only where it is worth its weight (P27): wide screens, no
+// Save-Data, no reduced-motion preference. The address lives in data-src and
+// is set by this script, so phones never download the file (the image stays).
+const loadVideo = `(function(){var v=document.currentScript.previousElementSibling;if(!v||v.tagName!=='VIDEO')return;var c=navigator.connection;if(matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches||(c&&c.saveData))return;v.addEventListener('canplay',function(){v.style.opacity='1';},{once:true});v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});})();`;
 ---
 
 {fullscreen ? (
@@ -35,16 +39,18 @@ const { eyebrow, heading, subtext, specLine, cta1Label, cta1Href, cta2Label, cta
     style="position: sticky; top: 0; z-index: 0; height: 100svh; min-height: 100vh;"
   >
     {videoSrc && posterSrc ? (
-      <video
-        autoplay
-        muted
-        loop
-        playsinline
-        poster={posterSrc}
-        class="absolute inset-0 w-full h-full object-cover"
-      >
-        <source src={videoSrc} type="video/mp4" />
-      </video>
+      <Fragment>
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          poster={posterSrc}
+          data-src={videoSrc}
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        <script is:inline set:html={loadVideo} />
+      </Fragment>
     ) : (
       <Fragment>
         <CmsImage
@@ -63,19 +69,11 @@ const { eyebrow, heading, subtext, specLine, cta1Label, cta1Href, cta2Label, cta
               muted
               loop
               playsinline
+              data-src={videoSrc}
               class="absolute inset-0 w-full h-full object-cover"
               style="opacity:0;transition:opacity .8s ease;"
-            >
-              <source src={videoSrc} type="video/mp4" />
-            </video>
-            <script is:inline>
-              (function(){
-                var v = document.currentScript.previousElementSibling;
-                if (v && v.tagName === 'VIDEO') {
-                  v.addEventListener('canplay', function(){ v.style.opacity = '1'; }, { once: true });
-                }
-              })();
-            </script>
+            />
+            <script is:inline set:html={loadVideo} />
           </Fragment>
         )}
       </Fragment>
@@ -127,19 +125,11 @@ const { eyebrow, heading, subtext, specLine, cta1Label, cta1Href, cta2Label, cta
           muted
           loop
           playsinline
+          data-src={videoSrc}
           class="absolute inset-0 w-full h-full object-cover"
           style="opacity:0;transition:opacity .8s ease;"
-        >
-          <source src={videoSrc} type="video/mp4" />
-        </video>
-        <script is:inline>
-          (function(){
-            var v = document.currentScript.previousElementSibling;
-            if (v && v.tagName === 'VIDEO') {
-              v.addEventListener('canplay', function(){ v.style.opacity = '1'; }, { once: true });
-            }
-          })();
-        </script>
+        />
+        <script is:inline set:html={loadVideo} />
       </Fragment>
     )}
 

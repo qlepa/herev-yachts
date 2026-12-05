@@ -135,9 +135,7 @@ quiz); decyzja Consent Mode basic vs advanced przy koncie Google Ads.
 Edge case'y `/api/lead`, Lighthouse ≥ 95 mobile (CI: `@lhci/cli` +
 budżet — `docs/testing-strategy.md` T4), formularze i porównywarka
 w 4 językach.
-⏳ Decyzja: wideo w hero strony głównej to ~15,7 MB z Vimeo, także na
-telefonach (Lighthouse go nie karze, ale to koszt danych użytkownika) —
-rekomendacja: na mobile i przy „oszczędzaniu danych” tylko zdjęcie.
+✅ Wideo w hero tylko na szerokich ekranach, bez Save-Data i reduced-motion (P27).
 
 ### A17. Sprzątanie po CMS + dokumentacja
 `src/content/{yachts,brands,stock}`, `src/assets/*`, nieużywane helpery;

@@ -55,3 +55,12 @@ test('mobile menu opens, lists the sections and closes @mobile', async ({ page, 
   await page.getByRole('button', { name: 'Close navigation' }).click();
   await expect(nav).toBeHidden();
 });
+
+test('hero video loads on wide screens only — phones keep the image (P27) @mobile', async ({ page }) => {
+  await page.goto('/en/');
+  const video = page.locator('main video, section video').first();
+  test.skip((await video.count()) === 0, 'no hero video configured');
+  const wide = await page.evaluate(() => window.innerWidth >= 768 && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (wide) await expect.poll(() => video.getAttribute('src')).toBeTruthy();
+  else expect(await video.getAttribute('src')).toBeNull();
+});
