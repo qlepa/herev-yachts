@@ -104,6 +104,33 @@ nie gubi. Do założenia w Pipedrive (Ustawienia → Pola danych → Deal):
 | `Financing` | Tekst | `Yes` gdy zaznaczono |
 | `Compared yachts` | Tekst | `translationKey` porównywanych jachtów po przecinku |
 | `Source page` | Tekst | URL strony z formularzem |
+| `Intent` | Pojedynczy wybór | `Offer` / `Viewing / sea trial` / `Financing` (strona modelu i egzemplarza, P17) |
+| `Viewed yachts` | Tekst długi | nazwy oglądanych jachtów po przecinku (tylko za zgodą, P17) |
+| `Country` | Tekst | ISO 3166-1, krok 2 |
+| `Purchase timeline` | Tekst | krok 2, np. `3–12 months` |
+| `Budget` | Tekst | krok 2, np. `€1m–3m` |
+| `Trade-in` | Tekst | krok 2: `Yes — {łódź}` / `Yes` / `No` |
+
+`/api/health` (check `pipedriveFields`) wypisuje pola, których brakuje.
+
+## Intencja, oglądane jachty, krok 2 (P17, 2026-12-05)
+
+- Payload `/api/lead` ma dwa opcjonalne pola: `intent`
+  (`offer`|`viewing`|`financing`) — formularz na stronie modelu i egzemplarza,
+  ustawiany kotwicą `#lead-{intent}` z przycisków w hero i sekcji
+  finansowania; `financing` = `intent === 'financing'` — oraz `viewed`
+  (do 10 nazw) — lista z przeglądarki, tylko za zgodą „Zapamiętaj oglądane
+  jachty” (`src/lib/viewed.ts`), widoczna w formularzu z możliwością usunięcia.
+- Odpowiedź `200` ma dodatkowo `detailsToken` (gdy ustawione
+  `LEAD_DETAILS_SECRET`, nie dla poradnika): podpisany HMAC-SHA256 token
+  z id dealu (albo `null`, gdy Pipedrive padł), imieniem, kontaktem
+  i językiem, ważny 2 h (`src/lib/server/lead/detailsToken.ts`).
+- `POST /api/lead-details` `{token, country?, timeline?, budget?, tradeIn?,
+  tradeInBoat?}` (schemat `leadDetailsSchema`, min. jedna odpowiedź):
+  odpowiedzi trafiają na deal (pola wyżej + notatka). Brak dealu albo awaria
+  Pipedrive → mail do odbiorców z Sanity. `200` gdy dotarło gdziekolwiek,
+  `400 {error:'validation'|'token'}`, `502` gdy nigdzie (szczegóły w logu
+  błędów). Lead z kroku 1 jest już bezpieczny — krok 2 tylko go uzupełnia.
 
 Treść wiadomości, telefon i e-mail zawsze idą do notatki dealu. Tytuł
 dealu: `{model} — {imię}`; wariant porównywarki: `Compare: a vs b — {imię}`.

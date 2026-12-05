@@ -1,5 +1,5 @@
 import { guidePdfPath, type Lead } from '../../lead';
-import type { Dealer, DealResult } from './pipedrive';
+import { INTENT_LABELS, type Dealer, type DealResult } from './pipedrive';
 
 /**
  * E-mail templates for `/api/lead`: the internal notification and the
@@ -145,6 +145,8 @@ export function renderNotificationMail(
     ['Stock unit', lead.stockKey],
     ['Interested in the unit in stock', lead.stockInterest ? 'yes' : undefined],
     ['Financing', lead.financing ? 'yes' : undefined],
+    ['Intent', lead.intent && INTENT_LABELS[lead.intent]],
+    ['Viewed yachts', lead.viewed?.join(', ')],
     ['Language', lead.lang],
     ['Page', lead.pageUrl],
     ['UTM', utm || undefined],
@@ -386,5 +388,31 @@ export function renderConfirmationMail(lead: Lead, siteOrigin: string): Rendered
     subject: copy.subject(what),
     text,
     html: shell({ preheader: promise, body, footer: escapeHtml(copy.footer) }),
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Step 2: details added after the lead (to the team)                  */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Sent when the details could not be written to the deal (no deal, or the
+ * CRM failed) — so the advisor still gets them.
+ */
+export function renderDetailsMail(
+  who: { name: string; contact: string; dealId: number | null },
+  values: Array<[string, string | undefined]>,
+  dealError: string | undefined,
+): RenderedMail {
+  const crmLine = who.dealId
+    ? `Pipedrive deal #${who.dealId}: could not add these details (${dealError ?? 'unknown error'}) — please add them by hand.`
+    : 'The lead is not in Pipedrive (see the earlier enquiry e-mail) — add these details when you enter it.';
+  const rows: Array<[string, string | undefined]> = [['Name', who.name], ['Contact', who.contact], ...values];
+  const text = [`Details added by ${who.name}`, '', ...rows.filter((r) => r[1]).map(([k, v]) => `${k}: ${v}`), '', crmLine].join('\n');
+  const body = [eyebrow('Lead details'), heading(`Details added by ${who.name}`), detailTable(rows), rule(), paragraph(escapeHtml(crmLine))].join('\n');
+  return {
+    subject: `Lead details: ${who.name}`,
+    text,
+    html: shell({ preheader: `Details added by ${who.name}`, body, footer: 'herev.com — step 2 of an enquiry' }),
   };
 }

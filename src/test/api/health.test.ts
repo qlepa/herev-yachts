@@ -27,9 +27,10 @@ const SECRETS: Record<string, string> = {
   RESEND_API_KEY: 're_resend-key-ghi',
   LEAD_FROM_EMAIL: 'Herev <leads@herev.com>',
   LEAD_FALLBACK_EMAIL: 'fallback@herev.com',
+  LEAD_DETAILS_SECRET: 'details-secret',
 };
 /** Flags that are legitimately unset in production. */
-// PUBLIC_GA4_ID: unset = no analytics and no banner, the site works fully (docs/demo-decisions.md P5).
+// PUBLIC_GA4_ID: unset = no analytics (the banner offers only "viewed yachts"), the site works fully (P5, P19).
 const OPTIONAL = new Set(['SANITY_PREVIEW', 'PUBLIC_INDEXING_ENABLED', 'HEALTH_KEY', 'PUBLIC_GA4_ID']);
 
 function get(headers: Record<string, string> = { 'x-health-key': SECRETS.HEALTH_KEY }) {

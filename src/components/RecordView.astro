@@ -1,0 +1,35 @@
+---
+/**
+ * Remembers this model / unit page in the visitor's "viewed yachts" list
+ * (P17, src/lib/viewed.ts) — only with their consent; without it the script
+ * stores nothing. A few hundred bytes of JS on model and unit pages only:
+ * the enquiry form shows the list so the advisor knows what was looked at.
+ */
+interface Props {
+  /** translationKey of the model or unit. */
+  itemKey: string;
+  /** Display name, e.g. "GALEON 420 FLY". */
+  name: string;
+}
+
+const { itemKey, name } = Astro.props;
+const json = JSON.stringify({ key: itemKey, name }).replace(/</g, '\\u003c');
+---
+
+<script type="application/json" id="herev-viewed-item" set:html={json} />
+
+<script>
+  import { recordView } from '../lib/viewed';
+
+  const record = () => {
+    const el = document.getElementById('herev-viewed-item');
+    try {
+      if (el?.textContent) recordView(JSON.parse(el.textContent));
+    } catch {
+      // Malformed data: nothing to remember.
+    }
+  };
+  record();
+  // The page on which the visitor gives consent counts too (ConsentBanner fires this).
+  window.addEventListener('herev:consent', record);
+</script>

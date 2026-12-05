@@ -57,8 +57,8 @@ src/lib/server/   SERVER ONLY: pipedrive, resend, turnstile, cms/ (Sanity)
 src/cms/          CMS-deployment-only routes (Studio, draft mode) + integration
 src/styles/       global.css with @theme — single source of truth for tokens
 src/test/         test helpers (fakeFetch), architecture tests, dist/ + content/ projects
-scripts/          one-off Sanity migrations, compare-dist, verify
-                  (import-locations: planned, not written yet — docs/kontrakt-locations.md)
+scripts/          one-off Sanity migrations, compare-dist, verify,
+                  import-locations (dealer spreadsheet → locations.json, docs/kontrakt-locations.md)
 docs/             backlog, contracts, testing-strategy, design-handoff/
 ```
 

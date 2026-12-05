@@ -16,3 +16,10 @@ test.each(LOCALES)('%s: every text the form island renders is present', (lang) =
   }
   expect(leadFormStrings(getTranslations(lang), 'Custom CTA').cta).toBe('Custom CTA');
 });
+
+test.each(LOCALES)('%s: intent, viewed and step-2 texts are complete', async (lang) => {
+  const { leadFormMore } = await import('./lead-strings');
+  const flat = (o: object): string[] => Object.values(o).flatMap((v) => (typeof v === 'string' ? [v] : flat(v as object)));
+  for (const v of flat(leadFormMore[lang])) expect(v.trim()).not.toBe('');
+  expect(leadFormMore[lang].viewed.remove).toContain('{name}');
+});

@@ -6,7 +6,8 @@ import Btn from '../ui/Btn.astro';
 import LeadForm from '../../islands/LeadForm.tsx';
 import type { Locale } from '../../lib/i18n';
 import type { Translations } from '../../lib/i18n-strings';
-import { leadFormStrings } from '../../lib/lead-strings';
+import { leadFormMore, leadFormStrings } from '../../lib/lead-strings';
+import { LEAD_INTENTS } from '../../lib/lead';
 import { findTextPage } from '../../lib/textPages';
 
 interface Props {
@@ -53,6 +54,8 @@ const {
 ---
 
 <section id="lead" class="bg-ink text-white">
+  <!-- Targets of the hero and financing links: the form reads the intent from the hash (P17). -->
+  {LEAD_INTENTS.map((intent) => <span id={`lead-${intent}`} aria-hidden="true" class="block" />)}
   <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-[2fr_3fr]">
 
     <!-- Image (left, ~40%) -->
@@ -98,7 +101,8 @@ const {
         variant="yacht"
         context={{ lang, source, brand, yachtKey, stockKey, model: modelValue }}
         strings={leadFormStrings(t, t.yachtPage.sendEnquiry, findTextPage(Astro.locals.textPages, lang, 'privacy'))}
-        showFinancing
+        showIntent
+        more={leadFormMore[lang]}
         showStockInterest={showStockInterest}
         turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
         fallbackContact={fallbackContact}

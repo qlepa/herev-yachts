@@ -1,15 +1,24 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
+  BUDGET_RANGES,
   fieldErrorsFromServer,
+  LEAD_INTENTS,
+  leadDetailsSchema,
   leadFieldErrors,
   leadSchema,
+  PURCHASE_TIMELINES,
   splitContact,
   UTM_STORAGE_KEY,
+  type LeadDetailsInput,
   type LeadFieldError,
   type LeadInput,
+  type LeadIntent,
   type LeadSource,
 } from '../lib/lead';
 import { trackEvent } from '../lib/consent';
+import { readViewed, type ViewedItem } from '../lib/viewed';
+import { countryFromLanguage, countryOptions } from '../lib/countries';
+import type { LeadFormMoreStrings } from '../lib/lead-strings';
 
 /**
  * Enquiry form (Step 5). Replaces the visual-only <form> inside LeadModule
@@ -60,6 +69,10 @@ interface Props {
   models?: string[];
   showFinancing?: boolean;
   showStockInterest?: boolean;
+  /** Model/unit pages: offer / viewing / financing choice, preset by `#lead-{intent}` links (P17). */
+  showIntent?: boolean;
+  /** Intent, viewed-yachts and step-2 texts; without them those parts are not shown. */
+  more?: LeadFormMoreStrings;
   turnstileSiteKey?: string;
   fallbackContact: string;
   /** Rendered on the right of the submit button (brochure link). */
@@ -112,6 +125,97 @@ const inputError = 'border-gilt';
 const checkboxBase = 'w-[17px] h-[17px] accent-gilt shrink-0';
 const btnGilt =
   'inline-flex items-center gap-3 px-[26px] py-[15px] font-body font-semibold text-sm rounded-soft transition-colors cursor-pointer bg-gilt text-ink hover:bg-[#b8923d] disabled:opacity-60 disabled:cursor-wait';
+const selectBase = `${inputBase} appearance-none cursor-pointer [&>option]:text-ink`;
+const labelText = 'block text-[13px] text-[rgba(236,239,238,.7)] mb-1';
+
+/** `#lead-viewing` → 'viewing' (links in the hero and the financing section). */
+function intentFromHash(hash: string): LeadIntent | undefined {
+  const m = hash.match(/^#lead-(\w+)$/);
+  return m && (LEAD_INTENTS as readonly string[]).includes(m[1]!) ? (m[1] as LeadIntent) : undefined;
+}
+
+/**
+ * Step 2 (P17): optional answers after the lead went through, sent with the
+ * token `/api/lead` returned. Failing here never affects the lead.
+ */
+function LeadDetailsStep({ token, lang, t }: { token: string; lang: string; t: LeadFormMoreStrings['step2'] }) {
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const [tradeIn, setTradeIn] = useState<boolean | undefined>(undefined);
+  const countries = useMemo(() => countryOptions(lang), [lang]);
+  const [country, setCountry] = useState('');
+  useEffect(() => setCountry(countryFromLanguage(navigator.language) ?? ''), []);
+
+  if (state === 'done') return <p className="text-[var(--color-paper-72)] text-body mt-6" role="status">{t.thanks}</p>;
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const pick = (k: string) => (String(data.get(k) ?? '') || undefined) as never;
+    const input: LeadDetailsInput = {
+      token,
+      country: pick('country'),
+      timeline: pick('timeline'),
+      budget: pick('budget'),
+      tradeIn,
+      tradeInBoat: tradeIn ? pick('tradeInBoat') : undefined,
+    };
+    // Nothing chosen = nothing to send; the visitor skipped step 2.
+    if (!leadDetailsSchema.safeParse(input).success) return setState('done');
+    setState('sending');
+    try {
+      const res = await fetch('/api/lead-details', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) });
+      setState(res.ok ? 'done' : 'error');
+    } catch {
+      setState('error');
+    }
+  };
+
+  return (
+    <form aria-label={t.heading} onSubmit={onSubmit} className="mt-8 pt-8 border-t border-[rgba(236,239,238,.18)]">
+      <p className="font-display text-white text-[1.25rem] leading-tight mb-1" style={{ fontWeight: 400 }}>{t.heading}</p>
+      <p className="text-[var(--color-paper-72)] text-sm mb-5">{t.body}</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-5 mb-5">
+        <label>
+          <span className={labelText}>{t.country}</span>
+          <select name="country" value={country} onChange={(e) => setCountry(e.target.value)} className={selectBase}>
+            <option value="">{t.countryNone}</option>
+            {countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+          </select>
+        </label>
+        <label>
+          <span className={labelText}>{t.timeline}</span>
+          <select name="timeline" defaultValue="" className={selectBase}>
+            <option value="">{t.choose}</option>
+            {PURCHASE_TIMELINES.map((k) => <option key={k} value={k}>{t.timelines[k]}</option>)}
+          </select>
+        </label>
+        <label>
+          <span className={labelText}>{t.budget}</span>
+          <select name="budget" defaultValue="" className={selectBase}>
+            <option value="">{t.choose}</option>
+            {BUDGET_RANGES.map((k) => <option key={k} value={k}>{t.budgets[k]}</option>)}
+          </select>
+        </label>
+        <fieldset className="border-0 p-0 m-0">
+          <legend className={labelText}>{t.tradeIn}</legend>
+          <div className="flex gap-6 py-3">
+            {([true, false] as const).map((v) => (
+              <label key={String(v)} className="flex items-center gap-2 cursor-pointer text-[14px] text-white">
+                <input type="radio" name="tradeIn" checked={tradeIn === v} onChange={() => setTradeIn(v)} className={checkboxBase} />
+                {v ? t.yes : t.no}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {tradeIn && (
+          <input type="text" name="tradeInBoat" placeholder={t.tradeInBoat} maxLength={200} className={`${inputBase} md:col-span-2`} />
+        )}
+      </div>
+      <button type="submit" disabled={state === 'sending'} className={btnGilt}>{state === 'sending' ? t.sending : t.submit}</button>
+      {state === 'error' && <p className="text-gilt text-[13px] mt-4" role="alert">{t.error}</p>}
+    </form>
+  );
+}
 
 export default function LeadForm({
   variant,
@@ -120,11 +224,35 @@ export default function LeadForm({
   models,
   showFinancing,
   showStockInterest,
+  showIntent,
+  more,
   turnstileSiteKey,
   fallbackContact,
   children,
 }: Props) {
   const [status, setStatus] = useState<Status>('idle');
+  const [intent, setIntent] = useState<LeadIntent>('offer');
+  const [viewed, setViewed] = useState<ViewedItem[]>([]);
+  const [detailsToken, setDetailsToken] = useState<string | undefined>(undefined);
+
+  // Intent preset by the link that brought the visitor here (#lead-viewing …).
+  useEffect(() => {
+    if (!showIntent) return;
+    const apply = () => {
+      const fromHash = intentFromHash(window.location.hash);
+      if (fromHash) setIntent(fromHash);
+    };
+    apply();
+    window.addEventListener('hashchange', apply);
+    return () => window.removeEventListener('hashchange', apply);
+  }, [showIntent]);
+
+  // Viewed yachts — only with the visitor's consent (readViewed checks it); the page's own yacht is left out.
+  useEffect(() => {
+    if (!more || variant === 'guide') return;
+    const own = new Set([context.yachtKey, context.stockKey, ...(context.comparedKeys ?? [])]);
+    setViewed(readViewed().filter((i) => !own.has(i.key)));
+  }, [more, variant, context.yachtKey, context.stockKey, context.comparedKeys]);
   const [errors, setErrors] = useState<Partial<Record<LeadFieldError, true>>>({});
   const widgetRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | undefined>(undefined);
@@ -195,8 +323,10 @@ export default function LeadForm({
       yachtKey: context.yachtKey,
       stockKey: context.stockKey,
       comparedKeys: context.comparedKeys,
-      financing: data.get('financing') === 'on',
+      financing: showIntent ? intent === 'financing' : data.get('financing') === 'on',
       stockInterest: data.get('stockInterest') === 'on',
+      intent: showIntent ? intent : undefined,
+      viewed: viewed.length ? viewed.map((i) => i.name) : undefined,
       consent: (data.get('privacy') === 'on') as true,
       consentText: strings.privacy,
       utm: readUtm(),
@@ -231,6 +361,8 @@ export default function LeadForm({
         }
       }
       if (!res.ok) throw new Error(String(res.status));
+      const ok = (await res.json().catch(() => ({}))) as { detailsToken?: unknown };
+      if (typeof ok.detailsToken === 'string') setDetailsToken(ok.detailsToken);
       setStatus('done');
       trackEvent('generate_lead', { lead_source: context.source, brand: context.brand });
     } catch {
@@ -249,6 +381,7 @@ export default function LeadForm({
           {strings.successHeading}
         </p>
         <p className="text-[var(--color-paper-72)] text-body leading-relaxed">{strings.successBody}</p>
+        {more && detailsToken && variant !== 'guide' && <LeadDetailsStep token={detailsToken} lang={context.lang} t={more.step2} />}
       </div>
     );
   }
@@ -271,6 +404,24 @@ export default function LeadForm({
       onFocusCapture={startTurnstile}
       className={compact ? undefined : 'max-w-[640px]'}
     >
+      {showIntent && more && (
+        <fieldset className="border-0 p-0 m-0 mb-6">
+          <legend className="font-mono text-[11px] tracking-mono uppercase text-gilt mb-3">{more.intent.legend}</legend>
+          <div className="flex flex-wrap gap-2">
+            {LEAD_INTENTS.map((k) => (
+              <label
+                key={k}
+                className={`cursor-pointer rounded-soft border px-4 py-2.5 text-[14px] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gilt ${
+                  intent === k ? 'border-gilt bg-gilt/15 text-white' : 'border-[rgba(236,239,238,.32)] text-[rgba(236,239,238,.85)] hover:border-white/60'
+                }`}
+              >
+                <input type="radio" name="intent" value={k} checked={intent === k} onChange={() => setIntent(k)} className="sr-only" />
+                {more.intent[k]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${guide ? 'mb-8' : 'mb-4'}`}>
         <div>
           <input
@@ -367,7 +518,28 @@ export default function LeadForm({
         </div>
       )}
 
-      {showFinancing && (
+      {more && viewed.length > 0 && (
+        <div className="mb-6">
+          <p className="font-mono text-[11px] tracking-mono uppercase text-gilt mb-1">{more.viewed.label}</p>
+          <p className="text-[12px] text-[rgba(236,239,238,.6)] mb-3">{more.viewed.hint}</p>
+          <ul className="flex flex-wrap gap-2 m-0 p-0 list-none">
+            {viewed.map((item) => (
+              <li key={item.key} className="inline-flex items-center gap-2 border border-[rgba(236,239,238,.32)] rounded-soft pl-3 pr-1 py-1 text-[13px] text-white">
+                {item.name}
+                <button
+                  type="button"
+                  onClick={() => setViewed((list) => list.filter((i) => i.key !== item.key))}
+                  aria-label={more.viewed.remove.replace('{name}', item.name)}
+                  className="w-7 h-7 inline-flex items-center justify-center text-[rgba(236,239,238,.7)] hover:text-gilt cursor-pointer bg-transparent border-0"
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {showFinancing && !showIntent && (
         <label className="flex items-center gap-3 mb-3.5 cursor-pointer">
           <input type="checkbox" name="financing" className={checkboxBase} />
           <span className="text-[14px] text-[rgba(236,239,238,.85)]">{strings.financing}</span>

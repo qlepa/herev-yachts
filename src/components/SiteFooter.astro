@@ -18,8 +18,6 @@ const BRANDS = [
   ['de-antonio', 'DE ANTONIO'],
   ['chris-craft', 'CHRIS-CRAFT'],
 ] as const;
-// The banner (and so this link) exists only when GA4 is configured.
-const hasConsent = Boolean(import.meta.env.PUBLIC_GA4_ID);
 // Published text pages in this language (privacy, cookies, terms, others) — none published = no links.
 const legalLinks = (Astro.locals.textPages ?? []).filter((p) => p.locale === lang);
 ---
@@ -37,11 +35,9 @@ const legalLinks = (Astro.locals.textPages ?? []).filter((p) => p.locale === lan
         {legalLinks.map((p) => (
           <a href={textPageHref(p)} class="uppercase underline-offset-4 hover:underline hover:text-white">{p.title}</a>
         ))}
-        {hasConsent && (
-          <button type="button" data-consent-open class="uppercase underline-offset-4 hover:underline hover:text-white cursor-pointer">
-            {consentStrings[lang].settings}
-          </button>
-        )}
+        <button type="button" data-consent-open class="uppercase underline-offset-4 hover:underline hover:text-white cursor-pointer">
+          {consentStrings[lang].settings}
+        </button>
       </div>
     </div>
   </div>

@@ -5,6 +5,7 @@ import { verifyTurnstile } from '../../lib/server/lead/turnstile';
 import { createDeal, type Dealer } from '../../lib/server/lead/pipedrive';
 import { sendMail } from '../../lib/server/lead/resend';
 import { loadNotificationRecipients } from '../../lib/server/cms/notificationRecipients';
+import { signDetailsToken } from '../../lib/server/lead/detailsToken';
 
 // Serverless on Vercel; everything else in the build stays static.
 export const prerender = false;
@@ -39,6 +40,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const pipedriveToken = env.PIPEDRIVE_API_TOKEN as string | undefined;
   const resendKey = env.RESEND_API_KEY as string | undefined;
   const from = env.LEAD_FROM_EMAIL as string | undefined;
+  const detailsSecret = (env.LEAD_DETAILS_SECRET as string | undefined) || undefined;
 
   let ip: string | undefined;
   try {
@@ -67,6 +69,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     },
     fallbackEmail: (env.LEAD_FALLBACK_EMAIL as string | undefined) || undefined,
     siteOrigin: new URL(request.url).origin,
+    issueDetailsToken: detailsSecret ? (payload) => signDetailsToken(payload, detailsSecret) : undefined,
     log: console,
   });
   return json(result.status, result.body);

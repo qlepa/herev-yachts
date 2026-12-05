@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import LeadForm, { type LeadFormStrings } from './LeadForm';
+import type { LeadFormMoreStrings } from '../lib/lead-strings';
 import {
   COMPARE_MAX,
   compareHref,
@@ -53,6 +54,8 @@ interface Props {
   specLabels: SpecLabels;
   specGroupLabels: SpecGroupLabels;
   leadStrings: LeadFormStrings;
+  /** Viewed yachts + step 2 texts (P17). */
+  leadMore?: LeadFormMoreStrings;
   turnstileSiteKey?: string;
   fallbackContact: string;
 }
@@ -115,6 +118,7 @@ export default function CompareTool({
   specLabels,
   specGroupLabels,
   leadStrings,
+  leadMore,
   turnstileSiteKey,
   fallbackContact,
 }: Props) {
@@ -438,6 +442,7 @@ export default function CompareTool({
                 }}
                 strings={{ ...leadStrings, cta: s.lead.cta }}
                 showFinancing
+                more={leadMore}
                 turnstileSiteKey={turnstileSiteKey}
                 fallbackContact={fallbackContact}
               />

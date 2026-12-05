@@ -1,5 +1,6 @@
 import { leadSchema, type Lead } from '../../lead';
 import type { Dealer, DealResult } from './pipedrive';
+import type { DetailsTokenPayload } from './detailsToken';
 import { renderConfirmationMail, renderNotificationMail } from './templates';
 
 /**
@@ -16,12 +17,14 @@ export interface LeadDeps {
   fallbackEmail: string | undefined;
   /** Origin of the incoming request — absolute links in the confirmation (guide PDF). */
   siteOrigin: string;
+  /** Signs the step-2 token (P17); absent = step 2 off. */
+  issueDetailsToken?: (payload: Omit<DetailsTokenPayload, 'exp'>) => string;
   log: Pick<Console, 'error' | 'warn'>;
   now?: () => number;
 }
 
 export type LeadResponse =
-  | { status: 200; body: { ok: true; duplicate?: true } }
+  | { status: 200; body: { ok: true; duplicate?: true; detailsToken?: string } }
   | { status: 400; body: { ok: false; error: 'turnstile' | 'validation'; fields?: string[] } }
   | { status: 502; body: { ok: false; error: 'delivery' } };
 
@@ -134,5 +137,12 @@ export async function handleLead(rawBody: unknown, deps: LeadDeps): Promise<Lead
       deps.log.warn(`lead: confirmation to ${lead.email} failed — ${err instanceof Error ? err.message : err}`);
     }
   }
-  return { status: 200, body: { ok: true } };
+
+  // 8. Step 2 (P17): a token that lets the form add optional answers to this lead.
+  // Not for the buyer's guide — that request is complete as it is.
+  const detailsToken =
+    lead.source !== 'guide' && deps.issueDetailsToken
+      ? deps.issueDetailsToken({ dealId: deal?.dealId ?? null, name: lead.name, contact: (lead.email ?? lead.phone)!, lang: lead.lang })
+      : undefined;
+  return { status: 200, body: detailsToken ? { ok: true, detailsToken } : { ok: true } };
 }

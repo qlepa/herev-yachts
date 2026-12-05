@@ -1,10 +1,12 @@
 ---
 /**
- * Cookie consent banner (GA4, Consent Mode v2 basic). Rendered by Layout only
- * when PUBLIC_GA4_ID is set — without analytics there is nothing to consent to.
- * Hidden by default; the script shows it when no choice is stored, and any
- * `[data-consent-open]` element (footer link) reopens it. No JS = no banner
- * and no analytics. Logic: src/lib/consent.ts.
+ * Cookie consent banner — two optional categories (P17/P19): analytics (GA4,
+ * Consent Mode v2 basic; listed only when PUBLIC_GA4_ID is set) and
+ * "remember viewed yachts" (src/lib/viewed.ts). Both unticked by default;
+ * "Reject all" and "Accept all" equally prominent. Hidden by default; the
+ * script shows it when no choice is stored, and any `[data-consent-open]`
+ * element (footer link) reopens it. No JS = no banner, nothing stored.
+ * Logic: src/lib/consent.ts.
  */
 import type { Locale } from '../lib/i18n';
 import { consentStrings } from '../lib/consent';
@@ -12,12 +14,18 @@ import { findTextPage, textPageHref } from '../lib/textPages';
 
 interface Props {
   lang: Locale;
-  measurementId: string;
+  /** GA4 id; without it the analytics category is not offered. */
+  measurementId?: string;
 }
 
 const { lang, measurementId } = Astro.props;
 const t = consentStrings[lang];
 const policy = findTextPage(Astro.locals.textPages ?? [], lang, 'cookies');
+const categories = [
+  ...(measurementId ? [{ key: 'analytics', ...t.analytics }] : []),
+  { key: 'viewed', ...t.viewed },
+];
+const btn = 'px-4 py-3 rounded-soft font-body font-semibold text-sm transition-colors cursor-pointer';
 ---
 
 <section
@@ -28,11 +36,11 @@ const policy = findTextPage(Astro.locals.textPages ?? [], lang, 'cookies');
   aria-labelledby="consent-heading"
   aria-describedby="consent-body"
   hidden
-  class="fixed inset-x-4 bottom-4 z-50 md:left-auto md:right-6 md:bottom-6 md:max-w-[440px] bg-ink text-white rounded-soft shadow-panel border border-[var(--color-line-on-ink)] p-6"
+  class="fixed inset-x-4 bottom-4 z-50 md:left-auto md:right-6 md:bottom-6 md:max-w-[460px] max-h-[calc(100vh-2rem)] overflow-y-auto bg-ink text-white rounded-soft shadow-panel border border-[var(--color-line-on-ink)] p-6"
 >
   <p class="font-mono text-micro tracking-label uppercase text-gilt mb-3">{t.label}</p>
   <h2 id="consent-heading" class="font-display text-title leading-tight mb-2">{t.heading}</h2>
-  <p id="consent-body" class="text-sm leading-relaxed text-[var(--color-paper-72)] mb-5">
+  <p id="consent-body" class="text-sm leading-relaxed text-[var(--color-paper-72)] mb-4">
     {t.body}
     {policy && (
       <>
@@ -41,42 +49,66 @@ const policy = findTextPage(Astro.locals.textPages ?? [], lang, 'cookies');
       </>
     )}
   </p>
+  <fieldset class="mb-5 border-0 p-0 m-0 flex flex-col gap-3">
+    <legend class="sr-only">{t.heading}</legend>
+    {categories.map((c) => (
+      <label class="flex items-start gap-3 cursor-pointer">
+        <input type="checkbox" data-consent-category={c.key} class="w-[17px] h-[17px] accent-gilt shrink-0 mt-0.5" />
+        <span class="text-sm leading-snug">
+          <span class="block font-semibold text-white">{c.title}</span>
+          <span class="block text-[var(--color-paper-72)] text-[13px]">{c.body}</span>
+        </span>
+      </label>
+    ))}
+  </fieldset>
   <div class="grid grid-cols-2 gap-3">
-    <button
-      type="button"
-      data-consent="reject"
-      class="px-4 py-3 rounded-soft border border-white/40 bg-white/10 text-white font-body font-semibold text-sm hover:bg-white/20 transition-colors cursor-pointer"
-    >
-      {t.reject}
+    <button type="button" data-consent="reject" class={`${btn} border border-white/40 bg-white/10 text-white hover:bg-white/20`}>
+      {t.rejectAll}
     </button>
-    <button
-      type="button"
-      data-consent="accept"
-      class="px-4 py-3 rounded-soft bg-gilt text-ink font-body font-semibold text-sm hover:bg-[#b8923d] transition-colors cursor-pointer"
-    >
-      {t.accept}
+    <button type="button" data-consent="accept" class={`${btn} bg-gilt text-ink hover:bg-[#b8923d]`}>
+      {t.acceptAll}
     </button>
   </div>
+  <button
+    type="button"
+    data-consent="save"
+    class="mt-3 w-full text-center font-body text-sm underline underline-offset-4 text-[var(--color-paper-72)] hover:text-white cursor-pointer bg-transparent border-0"
+  >
+    {t.save}
+  </button>
 </section>
 
 <script>
   import { loadAnalytics, readConsent, revokeAnalytics, saveConsent } from '../lib/consent';
+  import { clearViewed } from '../lib/viewed';
 
   const banner = document.getElementById('consent-banner');
-  const id = banner?.dataset.measurementId;
-  if (banner && id) {
+  if (banner) {
+    const id = banner.dataset.measurementId;
+    const box = (key: string) => banner.querySelector<HTMLInputElement>(`[data-consent-category="${key}"]`);
+    const sync = () => {
+      const choice = readConsent();
+      const analytics = box('analytics');
+      const viewed = box('viewed');
+      if (analytics) analytics.checked = choice?.analytics === true;
+      if (viewed) viewed.checked = choice?.viewed === true;
+    };
+
     const choice = readConsent();
-    if (choice?.analytics) loadAnalytics(id);
+    if (choice?.analytics && id) loadAnalytics(id);
     if (!choice) banner.hidden = false;
 
     banner.addEventListener('click', (e) => {
       const action = (e.target as HTMLElement).closest<HTMLElement>('[data-consent]')?.dataset.consent;
       if (!action) return;
-      const had = readConsent()?.analytics === true;
-      const accepted = action === 'accept';
-      saveConsent(accepted);
-      if (accepted) loadAnalytics(id);
-      else if (had) {
+      const before = readConsent();
+      const analytics = Boolean(id) && (action === 'accept' || (action === 'save' && box('analytics')?.checked === true));
+      const viewed = action === 'accept' || (action === 'save' && box('viewed')?.checked === true);
+      saveConsent(analytics, viewed);
+      if (!viewed) clearViewed();
+      window.dispatchEvent(new CustomEvent('herev:consent'));
+      if (analytics && id) loadAnalytics(id);
+      else if (before?.analytics) {
         revokeAnalytics();
         // gtag.js is already running on this page; a reload stops it.
         location.reload();
@@ -88,6 +120,7 @@ const policy = findTextPage(Astro.locals.textPages ?? [], lang, 'cookies');
     document.addEventListener('click', (e) => {
       if (!(e.target as HTMLElement).closest('[data-consent-open]')) return;
       e.preventDefault();
+      sync();
       banner.hidden = false;
       banner.querySelector<HTMLButtonElement>('[data-consent="accept"]')?.focus();
     });

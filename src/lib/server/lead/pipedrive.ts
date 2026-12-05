@@ -29,7 +29,17 @@ export const DEAL_FIELD_NAMES = {
   financing: 'Financing',
   comparedYachts: 'Compared yachts',
   pageUrl: 'Source page',
+  intent: 'Intent',
+  viewed: 'Viewed yachts',
+  // Step 2 (P17), filled later by /api/lead-details
+  country: 'Country',
+  timeline: 'Purchase timeline',
+  budget: 'Budget',
+  tradeIn: 'Trade-in',
 } as const;
+
+/** Option labels of the "Intent" field (enum in Pipedrive, matched exactly). */
+export const INTENT_LABELS = { offer: 'Offer', viewing: 'Viewing / sea trial', financing: 'Financing' } as const;
 
 export interface DealField {
   key: string;
@@ -90,6 +100,8 @@ export function dealFieldValues(lead: Lead, dealer: Dealer | undefined, consentA
     [n.financing]: lead.financing ? 'Yes' : undefined,
     [n.comparedYachts]: lead.comparedKeys?.join(', '),
     [n.pageUrl]: lead.pageUrl,
+    [n.intent]: lead.intent && INTENT_LABELS[lead.intent],
+    [n.viewed]: lead.viewed?.join(', '),
   };
 }
 
@@ -190,6 +202,29 @@ export async function createDeal(
     body: JSON.stringify({ deal_id: deal.id, content: dealNote(lead, unmapped) }),
   });
   return { dealId: deal.id, unmapped };
+}
+
+/**
+ * Step 2: the visitor's optional answers on an existing deal — custom fields
+ * where they exist, a note with everything (and whatever did not map).
+ */
+export async function addDealDetails(
+  dealId: number,
+  values: DealFieldValues,
+  config: PipedriveConfig,
+): Promise<void> {
+  const fields = await getDealFields(config);
+  const { custom } = buildDealFields(fields, values);
+  if (Object.keys(custom).length) {
+    await api(config, `/deals/${dealId}`, { method: 'PUT', body: JSON.stringify(custom) });
+  }
+  const lines = Object.entries(values)
+    .filter((e): e is [string, string] => Boolean(e[1]))
+    .map(([k, v]) => `${escapeHtml(k)}: ${escapeHtml(v)}`);
+  await api(config, '/notes', {
+    method: 'POST',
+    body: JSON.stringify({ deal_id: dealId, content: `<b>Details added by the visitor:</b><br>${lines.join('<br>')}` }),
+  });
 }
 
 /** Test hook. */

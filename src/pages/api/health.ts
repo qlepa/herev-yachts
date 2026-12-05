@@ -40,6 +40,7 @@ export const GET: APIRoute = async ({ request }) => {
     RESEND_API_KEY: env.RESEND_API_KEY,
     LEAD_FROM_EMAIL: env.LEAD_FROM_EMAIL,
     LEAD_FALLBACK_EMAIL: env.LEAD_FALLBACK_EMAIL,
+    LEAD_DETAILS_SECRET: env.LEAD_DETAILS_SECRET,
   };
   const dealerLabels = (await getCollection('dealers')).map((d) => d.data.pipedriveOptionLabel);
   const sanityIds = [SITE_SETTINGS_ID, HOME_PAGE_ID, ...LOCALES.map(uiStringsId)];

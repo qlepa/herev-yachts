@@ -6,8 +6,10 @@ import type { Locale } from './i18n';
  * Nothing from Google is requested before the visitor accepts: the inline
  * snippet in Layout only sets the denied defaults on `dataLayer`; gtag.js is
  * injected by `loadAnalytics` after an "accept". The choice lives in
- * localStorage (no cookie of our own). Analytics is the only optional
- * category — the site has no ads or marketing pixels to consent to.
+ * localStorage (no cookie of our own). Two optional categories: analytics
+ * (GA4) and "viewed" — remembering the yachts the visitor looked at so the
+ * enquiry form can pass them to the advisor (P17, src/lib/viewed.ts). The
+ * site has no ads or marketing pixels to consent to.
  *
  * Texts stay in code until the consent banner moves to the CMS
  * (docs/cms-plan.md, 9.3b).
@@ -15,11 +17,13 @@ import type { Locale } from './i18n';
 
 export const CONSENT_STORAGE_KEY = 'herev-consent';
 /** Bump when the categories change — older choices are asked again. */
-const CONSENT_VERSION = 1;
+const CONSENT_VERSION = 2;
 
 export interface ConsentChoice {
   v: number;
   analytics: boolean;
+  /** Remember viewed yachts and attach them to an enquiry. */
+  viewed: boolean;
   /** ISO timestamp of the decision (proof of consent, GDPR art. 7(1)). */
   at: string;
 }
@@ -28,8 +32,8 @@ export function parseConsent(raw: string | null): ConsentChoice | null {
   if (!raw) return null;
   try {
     const c = JSON.parse(raw) as Partial<ConsentChoice>;
-    if (c.v !== CONSENT_VERSION || typeof c.analytics !== 'boolean' || typeof c.at !== 'string') return null;
-    return { v: c.v, analytics: c.analytics, at: c.at };
+    if (c.v !== CONSENT_VERSION || typeof c.analytics !== 'boolean' || typeof c.viewed !== 'boolean' || typeof c.at !== 'string') return null;
+    return { v: c.v, analytics: c.analytics, viewed: c.viewed, at: c.at };
   } catch {
     return null;
   }
@@ -43,8 +47,8 @@ export function readConsent(): ConsentChoice | null {
   }
 }
 
-export function saveConsent(analytics: boolean, now = new Date()): ConsentChoice {
-  const choice: ConsentChoice = { v: CONSENT_VERSION, analytics, at: now.toISOString() };
+export function saveConsent(analytics: boolean, viewed: boolean, now = new Date()): ConsentChoice {
+  const choice: ConsentChoice = { v: CONSENT_VERSION, analytics, viewed, at: now.toISOString() };
   try {
     localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(choice));
   } catch {
@@ -104,8 +108,11 @@ export interface ConsentStrings {
   label: string;
   heading: string;
   body: string;
-  accept: string;
-  reject: string;
+  analytics: { title: string; body: string };
+  viewed: { title: string; body: string };
+  acceptAll: string;
+  rejectAll: string;
+  save: string;
   /** Footer link that reopens the banner. */
   settings: string;
 }
@@ -114,33 +121,45 @@ export const consentStrings: Record<Locale, ConsentStrings> = {
   en: {
     label: 'Cookies',
     heading: 'Your privacy',
-    body: 'We use analytics cookies (Google Analytics) to understand how the site is used and to improve it. They are set only if you accept. You can change your mind at any time under “Cookie settings” at the bottom of the page.',
-    accept: 'Accept analytics',
-    reject: 'Reject',
+    body: 'We store the following in your browser only if you agree. You can change your mind at any time under “Cookie settings” at the bottom of the page.',
+    analytics: { title: 'Analytics', body: 'Google Analytics cookies that show us how the site is used, so we can improve it.' },
+    viewed: { title: 'Remember the yachts I view', body: 'A list of the yachts you look at, kept in your browser. When you send an enquiry it appears in the form — you can remove any of them — and goes to your advisor.' },
+    acceptAll: 'Accept all',
+    rejectAll: 'Reject all',
+    save: 'Save my choice',
     settings: 'Cookie settings',
   },
   pl: {
     label: 'Cookies',
     heading: 'Twoja prywatność',
-    body: 'Używamy analitycznych plików cookie (Google Analytics), żeby wiedzieć, jak korzystasz ze strony, i ją ulepszać. Zapisujemy je tylko po Twojej zgodzie. Decyzję możesz zmienić w każdej chwili w „Ustawieniach cookies” na dole strony.',
-    accept: 'Akceptuję analitykę',
-    reject: 'Odrzucam',
+    body: 'Poniższe dane zapisujemy w Twojej przeglądarce tylko za Twoją zgodą. Decyzję możesz zmienić w każdej chwili w „Ustawieniach cookies” na dole strony.',
+    analytics: { title: 'Analityka', body: 'Pliki cookie Google Analytics, dzięki którym wiemy, jak korzystasz ze strony, i możemy ją ulepszać.' },
+    viewed: { title: 'Zapamiętaj oglądane jachty', body: 'Lista jachtów, które oglądasz, przechowywana w Twojej przeglądarce. Gdy wyślesz zapytanie, pojawi się w formularzu — możesz usunąć dowolną pozycję — i trafi do Twojego doradcy.' },
+    acceptAll: 'Akceptuję wszystkie',
+    rejectAll: 'Odrzucam wszystkie',
+    save: 'Zapisz mój wybór',
     settings: 'Ustawienia cookies',
   },
   es: {
     label: 'Cookies',
     heading: 'Su privacidad',
-    body: 'Utilizamos cookies analíticas (Google Analytics) para entender cómo se usa el sitio y mejorarlo. Solo se instalan si usted las acepta. Puede cambiar su decisión en cualquier momento en «Configuración de cookies», al pie de la página.',
-    accept: 'Aceptar analítica',
-    reject: 'Rechazar',
+    body: 'Solo guardamos lo siguiente en su navegador si usted lo acepta. Puede cambiar su decisión en cualquier momento en «Configuración de cookies», al pie de la página.',
+    analytics: { title: 'Analítica', body: 'Cookies de Google Analytics que nos muestran cómo se usa el sitio para poder mejorarlo.' },
+    viewed: { title: 'Recordar los yates que veo', body: 'Una lista de los yates que consulta, guardada en su navegador. Cuando envíe una consulta aparecerá en el formulario —puede eliminar cualquiera— y llegará a su asesor.' },
+    acceptAll: 'Aceptar todo',
+    rejectAll: 'Rechazar todo',
+    save: 'Guardar mi elección',
     settings: 'Configuración de cookies',
   },
   it: {
     label: 'Cookie',
     heading: 'La tua privacy',
-    body: 'Utilizziamo cookie analitici (Google Analytics) per capire come viene usato il sito e migliorarlo. Vengono installati solo con il tuo consenso. Puoi cambiare idea in qualsiasi momento da «Impostazioni cookie» in fondo alla pagina.',
-    accept: 'Accetto l’analisi',
-    reject: 'Rifiuto',
+    body: 'Salviamo quanto segue nel tuo browser solo con il tuo consenso. Puoi cambiare idea in qualsiasi momento da «Impostazioni cookie» in fondo alla pagina.',
+    analytics: { title: 'Analisi', body: 'Cookie di Google Analytics che ci mostrano come viene usato il sito, per migliorarlo.' },
+    viewed: { title: 'Ricorda gli yacht che guardo', body: 'Un elenco degli yacht che consulti, conservato nel tuo browser. Quando invii una richiesta compare nel modulo — puoi rimuoverne qualsiasi — e arriva al tuo consulente.' },
+    acceptAll: 'Accetto tutto',
+    rejectAll: 'Rifiuto tutto',
+    save: 'Salva la mia scelta',
     settings: 'Impostazioni cookie',
   },
 };

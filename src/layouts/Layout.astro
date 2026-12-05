@@ -53,7 +53,7 @@ const siteOrigin = Astro.site?.origin ?? 'https://herev.com';
 const indexingEnabled = import.meta.env.PUBLIC_INDEXING_ENABLED === 'true';
 const shouldNoindex = noindex || !indexingEnabled;
 
-// GA4 (Consent Mode v2): unset = no analytics and no consent banner.
+// GA4 (Consent Mode v2): unset = no analytics; the banner then offers only "remember viewed yachts".
 const gaId = import.meta.env.PUBLIC_GA4_ID as string | undefined;
 const consentLang = (LOCALES as readonly string[]).includes(lang) ? (lang as Locale) : undefined;
 
@@ -199,6 +199,6 @@ const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': ldGr
   </head>
   <body>
     <slot />
-    {gaId && consentLang && <ConsentBanner lang={consentLang} measurementId={gaId} />}
+    {consentLang && <ConsentBanner lang={consentLang} measurementId={gaId} />}
   </body>
 </html>

@@ -69,6 +69,13 @@ describe('dealFieldValues / dealTitle / dealNote', () => {
     expect(values[DEAL_FIELD_NAMES.consentAt]).toBe('2026-10-26T10:00:00.000Z');
     expect(values[DEAL_FIELD_NAMES.stockInterest]).toBe('Yes');
     expect(values[DEAL_FIELD_NAMES.financing]).toBeUndefined();
+    expect(values[DEAL_FIELD_NAMES.intent]).toBeUndefined();
+  });
+
+  test('intent as the Pipedrive option label; viewed yachts as a list (P17)', () => {
+    const values = dealFieldValues({ ...lead, intent: 'viewing', viewed: ['GALEON 420 FLY', 'SAXDOR 400 GTC'] }, dealer, 'x');
+    expect(values[DEAL_FIELD_NAMES.intent]).toBe('Viewing / sea trial');
+    expect(values[DEAL_FIELD_NAMES.viewed]).toBe('GALEON 420 FLY, SAXDOR 400 GTC');
   });
 
   test('title: model — name; compare variant lists the yachts', () => {

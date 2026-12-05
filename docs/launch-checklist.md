@@ -107,6 +107,12 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
       założone wg tabeli w `docs/kontrakt-api-lead.md` (nazwy znak w znak,
       opcje pola `Dealer` = `pipedriveOptionLabel` dealerów); testowy lead
       sprawdzony w CRM
+- [ ] `LEAD_DETAILS_SECRET` na Vercelu (`openssl rand -hex 32`) — bez niego
+      formularz nie pokazuje kroku 2 (P17); `/api/health` zgłasza brak
+- [ ] Pipedrive: pola dealu z kroku A2 — `Intent` (pojedynczy wybór: `Offer`,
+      `Viewing / sea trial`, `Financing`), `Viewed yachts`, `Country`,
+      `Purchase timeline`, `Budget`, `Trade-in` (`docs/kontrakt-api-lead.md`);
+      bez nich wartości lądują w notatce dealu
 - [ ] `LEAD_FROM_EMAIL` (zweryfikowany nadawca Resend) i `LEAD_FALLBACK_EMAIL`
       ustawione na Vercelu
 - [ ] Resend: zweryfikowana domena nadawcy (SPF, DKIM, DMARC) — bez niej

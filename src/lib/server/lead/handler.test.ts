@@ -35,6 +35,24 @@ function deps(overrides: Partial<LeadDeps> = {}) {
 beforeEach(() => resetDedupe());
 
 describe('handleLead', () => {
+  test('step 2 token: issued with the deal id and contact when configured; never for the guide', async () => {
+    const issueDetailsToken = vi.fn(() => 'signed-token');
+    const res = await handleLead(validBody, deps({ issueDetailsToken }));
+    expect(res).toEqual({ status: 200, body: { ok: true, detailsToken: 'signed-token' } });
+    expect(issueDetailsToken).toHaveBeenCalledWith({ dealId: 42, name: 'Jan Kowalski', contact: 'jan@example.com', lang: expect.any(String) });
+
+    resetDedupe();
+    const noCrm = vi.fn(() => 'signed-token');
+    await handleLead(validBody, deps({ issueDetailsToken: noCrm, createDeal: vi.fn(async () => Promise.reject(new Error('crm'))) }));
+    expect(noCrm).toHaveBeenCalledWith(expect.objectContaining({ dealId: null }));
+
+    resetDedupe();
+    const guide = vi.fn(() => 'signed-token');
+    const res2 = await handleLead({ ...validBody, source: 'guide' }, deps({ issueDetailsToken: guide }));
+    expect(res2).toEqual({ status: 200, body: { ok: true } });
+    expect(guide).not.toHaveBeenCalled();
+  });
+
   test('happy path: deal created, every recipient from Sanity mailed', async () => {
     const d = deps();
     const res = await handleLead(validBody, d);

@@ -18,6 +18,7 @@ import YachtFinancing from '../../../../components/sections/YachtFinancing.astro
 import RecommendedYachts from '../../../../components/sections/RecommendedYachts.astro';
 import StockStrip from '../../../../components/sections/StockStrip.astro';
 import YachtLeadModule from '../../../../components/sections/YachtLeadModule.astro';
+import RecordView from '../../../../components/RecordView.astro';
 import MobileCta from '../../../../components/ui/MobileCta.astro';
 import { entryLocales, LOCALES, type Locale } from '../../../../lib/i18n';
 import type { BrandKey, CategoryKey } from '../../../../content.config';
@@ -201,9 +202,9 @@ const seoDescription = data.seo?.description ?? data.tagline ?? `${fullName}, ${
         subtext={data.tagline}
         specLine={specLine}
         cta1Label={tp.enquireCta}
-        cta1Href="#lead"
+        cta1Href="#lead-offer"
         cta2Label={tp.bookViewingCta}
-        cta2Href="#lead"
+        cta2Href="#lead-viewing"
         cta3Label={brochureHref ? tp.brochureCta : undefined}
         cta3Href={brochureHref}
         image={heroImage}
@@ -362,6 +363,7 @@ const seoDescription = data.seo?.description ?? data.tagline ?? `${fullName}, ${
       brochureLabel={tp.brochureCta}
     />
 
+    <RecordView itemKey={data.translationKey} name={fullName} />
     <MobileCta enquireLabel={tp.mobileCta.enquire} />
 
   </main>

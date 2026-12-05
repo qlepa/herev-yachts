@@ -59,7 +59,7 @@ i porównaj → zapytanie → doradca w 24 h → dealer). Strona usług do
 przepisania. ⏳ teksty do akceptacji (4 języki); część tekstów żyje
 w Sanity (strona główna, teksty interfejsu).
 
-### A2. Formularze kontekstowe + kontekst przeglądania (K5) — P0
+### A2. Formularze kontekstowe + kontekst przeglądania (K5) — P0 ✅ 2026-12-05
 Kilka wariantów zależnie od miejsca (strona modelu, egzemplarz, marka,
 porównanie, poradnik/alert) i zaangażowania; drugi krok po wysłaniu
 (kraj, termin, budżet, łódź w rozliczeniu, finansowanie); intencja

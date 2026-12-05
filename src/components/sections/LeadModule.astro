@@ -6,7 +6,7 @@ import LeadForm from '../../islands/LeadForm.tsx';
 import type { Locale } from '../../lib/i18n';
 import type { Translations } from '../../lib/i18n-strings';
 import type { LeadSource } from '../../lib/lead';
-import { leadFormStrings } from '../../lib/lead-strings';
+import { leadFormMore, leadFormStrings } from '../../lib/lead-strings';
 import { findTextPage } from '../../lib/textPages';
 
 interface Props {
@@ -68,6 +68,7 @@ const { lang, t, source, brand, eyebrow, heading, subtext, image, imageAlt, call
         context={{ lang, source, brand }}
         strings={leadFormStrings(t, undefined, findTextPage(Astro.locals.textPages, lang, 'privacy'))}
         models={models}
+        more={leadFormMore[lang]}
         turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
         fallbackContact={fallbackContact}
       />

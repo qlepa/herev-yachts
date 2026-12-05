@@ -9,7 +9,7 @@ test.describe('cookie consent', () => {
     await expect(banner.getByRole('heading')).toHaveText('Your privacy');
     expect(external.filter(isGoogle)).toEqual([]);
 
-    await banner.getByRole('button', { name: 'Accept analytics' }).click();
+    await banner.getByRole('button', { name: 'Accept all' }).click();
     await expect(banner).toBeHidden();
     await expect.poll(() => external.filter(isGoogle)).toContainEqual(expect.stringContaining('gtag/js?id=G-E2ETEST000'));
 
@@ -24,15 +24,29 @@ test.describe('cookie consent', () => {
     await page.goto('/pl/');
     const banner = page.locator('#consent-banner');
     await expect(banner.getByRole('heading')).toHaveText('Twoja prywatność');
-    await banner.getByRole('button', { name: 'Akceptuję analitykę' }).click();
+    await banner.getByRole('button', { name: 'Akceptuję wszystkie' }).click();
     await expect.poll(() => external.filter(isGoogle).length).toBeGreaterThan(0);
 
     await page.getByRole('button', { name: 'Ustawienia cookies' }).click();
     await expect(banner).toBeVisible();
     const before = external.length;
-    await Promise.all([page.waitForEvent('load'), banner.getByRole('button', { name: 'Odrzucam' }).click()]);
+    await Promise.all([page.waitForEvent('load'), banner.getByRole('button', { name: 'Odrzucam wszystkie' }).click()]);
     await expect(banner).toBeHidden();
     await page.waitForTimeout(500);
     expect(external.slice(before).filter(isGoogle)).toEqual([]);
+  });
+
+  test('categories are separate (P19): only "remember viewed yachts" ticked → no Google, list allowed', async ({ page, external }) => {
+    await page.goto('/en/');
+    const banner = page.locator('#consent-banner');
+    await expect(banner.getByRole('checkbox')).toHaveCount(2);
+    for (const box of await banner.getByRole('checkbox').all()) await expect(box).not.toBeChecked();
+    await banner.getByRole('checkbox', { name: /Remember the yachts I view/ }).check();
+    await banner.getByRole('button', { name: 'Save my choice' }).click();
+    await expect(banner).toBeHidden();
+    await page.waitForTimeout(500);
+    expect(external.filter(isGoogle)).toEqual([]);
+    const stored = JSON.parse((await page.evaluate(() => localStorage.getItem('herev-consent'))) ?? '{}');
+    expect(stored).toMatchObject({ analytics: false, viewed: true });
   });
 });

@@ -8,6 +8,10 @@ import { z } from 'astro/zod';
 export const LEAD_SOURCES = ['home', 'services', 'brand', 'yacht', 'stock', 'compare', 'guide'] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
+/** What the visitor asks for on a model or unit page (P17): an offer, a viewing/sea trial, financing. */
+export const LEAD_INTENTS = ['offer', 'viewing', 'financing'] as const;
+export type LeadIntent = (typeof LEAD_INTENTS)[number];
+
 /**
  * The buyer's guide PDF per language, served from `public/guide/`. Replace
  * the file to publish a new edition; the confirmation e-mail links to it.
@@ -47,6 +51,9 @@ export const leadSchema = z
     comparedKeys: z.array(z.string().trim().min(1).max(120)).min(2).max(3).optional(),
     financing: z.boolean().default(false),
     stockInterest: z.boolean().default(false),
+    intent: z.enum(LEAD_INTENTS).optional(),
+    /** Yachts the visitor viewed before enquiring (only with their consent; shown in the form). */
+    viewed: z.array(z.string().trim().min(1).max(120)).max(10).optional(),
     /** GDPR: separate, never pre-checked; the exact wording shown travels with the lead. */
     consent: z.literal(true, 'consent'),
     consentText: z.string().trim().min(1).max(600),
@@ -64,6 +71,25 @@ export const leadSchema = z
 
 export type LeadInput = z.input<typeof leadSchema>;
 export type Lead = z.output<typeof leadSchema>;
+
+/** Step 2 (P17): optional answers sent after the lead, tied to it by the token `/api/lead` returned. */
+export const PURCHASE_TIMELINES = ['lt3m', '3to12m', 'gt12m', 'researching'] as const;
+export const BUDGET_RANGES = ['lt250k', '250to500k', '500kto1m', '1to3m', 'gt3m'] as const;
+
+export const leadDetailsSchema = z
+  .object({
+    token: z.string().min(10).max(2000),
+    country: z.string().regex(/^[A-Z]{2}$/).optional(),
+    timeline: z.enum(PURCHASE_TIMELINES).optional(),
+    budget: z.enum(BUDGET_RANGES).optional(),
+    tradeIn: z.boolean().optional(),
+    /** Make/model of the boat offered in part exchange. */
+    tradeInBoat: optionalText(200),
+  })
+  .refine((d) => d.country || d.timeline || d.budget || d.tradeIn !== undefined, { message: 'empty', path: ['details'] });
+
+export type LeadDetailsInput = z.input<typeof leadDetailsSchema>;
+export type LeadDetails = z.output<typeof leadDetailsSchema>;
 
 /** Field-level error codes the form shows; anything else is a generic error. */
 export type LeadFieldError = 'name' | 'contact' | 'email' | 'phone' | 'consent';
