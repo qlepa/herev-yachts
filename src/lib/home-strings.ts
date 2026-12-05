@@ -49,3 +49,54 @@ export const howItWorks: Record<Locale, HowItWorksStrings> = {
     ],
   },
 };
+
+/** Homepage rival comparisons and the brand-page link to the comparison tool (A5). Code-only. */
+export interface CompareTeaserStrings {
+  eyebrow: string;
+  heading: string;
+  body: string;
+  cardCta: string;
+  cta: string;
+  /** Brand page, under the range: `{brand}`. */
+  brandPrompt: string;
+  brandLink: string;
+}
+
+export const compareTeaser: Record<Locale, CompareTeaserStrings> = {
+  en: {
+    eyebrow: 'COMPARE',
+    heading: 'Put rivals side by side.',
+    body: 'Specifications, deck plans and a plain-language verdict — for any three models from our five brands.',
+    cardCta: 'Compare →',
+    cta: 'Open the comparison tool →',
+    brandPrompt: 'Weighing {brand} against other brands?',
+    brandLink: 'Compare models side by side →',
+  },
+  pl: {
+    eyebrow: 'PORÓWNAJ',
+    heading: 'Postaw rywali obok siebie.',
+    body: 'Specyfikacje, plany pokładów i werdykt prostym językiem — dla dowolnych trzech modeli z pięciu marek.',
+    cardCta: 'Porównaj →',
+    cta: 'Otwórz porównywarkę →',
+    brandPrompt: 'Porównujesz {brand} z innymi markami?',
+    brandLink: 'Porównaj modele obok siebie →',
+  },
+  es: {
+    eyebrow: 'COMPARAR',
+    heading: 'Pon a los rivales lado a lado.',
+    body: 'Especificaciones, planos de cubierta y un veredicto en lenguaje claro, para cualquier trío de modelos de nuestras cinco marcas.',
+    cardCta: 'Comparar →',
+    cta: 'Abrir el comparador →',
+    brandPrompt: '¿Dudas entre {brand} y otras marcas?',
+    brandLink: 'Compara modelos lado a lado →',
+  },
+  it: {
+    eyebrow: 'CONFRONTA',
+    heading: 'Metti i rivali uno accanto all’altro.',
+    body: 'Specifiche, piani di coperta e un verdetto in parole semplici, per tre modelli qualsiasi dei nostri cinque marchi.',
+    cardCta: 'Confronta →',
+    cta: 'Apri lo strumento di confronto →',
+    brandPrompt: 'Stai valutando {brand} e altri marchi?',
+    brandLink: 'Confronta i modelli fianco a fianco →',
+  },
+};

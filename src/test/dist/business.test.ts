@@ -226,3 +226,28 @@ describe("buyer's guide", () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe('rival comparisons (A5)', () => {
+  test('every homepage links to rival pairs: two published yachts of two brands each', () => {
+    const yachts = contentEntries('yachts');
+    const brandOf = (lang: string, key: string) =>
+      yachts.find((y) => y.lang === lang && y.data.translationKey === key && String(y.data.draft) !== 'true')?.data.brand as string | undefined;
+    const bad: string[] = [];
+    for (const p of pages()) {
+      const m = p.route.match(/^\/([a-z]{2})\/$/);
+      if (!m) continue;
+      const lang = m[1]!;
+      const pairs = p.dom
+        .querySelectorAll('a[href*="/compare/?y="]')
+        .map((a) => new URL(a.getAttribute('href')!, 'https://herev.com').searchParams.get('y')!.split(','))
+        .filter((keys) => keys.length === 2);
+      if (pairs.length < 3) bad.push(`${p.route}: ${pairs.length} rival pairs`);
+      for (const [a, b] of pairs) {
+        const ba = brandOf(lang, a!);
+        const bb = brandOf(lang, b!);
+        if (!ba || !bb || ba === bb) bad.push(`${p.route}: ${a} (${ba}) vs ${b} (${bb})`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});

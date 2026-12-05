@@ -205,3 +205,48 @@ export function sharedBrand(yachts: readonly CompareYacht[]): string | undefined
   const first = yachts[0]?.brand;
   return first && yachts.every((y) => y.brand === first) ? first : undefined;
 }
+
+/* ------------------------------------------------------------------ */
+/* Rival pairs for the homepage (A5)                                    */
+/* ------------------------------------------------------------------ */
+
+export interface RivalCandidate {
+  key: string;
+  brand: string;
+  lengthM: number;
+  featured: boolean;
+}
+
+/** Size bands, metres: one pair per band — a small, a mid-size and a large comparison. */
+const RIVAL_BANDS: ReadonlyArray<[number, number]> = [
+  [0, 9],
+  [9, 13],
+  [13, Infinity],
+];
+
+/**
+ * One rival pair per size band, picked from the catalogue so it never goes
+ * stale: two brands, both yachts in the band, the closest in length;
+ * a pair with featured yachts wins a tie within 0.5 m.
+ */
+export function rivalPairs(yachts: readonly RivalCandidate[]): Array<[RivalCandidate, RivalCandidate]> {
+  const pairs: Array<[RivalCandidate, RivalCandidate]> = [];
+  for (const [min, max] of RIVAL_BANDS) {
+    const inBand = yachts.filter((y) => y.lengthM >= min && y.lengthM < max);
+    let best: { pair: [RivalCandidate, RivalCandidate]; score: number } | undefined;
+    for (let i = 0; i < inBand.length; i++) {
+      for (let j = i + 1; j < inBand.length; j++) {
+        const a = inBand[i]!;
+        const b = inBand[j]!;
+        if (a.brand === b.brand) continue;
+        const featured = Number(a.featured) + Number(b.featured);
+        const score = Math.abs(a.lengthM - b.lengthM) - featured * 0.25;
+        if (!best || score < best.score || (score === best.score && `${a.key}${b.key}` < `${best.pair[0].key}${best.pair[1].key}`)) {
+          best = { pair: a.lengthM >= b.lengthM ? [a, b] : [b, a], score };
+        }
+      }
+    }
+    if (best) pairs.push(best.pair);
+  }
+  return pairs;
+}

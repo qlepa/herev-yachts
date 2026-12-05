@@ -81,7 +81,7 @@ rozszerzony — P18): prawdziwi dealerzy 4 marek, obsługiwane kraje,
 strona dealera, link u producenta. ⏳ Chris-Craft — dealerzy od Tomasza;
 poprawki adresów z `docs/locations-import-report.md`.
 
-### A5. Porównywarka na wierzchu (K6) — P1
+### A5. Porównywarka na wierzchu (K6) — P1 ✅ 2026-12-05 (strony „A vs B” po starcie, P22)
 Wejście na stronie głównej i stronach marek; decyzja o statycznych
 stronach „A vs B” dla par rywali (SEO).
 

@@ -1,0 +1,78 @@
+---
+/**
+ * Homepage rival comparisons (A5): one pair per size band, chosen from the
+ * catalogue at build time (`rivalPairs` in src/lib/compare.ts), each a link
+ * to the comparison tool with both yachts loaded. Zero JS.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+import TextLink from '../ui/TextLink.astro';
+
+interface Side {
+  name: string;
+  length: string;
+  image: ImageMetadata | null;
+}
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  body: string;
+  cardCta: string;
+  cta: string;
+  ctaHref: string;
+  pairs: Array<{ href: string; a: Side; b: Side }>;
+}
+
+const { eyebrow, heading, body, cardCta, cta, ctaHref, pairs } = Astro.props;
+---
+
+{pairs.length > 0 && (
+  <section class="bg-paper py-section" style="border-top: 1px solid var(--color-line);">
+    <div class="max-w-[1440px] mx-auto px-gutter">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+        <div class="max-w-[620px]">
+          <SectionLabel text={eyebrow} class="mb-4" />
+          <h2 class="font-display text-h2 text-ink mb-4" style="font-weight: 400;">{heading}</h2>
+          <p class="text-[var(--color-ink-70)] text-body leading-relaxed m-0">{body}</p>
+        </div>
+        <TextLink href={ctaHref} class="shrink-0">{cta}</TextLink>
+      </div>
+
+      <ul class="grid grid-cols-1 md:grid-cols-3 gap-5 m-0 p-0 list-none">
+        {pairs.map(({ href, a, b }) => (
+          <li>
+            <a href={href} class="group block bg-white border border-[var(--color-line)] rounded-soft overflow-hidden hover:border-teal transition-colors h-full">
+              <div class="grid grid-cols-2 gap-px bg-[var(--color-line)]">
+                {[a, b].map((side) => (
+                  <div class="bg-paper" style="aspect-ratio: 4/3;">
+                    {side.image && (
+                      <Image
+                        src={side.image}
+                        alt=""
+                        widths={[240, 360]}
+                        sizes="(min-width: 768px) 15vw, 50vw"
+                        loading="lazy"
+                        class="w-full h-full object-cover"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div class="p-5">
+                <p class="font-display text-ink leading-tight m-0" style="font-size: 1.125rem; font-weight: 450;">
+                  {a.name} <span class="font-mono text-brass text-[12px] tracking-mono mx-1">VS</span> {b.name}
+                </p>
+                <p class="font-mono text-[11px] tracking-mono text-[var(--color-ink-55)] uppercase mt-2 mb-4">
+                  {a.length} · {b.length}
+                </p>
+                <span class="font-mono font-semibold text-[13px] tracking-mono text-teal group-hover:opacity-80">{cardCta}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

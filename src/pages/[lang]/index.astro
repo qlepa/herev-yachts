@@ -16,11 +16,13 @@ import MobileCta from '../../components/ui/MobileCta.astro';
 import { getLocalePaths, type Locale } from '../../lib/i18n';
 import { loadTranslations } from '../../lib/server/cms/uiStrings';
 import { loadHomePage } from '../../lib/server/cms/home';
-import { getBrandHero } from '../../lib/images';
+import { getBrandHero, getYachtHero } from '../../lib/images';
 import { getStockEntries, toStockCards } from '../../lib/stock';
 import { atLeast, networkCounts } from '../../lib/locations';
 import { statLabel } from '../../lib/network-strings';
-import { howItWorks } from '../../lib/home-strings';
+import { compareTeaser, howItWorks } from '../../lib/home-strings';
+import { compareHref, rivalPairs } from '../../lib/compare';
+import CompareTeaser from '../../components/sections/CompareTeaser.astro';
 import AdvisoryGrid from '../../components/sections/AdvisoryGrid.astro';
 import leadPic from '../../assets/site/lead-image.avif';
 import { staticPathProps } from '../../lib/staticPaths';
@@ -82,6 +84,26 @@ const introStats = [
   figure('dealerLocations', counts.locations, atLeast(counts.locations)),
   figure('countries', counts.countries),
 ];
+// Rival comparisons from the catalogue (A5).
+const ct = compareTeaser[lang];
+const lengthFmt = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const yachtByKey = new Map(allYachts.map((y) => [y.data.translationKey, y]));
+const rivalCards = await Promise.all(
+  rivalPairs(
+    allYachts.map((y) => ({ key: y.data.translationKey, brand: y.data.brand, lengthM: y.data.lengthM, featured: y.data.featured })),
+  ).map(async (pair) => {
+    const side = async (key: string) => {
+      const y = yachtByKey.get(key)!;
+      return {
+        name: `${brandDisplayMap[y.data.brand] ?? y.data.brand.toUpperCase()} ${y.data.name}`,
+        length: `${lengthFmt.format(y.data.lengthM)} m`,
+        image: await getYachtHero(key, y.data.draft),
+      };
+    };
+    return { href: compareHref(lang, pair.map((y) => y.key)), a: await side(pair[0].key), b: await side(pair[1].key) };
+  }),
+);
+
 const how = howItWorks[lang];
 const howHrefs = [`/${lang}/compare/`, '#lead', `/${lang}/network/`];
 const howSteps = how.steps.map((step, i) => ({
@@ -157,6 +179,16 @@ const networkStats = [
       image={home.shipyards.image}
       imageAlt={home.shipyards.image.alt}
       brands={brandTiles}
+    />
+
+    <CompareTeaser
+      eyebrow={ct.eyebrow}
+      heading={ct.heading}
+      body={ct.body}
+      cardCta={ct.cardCta}
+      cta={ct.cta}
+      ctaHref={compareHref(lang, [])}
+      pairs={rivalCards}
     />
 
     <StatementSection

@@ -113,3 +113,31 @@ test('sharedBrand', () => {
   expect(sharedBrand([base, other])).toBeUndefined();
   expect(sharedBrand([])).toBeUndefined();
 });
+
+describe('rivalPairs (A5)', () => {
+  const y = (key: string, brand: string, lengthM: number, featured = false) => ({ key, brand, lengthM, featured });
+
+  test('one pair per size band, two brands, closest in length, featured preferred', async () => {
+    const { rivalPairs } = await import('./compare');
+    const pairs = rivalPairs([
+      y('cc-25', 'chris-craft', 7.62),
+      y('parker-750', 'parker', 7.55),
+      y('cc-28', 'chris-craft', 8.6, true),
+      y('da-28', 'de-antonio', 8.75),
+      y('galeon-380', 'galeon', 11.65),
+      y('da-38', 'de-antonio', 11.8),
+      y('galeon-500', 'galeon', 15.65, true),
+      y('da-50', 'de-antonio', 15.6, true),
+    ]);
+    expect(pairs.map(([a, b]) => [a.key, b.key])).toEqual([
+      ['da-28', 'cc-28'], // featured beats the 7 cm closer pair
+      ['da-38', 'galeon-380'],
+      ['galeon-500', 'da-50'],
+    ]);
+  });
+
+  test('a band with one brand only has no pair', async () => {
+    const { rivalPairs } = await import('./compare');
+    expect(rivalPairs([y('a', 'galeon', 15), y('b', 'galeon', 16)])).toEqual([]);
+  });
+});

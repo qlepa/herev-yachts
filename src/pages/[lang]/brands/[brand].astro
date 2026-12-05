@@ -15,6 +15,9 @@ import { ogImageUrl } from '../../../lib/ogImage';
 import { metresToFeet } from '../../../lib/format';
 import leadPic from '../../../assets/site/lead-image.avif';
 import { staticPathProps } from '../../../lib/staticPaths';
+import { compareHref } from '../../../lib/compare';
+import { compareTeaser } from '../../../lib/home-strings';
+import TextLink from '../../../components/ui/TextLink.astro';
 
 // One page per brand entry: a locale without the entry has no page (B3).
 export async function getStaticPaths() {
@@ -127,6 +130,13 @@ const alternates = entryLocales(brandEntries.map((e) => e.id)).map((l) => ({ lan
           viewAllHref={`/${lang}/yachts/${brand}/`}
           enquireLabel={t.fleet.enquire}
         />
+        <!-- A5: into the comparison tool with this brand's first model loaded. -->
+        <div class="max-w-[1440px] mx-auto px-gutter pb-section flex flex-wrap items-baseline gap-x-4 gap-y-2">
+          <p class="text-[var(--color-ink-70)] text-body m-0">
+            {compareTeaser[lang].brandPrompt.replace('{brand}', brandDisplayMap[brand] ?? brandEntry.data.name)}
+          </p>
+          <TextLink href={compareHref(lang, [yachtCards[0]!.translationKey])}>{compareTeaser[lang].brandLink}</TextLink>
+        </div>
       </div>
     )}
 
