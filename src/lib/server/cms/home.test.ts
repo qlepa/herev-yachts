@@ -20,7 +20,6 @@ const image = (alt: string) => ({
   asset: { _type: 'reference', _ref: 'image-Tb9Ew8CXIwaY6R1kjMvI0uRR-2000x1000-jpg' },
   alt: loc(alt),
 });
-const stat = (value: string, label: string) => ({ _type: 'stat', _key: value, value, label: loc(label) });
 const block = (name: string) => ({
   heading: loc(`${name} heading`),
   bullets: [{ _key: 'b1', _type: 'bullet', lead: loc('lead'), rest: loc('rest') }],
@@ -43,7 +42,6 @@ function homeDoc() {
       eyebrow: loc('eyebrow'),
       heading: loc('intro heading'),
       body: loc('body'),
-      stats: [stat('5', 'ateliers'), stat('17', 'years'), stat('1', 'relationship')],
     },
     advisory: { advise: block('advise'), represent: block('represent') },
     guide: { heading: loc('g'), body: loc('g'), emailPlaceholder: loc('g'), cta: loc('g') },
@@ -53,11 +51,8 @@ function homeDoc() {
       eyebrow: loc('n'),
       heading: loc('n'),
       body: loc('n'),
-      countriesLabel: loc('countries'),
-      stats: [stat('30+', 'berths'), stat('60+', 'models')],
       linkLabel: loc('n'),
       image: image('network alt'),
-      imageCaption: loc('n'),
     },
     seo: LOCALES.map((language) => ({
       _key: language,
@@ -96,13 +91,8 @@ describe('toHomePage', () => {
     expect(page.hero.video).toBe('https://player.vimeo.com/external/1.hd.mp4');
     expect(page.hero.image).toMatchObject({ width: 2000, height: 1000, alt: 'hero alt pl' });
     expect(page.hero.image.dataSanity).toBeUndefined();
-    expect(page.intro.stats).toEqual([
-      { value: '5', label: 'ateliers pl' },
-      { value: '17', label: 'years pl' },
-      { value: '1', label: 'relationship pl' },
-    ]);
     expect(page.advisory.advise.bullets).toEqual([{ lead: 'lead pl', rest: 'rest pl' }]);
-    expect(page.network.stats[1]).toEqual({ value: '60+', label: 'models pl' });
+    expect(page.network).not.toHaveProperty('stats'); // figures come from the data (A1)
     expect(page.seo).toEqual({ title: 'Title pl', description: 'Description pl' });
   });
 

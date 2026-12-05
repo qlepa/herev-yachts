@@ -91,7 +91,11 @@ const localBusinessSchemas = pageLocations
   }));
 
 const pageTitle = `${countryName} — ${np.hero.heading} ${Astro.locals.siteSettings.titleSuffix}`;
-const pageDescription = `Official Herev dealer network in ${countryName}. ${locationCount} authorised location${locationCount !== 1 ? 's' : ''}.`;
+const BRAND_NAMES: Record<string, string> = { galeon: 'Galeon', parker: 'Parker', saxdor: 'Saxdor', 'de-antonio': 'De Antonio', 'chris-craft': 'Chris-Craft' };
+const pageDescription = card.countryDescription
+  .replace('{brands}', brandKeys.map((k) => BRAND_NAMES[k] ?? k).join(', '))
+  .replace('{country}', countryName)
+  .replace('{n}', String(locationCount));
 ---
 
 <Layout lang={lang} title={pageTitle} description={pageDescription} alternates={alternates}>

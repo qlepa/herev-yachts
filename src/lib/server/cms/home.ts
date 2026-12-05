@@ -6,11 +6,6 @@ import { HOME_PAGE_ID } from '../../../sanity/documentIds';
 import { loadQuery } from './client';
 import { localize } from './localize';
 
-export interface Stat {
-  value: string;
-  label: string;
-}
-
 export interface AdvisoryBlock {
   heading: string;
   bullets: Array<{ lead: string; rest: string }>;
@@ -20,7 +15,7 @@ export interface AdvisoryBlock {
 export interface HomePage {
   seo: { title: string; description: string };
   hero: { heading: string; subtext: string; cta1: string; cta2: string; video?: string; image: CmsImageData };
-  intro: { eyebrow: string; heading: string; body: string; stats: Stat[] };
+  intro: { eyebrow: string; heading: string; body: string };
   advisory: { advise: AdvisoryBlock; represent: AdvisoryBlock };
   guide: { heading: string; body: string; emailPlaceholder: string; cta: string };
   shipyards: { eyebrow: string; heading: string; body: string; image: CmsImageData };
@@ -29,11 +24,8 @@ export interface HomePage {
     eyebrow: string;
     heading: string;
     body: string;
-    countriesLabel: string;
-    stats: Stat[];
     linkLabel: string;
     image: CmsImageData;
-    imageCaption: string;
   };
 }
 
@@ -70,11 +62,6 @@ export function toHomePage(doc: unknown, locale: Locale, draftMode: boolean): Ho
         : undefined,
     };
   };
-  const stats = (path: string, count: number): Stat[] =>
-    Array.from({ length: count }, (_, i) => ({
-      value: text(`${path}.${i}.value`),
-      label: text(`${path}.${i}.label`),
-    }));
   const advisoryBlock = (path: string): AdvisoryBlock => ({
     heading: text(`${path}.heading`),
     bullets: ((at(`${path}.bullets`) as unknown[] | undefined) ?? []).map((_, i) => ({
@@ -99,7 +86,6 @@ export function toHomePage(doc: unknown, locale: Locale, draftMode: boolean): Ho
       eyebrow: text('intro.eyebrow'),
       heading: text('intro.heading'),
       body: text('intro.body'),
-      stats: stats('intro.stats', 3),
     },
     advisory: { advise: advisoryBlock('advisory.advise'), represent: advisoryBlock('advisory.represent') },
     guide: {
@@ -123,11 +109,8 @@ export function toHomePage(doc: unknown, locale: Locale, draftMode: boolean): Ho
       eyebrow: text('network.eyebrow'),
       heading: text('network.heading'),
       body: text('network.body'),
-      countriesLabel: text('network.countriesLabel'),
-      stats: stats('network.stats', 2),
       linkLabel: text('network.linkLabel'),
       image: image('network.image'),
-      imageCaption: text('network.imageCaption'),
     },
   };
   if (missing.length && !draftMode) {

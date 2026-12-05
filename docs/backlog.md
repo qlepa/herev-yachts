@@ -49,7 +49,7 @@ poradnik wysyłany automatycznie (PDF-y zastępcze, P16). Historia kroków
 
 Kolejność = priorytet. ⏳ = czeka na decyzję lub materiał od Tomasza.
 
-### A1. Przekaz zgodny z modelem (audyt K1) — P0
+### A1. Przekaz zgodny z modelem (audyt K1) — P0 ✅ kod 2026-12-05 (CMS: ręcznie, niżej)
 Przepisanie tekstów, które obiecują coś, czego nie ma: negocjacje
 w imieniu kupującego, „17 YEARS”, „leading advisor in Central Europe”,
 „5 ATELIERS · 1 RELATIONSHIP”, „30+ BERTHS · 60+ MODELS”, showroomy Herev
@@ -140,6 +140,9 @@ w 4 językach.
 `docs/agency_handover.md`, `docs/integrations.md`, `docs/sanity-setup.md`.
 
 ### Ręcznie (Tomasz)
+- A1: po wypchnięciu kodu `npx sanity exec scripts/migrate-home-copy-a1.ts
+  --with-user-token -- --dataset production` (najpierw z `--dry-run`).
+  Kolejność ważna: skrypt usuwa pola liczb, których potrzebuje stary kod.
 - Token zapisu Sanity (migracje A11–A13, seed stron prawnych).
 - Filtr webhooka Sanity: `"homePage"`, `"textPage"`.
 - `npx sanity exec scripts/seed-text-pages.ts --with-user-token -- --dataset production`.

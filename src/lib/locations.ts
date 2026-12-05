@@ -45,3 +45,12 @@ export const isPinned = (l: Location): l is Location & { lat: number; lng: numbe
 
 /** Countries a location appears under: its own plus the ones it serves. */
 export const countriesOf = (l: Location): string[] => [l.country, ...(l.servedCountries ?? [])];
+
+/** Network figures computed from the data, so the copy never goes stale (A1). */
+export function networkCounts(brandKey?: Location['brandKeys'][number]) {
+  const of = brandKey ? locations.filter((l) => l.brandKeys.includes(brandKey)) : locations;
+  return { locations: of.length, countries: new Set(of.flatMap(countriesOf)).size };
+}
+
+/** 436 → "430+": a floor to the ten, so the claim stays true as the list changes. */
+export const atLeast = (n: number): string => (n >= 20 ? `${Math.floor(n / 10) * 10}+` : String(n));

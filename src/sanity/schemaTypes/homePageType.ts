@@ -6,27 +6,6 @@ import { localizedField } from './localized';
 const image = (description?: string) =>
   defineField({ name: 'image', title: 'Zdjęcie', type: 'pageImage', description });
 
-/** A number with a caption, e.g. "17 / YEARS". */
-const stat = defineArrayMember({
-  type: 'object',
-  name: 'stat',
-  title: 'Liczba',
-  fields: [
-    defineField({
-      name: 'value',
-      title: 'Liczba',
-      description: 'Taka sama we wszystkich językach, np. „17” albo „30+”.',
-      type: 'string',
-      validation: (rule) => rule.required().error('Wpisz liczbę'),
-    }),
-    localizedField({ name: 'label', title: 'Podpis' }),
-  ],
-  preview: {
-    select: { value: 'value', label: 'label.0.value' },
-    prepare: ({ value, label }) => ({ title: `${value ?? ''} ${label ?? ''}`.trim() }),
-  },
-});
-
 const advisoryBlock = (name: string, title: string) =>
   defineField({
     name,
@@ -108,14 +87,8 @@ export const homePageType = defineType({
         localizedField({ name: 'eyebrow', title: 'Nadtytuł' }),
         localizedField({ name: 'heading', title: 'Nagłówek', multiline: true }),
         localizedField({ name: 'body', title: 'Tekst', multiline: true }),
-        defineField({
-          name: 'stats',
-          title: 'Liczby',
-          type: 'array',
-          of: [stat],
-          validation: (rule) => rule.length(3).error('Sekcja ma miejsce na dokładnie 3 liczby'),
-        }),
       ],
+      description: 'Liczby pod tekstem (marki, dealerzy, kraje) liczą się same z danych.',
     }),
     defineField({
       name: 'advisory',
@@ -169,22 +142,10 @@ export const homePageType = defineType({
         localizedField({ name: 'eyebrow', title: 'Nadtytuł' }),
         localizedField({ name: 'heading', title: 'Nagłówek' }),
         localizedField({ name: 'body', title: 'Tekst', multiline: true }),
-        localizedField({
-          name: 'countriesLabel',
-          title: 'Podpis liczby krajów',
-          description: 'Liczba krajów liczy się sama z listy lokalizacji dealerów.',
-        }),
-        defineField({
-          name: 'stats',
-          title: 'Pozostałe liczby',
-          type: 'array',
-          of: [stat],
-          validation: (rule) => rule.length(2).error('Sekcja ma miejsce na dokładnie 2 liczby'),
-        }),
         localizedField({ name: 'linkLabel', title: 'Link do strony sieci' }),
         image(),
-        localizedField({ name: 'imageCaption', title: 'Podpis na zdjęciu' }),
       ],
+      description: 'Liczby (kraje, dealerzy, modele) liczą się same z danych.',
     }),
     defineField({
       name: 'seo',

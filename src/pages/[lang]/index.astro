@@ -18,7 +18,10 @@ import { loadTranslations } from '../../lib/server/cms/uiStrings';
 import { loadHomePage } from '../../lib/server/cms/home';
 import { getBrandHero } from '../../lib/images';
 import { getStockEntries, toStockCards } from '../../lib/stock';
-import { countriesOf, locations } from '../../lib/locations';
+import { atLeast, networkCounts } from '../../lib/locations';
+import { statLabel } from '../../lib/network-strings';
+import { howItWorks } from '../../lib/home-strings';
+import AdvisoryGrid from '../../components/sections/AdvisoryGrid.astro';
 import leadPic from '../../assets/site/lead-image.avif';
 import { staticPathProps } from '../../lib/staticPaths';
 
@@ -61,7 +64,6 @@ const allModelNames = [
 
 const stockUnits = (await toStockCards(await getStockEntries(lang), lang, t)).slice(0, 3);
 
-const countryCount = new Set(locations.flatMap(countriesOf)).size;
 
 const brandTiles = await Promise.all(
   Object.keys(brandOrder).map(async (key) => ({
@@ -71,9 +73,28 @@ const brandTiles = await Promise.all(
   })),
 );
 
+// Figures from the data, never typed in (A1): brands, dealer locations, countries, models.
+const counts = networkCounts();
+const brandCount = Object.keys(brandOrder).length;
+const figure = (key: Parameters<typeof statLabel>[1], n: number, value = String(n)) => ({ value, label: statLabel(lang, key, n) });
+const introStats = [
+  figure('brands', brandCount),
+  figure('dealerLocations', counts.locations, atLeast(counts.locations)),
+  figure('countries', counts.countries),
+];
+const how = howItWorks[lang];
+const howHrefs = [`/${lang}/compare/`, '#lead', `/${lang}/network/`];
+const howSteps = how.steps.map((step, i) => ({
+  number: String(i + 1).padStart(2, '0'),
+  title: step.title,
+  body: step.body,
+  link: { href: howHrefs[i]!, label: step.link },
+}));
+
 const networkStats = [
-  { value: String(countryCount), label: home.network.countriesLabel },
-  ...home.network.stats,
+  figure('countries', counts.countries),
+  figure('dealerLocations', counts.locations, atLeast(counts.locations)),
+  figure('models', allYachts.length),
 ];
 ---
 
@@ -103,11 +124,13 @@ const networkStats = [
 
     <div class="relative z-[1]">
 
+    <AdvisoryGrid eyebrow={how.eyebrow} heading={how.heading} steps={howSteps} />
+
     <IntroSection
       eyebrow={home.intro.eyebrow}
       heading={home.intro.heading}
       body={home.intro.body}
-      stats={home.intro.stats}
+      stats={introStats}
     />
 
     <AdvisorySplit
@@ -149,7 +172,6 @@ const networkStats = [
       stats={networkStats}
       image={home.network.image}
       imageAlt={home.network.image.alt}
-      imageCaption={home.network.imageCaption}
       linkLabel={home.network.linkLabel}
       linkHref={`/${lang}/network/`}
     />

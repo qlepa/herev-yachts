@@ -1,10 +1,13 @@
 ---
 import SectionLabel from '../ui/SectionLabel.astro';
+import TextLink from '../ui/TextLink.astro';
 
 interface Step {
   number: string;
   title: string;
   body: string;
+  /** Optional link under the step (homepage "How it works"). */
+  link?: { href: string; label: string };
 }
 
 interface Props {
@@ -45,6 +48,7 @@ const { eyebrow, heading, steps } = Astro.props;
           <p class="text-[var(--color-ink-70)] text-body leading-relaxed">
             {step.body}
           </p>
+          {step.link && <TextLink href={step.link.href} class="mt-5">{step.link.label}</TextLink>}
         </div>
       ))}
     </div>

@@ -17,12 +17,11 @@ interface Props {
   stats: Stat[];
   image: ImageMetadata | CmsImageData;
   imageAlt: string;
-  imageCaption: string;
   linkLabel: string;
   linkHref: string;
 }
 
-const { eyebrow, heading, body, stats, image, imageAlt, imageCaption, linkLabel, linkHref } =
+const { eyebrow, heading, body, stats, image, imageAlt, linkLabel, linkHref } =
   Astro.props;
 ---
 
@@ -70,12 +69,6 @@ const { eyebrow, heading, body, stats, image, imageAlt, imageCaption, linkLabel,
           loading="lazy"
           class="w-full h-full object-cover"
         />
-        <p
-          class="absolute bottom-4 left-4 font-mono font-bold text-white text-micro tracking-mono uppercase"
-          style="text-shadow: 0 1px 4px rgba(15,37,46,.6);"
-        >
-          {imageCaption}
-        </p>
       </div>
 
     </div>

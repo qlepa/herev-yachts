@@ -572,17 +572,17 @@ const en: Translations = {
       {
         number: '02',
         title: 'Private viewings',
-        body: 'We arrange access to vessels at our showrooms in Warsaw, Gdynia, and Palma. Sea trials are coordinated directly with the builder\'s delivery team.',
+        body: 'We arrange viewings and sea trials with the official dealer nearest to you — or at a boat show.',
       },
       {
         number: '03',
         title: 'Acquisition support',
-        body: 'From specification review to delivery logistics, we stay involved until the vessel is in your hands. After-sales introductions included with every purchase.',
+        body: 'We help you read the specification and the offer, and stay available for questions until the dealer hands the yacht over.',
       },
       {
         number: '04',
-        title: 'After-sales care',
-        body: 'We maintain the relationship after the handover — connecting you with the builder\'s service network and flagging relevant model updates or upgrades as they become available.',
+        title: 'After the purchase',
+        body: 'Service and after-sales care are with the official dealer — we tell you who to call.',
       },
     ],
     cta: {
@@ -1002,17 +1002,17 @@ const pl: Translations = {
       {
         number: '02',
         title: 'Prywatne oglądanie',
-        body: 'Organizujemy dostęp do jednostek w naszych salonach w Warszawie, Gdyni i Palmie. Rejsy próbne są koordynowane bezpośrednio z zespołem dostawczym producenta.',
+        body: 'Umawiamy oglądanie i próbne pływanie u najbliższego oficjalnego dealera albo na targach.',
       },
       {
         number: '03',
         title: 'Wsparcie przy zakupie',
-        body: 'Od przeglądu specyfikacji po logistykę dostawy — pozostajemy zaangażowani, aż jednostka znajdzie się w Twoich rękach. Wprowadzenie do serwisu po sprzedaży przy każdym zakupie.',
+        body: 'Pomagamy zrozumieć specyfikację i ofertę i jesteśmy do dyspozycji, aż dealer przekaże Ci jacht.',
       },
       {
         number: '04',
-        title: 'Opieka posprzedażna',
-        body: 'Utrzymujemy relację po przekazaniu jachtu — łącząc Cię z siecią serwisową producenta i informując o odpowiednich aktualizacjach lub ulepszeniach modeli.',
+        title: 'Po zakupie',
+        body: 'Serwis i opieka po zakupie są u oficjalnego dealera — powiemy, do kogo dzwonić.',
       },
     ],
     cta: {
@@ -1432,17 +1432,17 @@ const es: Translations = {
       {
         number: '02',
         title: 'Visitas privadas',
-        body: 'Organizamos el acceso a las embarcaciones en nuestros concesionarios de Varsovia, Gdynia y Palma. Las pruebas de mar se coordinan directamente con el equipo de entrega del constructor.',
+        body: 'Organizamos visitas y pruebas de mar con el concesionario oficial más cercano a ti, o en un salón náutico.',
       },
       {
         number: '03',
         title: 'Apoyo en la adquisición',
-        body: 'Desde la revisión de especificaciones hasta la logística de entrega, permanecemos involucrados hasta que la embarcación esté en tus manos. Introducción al servicio postventa incluida en cada compra.',
+        body: 'Te ayudamos a entender la especificación y la oferta, y seguimos disponibles para tus preguntas hasta que el concesionario te entregue el yate.',
       },
       {
         number: '04',
-        title: 'Atención postventa',
-        body: 'Mantenemos la relación después de la entrega — conectándote con la red de servicio del constructor y señalando actualizaciones o mejoras de modelos relevantes a medida que estén disponibles.',
+        title: 'Después de la compra',
+        body: 'El servicio y la atención posventa corren a cargo del concesionario oficial; te diremos a quién llamar.',
       },
     ],
     cta: {
@@ -1862,17 +1862,17 @@ const it: Translations = {
       {
         number: '02',
         title: 'Visioni private',
-        body: 'Organizziamo l\'accesso alle imbarcazioni nei nostri showroom a Varsavia, Gdynia e Palma. Le prove in mare sono coordinate direttamente con il team di consegna del costruttore.',
+        body: 'Organizziamo visite e prove in mare presso il concessionario ufficiale più vicino a te, o a un salone nautico.',
       },
       {
         number: '03',
         title: 'Supporto all\'acquisto',
-        body: 'Dalla revisione delle specifiche alla logistica di consegna, restiamo coinvolti fino a quando l\'imbarcazione è nelle tue mani. Introduzione all\'assistenza post-vendita inclusa con ogni acquisto.',
+        body: 'Ti aiutiamo a leggere la specifica e l\'offerta e restiamo a disposizione per le tue domande finché il concessionario non ti consegna lo yacht.',
       },
       {
         number: '04',
-        title: 'Assistenza post-vendita',
-        body: 'Manteniamo il rapporto dopo la consegna — collegandoti alla rete di assistenza del costruttore e segnalando aggiornamenti o miglioramenti di modelli rilevanti man mano che diventano disponibili.',
+        title: 'Dopo l\'acquisto',
+        body: 'Assistenza e post-vendita sono a cura del concessionario ufficiale: ti diciamo chi chiamare.',
       },
     ],
     cta: {

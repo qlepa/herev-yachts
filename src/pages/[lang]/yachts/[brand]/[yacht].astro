@@ -38,6 +38,8 @@ import { getNewStockForModel, toStockCards } from '../../../../lib/stock';
 import leadPic from '../../../../assets/site/lead-image.avif';
 import { staticPathProps } from '../../../../lib/staticPaths';
 import { compareHref } from '../../../../lib/compare';
+import { networkCounts } from '../../../../lib/locations';
+import { dealerCardStrings } from '../../../../lib/network-strings';
 
 export async function getStaticPaths() {
   const allYachts = await getCollection('yachts', (e) => !e.data.draft);
@@ -78,6 +80,11 @@ const data = yachtEntry.data;
 const brandDisplay = brandDisplayMap[data.brand as BrandKey] ?? data.brand.toUpperCase();
 const fullName = `${brandDisplay} ${data.name}`;
 const categoryLabel = data.category ? t.categories[data.category as CategoryKey] : undefined;
+// Next to the enquiry form: the brand's official dealer reach, from the dealer data (A1).
+const brandCountries = networkCounts(data.brand as BrandKey).countries;
+const brandLine = brandCountries > 1
+  ? dealerCardStrings[lang].officialDealers.replace('{brand}', brandDisplay).replace('{n}', String(brandCountries))
+  : brandDisplay;
 const withName = (s: string) => s.replace('{name}', data.name).replace('{brand}', brandDisplay);
 
 // --- Media -----------------------------------------------------------------
@@ -353,7 +360,7 @@ const seoDescription = data.seo?.description ?? data.tagline ?? `${fullName}, ${
       yachtKey={data.translationKey}
       eyebrow={tp.leadEyebrow}
       heading={withName(tp.readyHeading)}
-      brandLine={`AUTHORISED ${brandDisplay} REPRESENTATIVE`}
+      brandLine={brandLine}
       image={leadImage}
       imageAlt={`${data.name} yacht`}
       fallbackContact={Astro.locals.siteSettings.email}

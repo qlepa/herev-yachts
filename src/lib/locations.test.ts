@@ -18,3 +18,20 @@ describe('locations.json (docs/kontrakt-locations.md)', () => {
     for (const l of locations) expect(isPinned(l), l.id).toBe(l.lat !== undefined && l.lng !== undefined);
   });
 });
+
+describe('figures from the data (A1)', () => {
+  test('atLeast floors to the ten, small numbers stay exact', async () => {
+    const { atLeast } = await import('./locations');
+    expect(atLeast(436)).toBe('430+');
+    expect(atLeast(84)).toBe('80+');
+    expect(atLeast(16)).toBe('16');
+  });
+
+  test('labels agree with the number in Polish', async () => {
+    const { statLabel } = await import('./network-strings');
+    expect(statLabel('pl', 'countries', 84)).toBe('KRAJE');
+    expect(statLabel('pl', 'countries', 85)).toBe('KRAJÓW');
+    expect(statLabel('pl', 'brands', 5)).toBe('MAREK');
+    expect(statLabel('en', 'countries', 1)).toBe('COUNTRY');
+  });
+});
