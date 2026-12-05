@@ -8,16 +8,9 @@ import Btn from '../../../components/ui/Btn.astro';
 import CountryPageMap from '../../../islands/CountryPageMap';
 import { LOCALES, type Locale } from '../../../lib/i18n';
 import { loadTranslations } from '../../../lib/server/cms/uiStrings';
-import rawLocations from '../../../data/locations.json';
+import { countriesOf, isPinned, locations } from '../../../lib/locations';
+import { dealerCardStrings, siteName } from '../../../lib/network-strings';
 import { staticPathProps } from '../../../lib/staticPaths';
-
-type LocationEntry = {
-  id: string; name: string; city: string; country: string;
-  address: string; lat: number; lng: number;
-  brandKeys: string[]; dealerId?: string;
-};
-
-const allLocations = rawLocations as LocationEntry[];
 
 const BRAND_LABELS: Record<string, string> = {
   galeon: 'GALEON',
@@ -36,8 +29,8 @@ function getDisplayName(locale: string, code: string): string {
 }
 
 export async function getStaticPaths() {
-  const allLocs = rawLocations as LocationEntry[];
-  const countryCodes = [...new Set(allLocs.map((l) => l.country))];
+  // Every country with a dealer in it or a dealer serving it from abroad.
+  const countryCodes = [...new Set(locations.flatMap(countriesOf))];
   const paths = [];
   for (const lang of LOCALES) {
     for (const code of countryCodes) {
@@ -58,8 +51,14 @@ const { countryCode } = pathProps as { countryCode: string };
 const t = await loadTranslations(lang, Astro);
 const np = t.networkPage;
 
-const pageLocations = allLocations.filter((l) => l.country === countryCode);
+// Dealers based here first, then the ones serving this country from abroad.
+const pageLocations = [
+  ...locations.filter((l) => l.country === countryCode),
+  ...locations.filter((l) => l.country !== countryCode && countriesOf(l).includes(countryCode)),
+];
 const countryName = getDisplayName(lang, countryCode);
+const card = dealerCardStrings[lang];
+const pins = pageLocations.filter(isPinned);
 
 const locationCount = pageLocations.length;
 const brandKeys = [...new Set(pageLocations.flatMap((l) => l.brandKeys))];
@@ -73,24 +72,23 @@ const alternates = LOCALES.map((l) => ({
   href: `https://herev.com/${l}/network/${country}/`,
 }));
 
-// JSON-LD per showroom
-const localBusinessSchemas = pageLocations.map((loc) => ({
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: loc.name,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: loc.address,
-    addressLocality: loc.city,
-    addressCountry: countryCode,
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: loc.lat,
-    longitude: loc.lng,
-  },
-  url: `https://herev.com/${lang}/network/${country}/`,
-}));
+// JSON-LD per dealer based in this country (an office abroad belongs to its own country page)
+const localBusinessSchemas = pageLocations
+  .filter((loc) => loc.country === countryCode)
+  .map((loc) => ({
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: loc.name,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: loc.address,
+      addressLocality: loc.city,
+      addressCountry: countryCode,
+    },
+    ...(isPinned(loc) && { geo: { '@type': 'GeoCoordinates', latitude: loc.lat, longitude: loc.lng } }),
+    url: `https://herev.com/${lang}/network/${country}/`,
+    ...(loc.website && { sameAs: loc.website }),
+  }));
 
 const pageTitle = `${countryName} — ${np.hero.heading} ${Astro.locals.siteSettings.titleSuffix}`;
 const pageDescription = `Official Herev dealer network in ${countryName}. ${locationCount} authorised location${locationCount !== 1 ? 's' : ''}.`;
@@ -158,8 +156,13 @@ const pageDescription = `Official Herev dealer network in ${countryName}. ${loca
                     style="font-size: 1.3125rem; font-weight: 450;"
                   >{loc.name}</h2>
                   <p class="font-mono text-micro tracking-mono text-teal uppercase m-0">
-                    {loc.city}
+                    {[loc.city, loc.country !== countryCode && getDisplayName(lang, loc.country)].filter(Boolean).join(' · ')}
                   </p>
+                  {loc.servedCountries && (
+                    <p class="font-mono text-[11px] text-[var(--color-ink-70)] mt-1 m-0">
+                      {card.serves}: {loc.servedCountries.map((c) => getDisplayName(lang, c)).join(', ')}
+                    </p>
+                  )}
                 </div>
                 <a
                   href="#enquire"
@@ -168,9 +171,23 @@ const pageDescription = `Official Herev dealer network in ${countryName}. ${loca
                   {np.countryPage.enquireCta}
                 </a>
               </div>
-              <address class="font-mono text-sm text-[var(--color-ink-70)] not-italic leading-relaxed m-0">
-                {loc.address}
-              </address>
+              {loc.address && (
+                <address class="font-mono text-sm text-[var(--color-ink-70)] not-italic leading-relaxed m-0">
+                  {loc.address}
+                </address>
+              )}
+              {(loc.website || loc.manufacturerUrl) && (
+                <p class="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] tracking-mono uppercase m-0">
+                  {loc.website && (
+                    <a href={loc.website} target="_blank" rel="noopener" class="text-teal hover:text-ink underline underline-offset-2">{card.website} ↗</a>
+                  )}
+                  {loc.manufacturerUrl && (
+                    <a href={loc.manufacturerUrl} target="_blank" rel="noopener" class="text-teal hover:text-ink underline underline-offset-2">
+                      {card.listedOn.replace('{site}', siteName(loc.manufacturerUrl))} ↗
+                    </a>
+                  )}
+                </p>
+              )}
               <div class="border-t border-[var(--color-line)] pt-4">
                 <p
                   class="font-mono font-bold text-brass mb-3 m-0"
@@ -196,12 +213,12 @@ const pageDescription = `Official Herev dealer network in ${countryName}. ${loca
         <!-- Sidebar -->
         <aside>
           <div class="sticky top-24 flex flex-col gap-5">
-            <SectionLabel text={np.countryPage.mapLabel} class="mb-0" />
-            {mapboxToken ? (
+            {pins.length > 0 && <SectionLabel text={np.countryPage.mapLabel} class="mb-0" />}
+            {pins.length === 0 ? null : mapboxToken ? (
               <div class="border border-[var(--color-line)] overflow-hidden" style="aspect-ratio: 3/4;">
                 <CountryPageMap
                   client:visible
-                  locations={pageLocations.map((l) => ({ id: l.id, lat: l.lat, lng: l.lng }))}
+                  locations={pins.map((l) => ({ id: l.id, lat: l.lat, lng: l.lng }))}
                   accessToken={mapboxToken}
                 />
               </div>

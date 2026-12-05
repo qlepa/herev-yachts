@@ -18,7 +18,7 @@ import { loadTranslations } from '../../lib/server/cms/uiStrings';
 import { loadHomePage } from '../../lib/server/cms/home';
 import { getBrandHero } from '../../lib/images';
 import { getStockEntries, toStockCards } from '../../lib/stock';
-import locations from '../../data/locations.json';
+import { countriesOf, locations } from '../../lib/locations';
 import leadPic from '../../assets/site/lead-image.avif';
 import { staticPathProps } from '../../lib/staticPaths';
 
@@ -61,7 +61,7 @@ const allModelNames = [
 
 const stockUnits = (await toStockCards(await getStockEntries(lang), lang, t)).slice(0, 3);
 
-const countryCount = new Set(locations.map((l) => l.country)).size;
+const countryCount = new Set(locations.flatMap(countriesOf)).size;
 
 const brandTiles = await Promise.all(
   Object.keys(brandOrder).map(async (key) => ({

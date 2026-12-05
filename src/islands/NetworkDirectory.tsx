@@ -2,6 +2,7 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import mapboxgl from 'mapbox-gl';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import type { DirectoryStrings } from '../lib/i18n-strings';
+import type { DealerCardStrings } from '../lib/network-strings';
 import { haversineKm, nearestLocation } from '../lib/geo';
 
 /**
@@ -14,14 +15,19 @@ import { haversineKm, nearestLocation } from '../lib/geo';
 export interface NetworkLocation {
   id: string;
   name: string;
-  city: string;
+  city?: string;
   country: string;
   /** Localised country name, resolved at build time */
   countryName: string;
-  address: string;
-  lat: number;
-  lng: number;
+  /** Localised names of the other countries this dealer serves */
+  servedCountryNames?: string[];
+  /** No coordinates = listed, but no pin */
+  lat?: number;
+  lng?: number;
   brandKeys: string[];
+  website?: string;
+  /** The dealer's page on the manufacturer's site */
+  listedOn?: { href: string; site: string };
   region: string;
   /** Country page anchor for this showroom */
   href: string;
@@ -35,7 +41,11 @@ interface Props {
   accessToken: string;
   lang: string;
   t: DirectoryStrings;
+  card: DealerCardStrings;
 }
+
+type Pinned = NetworkLocation & { lat: number; lng: number };
+const isPinned = (l: NetworkLocation): l is Pinned => l.lat !== undefined && l.lng !== undefined;
 
 const PAGE_SIZE = 10;
 const INK = '#0F252E';
@@ -47,7 +57,7 @@ type LocateState = 'idle' | 'loading' | 'located' | 'denied';
 function buildGeoJSON(locs: NetworkLocation[]) {
   return {
     type: 'FeatureCollection' as const,
-    features: locs.map((loc) => ({
+    features: locs.filter(isPinned).map((loc) => ({
       type: 'Feature' as const,
       geometry: { type: 'Point' as const, coordinates: [loc.lng, loc.lat] as [number, number] },
       properties: { id: loc.id },
@@ -77,7 +87,7 @@ const CHEVRON = (
   </svg>
 );
 
-export default function NetworkDirectory({ locations, brands, regions, accessToken, lang, t }: Props) {
+export default function NetworkDirectory({ locations, brands, regions, accessToken, lang, t, card }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -109,11 +119,8 @@ export default function NetworkDirectory({ locations, brands, regions, accessTok
   const sorted = useMemo(() => {
     const list = [...filtered];
     if (sort === 'nearest' && userPos) {
-      list.sort(
-        (a, b) =>
-          haversineKm(userPos.lat, userPos.lng, a.lat, a.lng) -
-          haversineKm(userPos.lat, userPos.lng, b.lat, b.lng),
-      );
+      const km = (l: NetworkLocation) => (isPinned(l) ? haversineKm(userPos.lat, userPos.lng, l.lat, l.lng) : Infinity);
+      list.sort((a, b) => km(a) - km(b));
     } else if (sort === 'name') {
       list.sort((a, b) => a.name.localeCompare(b.name, lang));
     } else {
@@ -247,9 +254,10 @@ export default function NetworkDirectory({ locations, brands, regions, accessTok
     const map = mapRef.current;
     if (!map || !mapReady) return;
     (map.getSource('dealers') as mapboxgl.GeoJSONSource | undefined)?.setData(buildGeoJSON(filtered));
-    if (filtered.length === 0) return;
+    const pins = filtered.filter(isPinned);
+    if (pins.length === 0) return;
     const bounds = new mapboxgl.LngLatBounds();
-    filtered.forEach((l) => bounds.extend([l.lng, l.lat]));
+    pins.forEach((l) => bounds.extend([l.lng, l.lat]));
     map.fitBounds(bounds, { padding: { top: 60, bottom: 60, left: 320, right: 60 }, maxZoom: 6, duration: 800 });
   }, [filtered, mapReady]);
 
@@ -277,7 +285,7 @@ export default function NetworkDirectory({ locations, brands, regions, accessTok
         const { latitude, longitude } = pos.coords;
         setUserPos({ lat: latitude, lng: longitude });
         setSort('nearest');
-        const nearest = nearestLocation(latitude, longitude, locations);
+        const nearest = nearestLocation(latitude, longitude, locations.filter(isPinned));
         setLocateState('located');
         if (!nearest) return;
         setLocatedCountry(nearest.countryName);
@@ -500,7 +508,7 @@ export default function NetworkDirectory({ locations, brands, regions, accessTok
         ) : (
           <ul className="flex flex-col gap-3 m-0 p-0 list-none">
             {shown.map((loc) => {
-              const dist = userPos ? haversineKm(userPos.lat, userPos.lng, loc.lat, loc.lng) : null;
+              const dist = userPos && isPinned(loc) ? haversineKm(userPos.lat, userPos.lng, loc.lat, loc.lng) : null;
               const hi = highlightId === loc.id;
               return (
                 <li
@@ -515,10 +523,21 @@ export default function NetworkDirectory({ locations, brands, regions, accessTok
                       {loc.name}
                     </h3>
                     <p className="font-mono text-[11px] tracking-mono text-teal uppercase mt-1 m-0">
-                      {loc.city} · {loc.countryName}
+                      {[loc.city, loc.countryName].filter(Boolean).join(' · ')}
                     </p>
+                    {loc.servedCountryNames && (
+                      <p className="font-mono text-[11px] text-[var(--color-ink-70)] mt-1 m-0">
+                        {card.serves}: {loc.servedCountryNames.join(', ')}
+                      </p>
+                    )}
                     <p className="font-mono text-[10px] text-brass mt-2 m-0" style={{ letterSpacing: '.2em' }}>
-                      {t.list.authorised}
+                      {loc.listedOn ? (
+                        <a href={loc.listedOn.href} target="_blank" rel="noopener" className="text-brass hover:text-teal underline underline-offset-2">
+                          {t.list.authorised} · {card.listedOn.replace('{site}', loc.listedOn.site)}
+                        </a>
+                      ) : (
+                        t.list.authorised
+                      )}
                     </p>
                   </div>
 
@@ -543,6 +562,16 @@ export default function NetworkDirectory({ locations, brands, regions, accessTok
                     >
                       {t.list.viewDetails}
                     </a>
+                    {loc.website && (
+                      <a
+                        href={loc.website}
+                        target="_blank"
+                        rel="noopener"
+                        className="font-mono text-[10px] tracking-mono uppercase text-teal hover:text-ink underline underline-offset-2 whitespace-nowrap"
+                      >
+                        {card.website} ↗
+                      </a>
+                    )}
                     {dist != null && (
                       <span className="font-mono text-[10px] text-[var(--color-ink-55)] whitespace-nowrap">
                         {kmFmt.format(dist)} km

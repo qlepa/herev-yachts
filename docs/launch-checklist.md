@@ -157,6 +157,10 @@ Nowe rzeczy „do zrobienia przed startem” dopisywać tutaj.
 - [x] `public/favicon.ico` (przeglądarki i czytniki RSS proszą o niego bez
       linku w HTML; link usunięty w T2, bo plik nie istniał) — 2026-11-20,
       bez przywracania linku
+- [ ] **Sieć dealerów:** dealerzy Chris-Craft w arkuszu; adresy z sekcji
+      „nieznaleziony” i „przybliżona” w `docs/locations-import-report.md`
+      poprawione (arkusz albo `scripts/import-locations/overrides.json`),
+      ponowny import
 - [ ] **Poradnik kupującego — docelowe PDF-y** w 4 językach w miejsce
       zaślepek: `public/guide/herev-yacht-buyers-guide-{en,pl,es,it}.pdf`
       (te same nazwy plików; mail z poradnikiem linkuje do nich)

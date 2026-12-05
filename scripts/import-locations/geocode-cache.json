@@ -1,0 +1,2957 @@
+{
+  "20 Calle 16-00, Zona 10 esquina, Guatemala, Guatemala 01010|GT": {
+    "lat": 14.62974,
+    "lng": -90.5113,
+    "country": "GT",
+    "city": "Guatemala City",
+    "precision": "partial"
+  },
+  "29 Calle, 10 Avenida S.O., Bo. La Guardia, San Pedro Sula, Honduras|HN": {
+    "lat": 15.47933,
+    "lng": -88.03318,
+    "country": "HN",
+    "city": "San Pedro Sula",
+    "precision": "partial"
+  },
+  "Camino de Oriente, Managua, Nicaragua|NI": {
+    "lat": 12.11149,
+    "lng": -86.25608,
+    "country": "NI",
+    "city": "Managua",
+    "precision": "address"
+  },
+  "Calle 50 Edificio Rita Angelica, San Francisco, Panama, Panama.|PA": {
+    "lat": 8.98912,
+    "lng": -79.50587,
+    "country": "PA",
+    "city": "San Francisco",
+    "precision": "partial"
+  },
+  "Av Tulum 232 – B8 Manzana 12 SM 4 Cancún, Centro 77500|MX": {
+    "lat": 18.02716,
+    "lng": -92.77479,
+    "country": "MX",
+    "city": "Centro",
+    "precision": "partial"
+  },
+  "Hidalgo 11560 Ciudad de México|MX": {
+    "lat": 19.43741,
+    "lng": -99.14666,
+    "country": "MX",
+    "city": "Mexico City",
+    "precision": "address"
+  },
+  "Avenue Moulay Hicham 14 PL 92000 Tangier, Morocco|MA": {
+    "lat": 28.33479,
+    "lng": -10.37027,
+    "country": "MA",
+    "precision": "partial"
+  },
+  "HDS business Center, Cluster M. 908 JLT, Dubai, UAE|SC,BH,SA,LB,OM,QA,AE": {
+    "lat": 25.06435,
+    "lng": 55.13849,
+    "country": "AE",
+    "city": "Jumeirah Lakes Towers",
+    "precision": "partial"
+  },
+  "Sydney Superyacht Marina Suite A, 2 Maritime Court Rozelle NSW 2039 Australia|AU": {
+    "lat": -33.86928,
+    "lng": 151.17978,
+    "country": "AU",
+    "city": "Sydney",
+    "precision": "partial"
+  },
+  "UNIT 8, G/F, ABERDEEN MARINA TOWER 8 SHUM WAN ROAD ABERDEEN, HONG KONG|CN": {
+    "lat": 22.34924,
+    "lng": 114.18578,
+    "country": "CN",
+    "precision": "partial"
+  },
+  "Unit 8, G/F, Aberdeen Marina Tower, 8 Shum Wan Rd, Aberdeen, Hong Kong|HK,ID,PH,TW": {
+    "lat": 15.11502,
+    "lng": 120.56485,
+    "country": "PH",
+    "city": "Porac",
+    "precision": "partial"
+  },
+  "9 Yad Harutzim St. Poleg Industrial area, Netania|IL": {
+    "lat": 32.32862,
+    "lng": 34.85662,
+    "country": "IL",
+    "city": "Netanya",
+    "precision": "partial"
+  },
+  "Marinaplaza 4F 4-2 SHIRAHO,KANAZAWA-KU,YOKOHAMA,KANAGAWA,JAPAN 2360007|JP": {
+    "lat": 35.37994,
+    "lng": 139.64623,
+    "country": "JP",
+    "city": "Yokohama",
+    "precision": "partial"
+  },
+  "Mecca St. 251, Amman, Jordan|JO": {
+    "lat": 31.97744,
+    "lng": 35.84352,
+    "country": "JO",
+    "city": "Dabouq",
+    "precision": "address"
+  },
+  "Almaty, Tole bi str., 296|KZ": {
+    "lat": 43.25198,
+    "lng": 76.88806,
+    "country": "KZ",
+    "city": "Almaty",
+    "precision": "partial"
+  },
+  "Suite 912, Dongbu Root Building, 36 Hwangsaeul-ro, 200 beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Korea Południowa|KR": {
+    "lat": 37.3826,
+    "lng": 127.1188,
+    "country": "KR",
+    "city": "Seongnam-si",
+    "precision": "partial"
+  },
+  "11 Cove Drive, #02-04, Sentosa One Degree 15 Marina Club, Singapore 098497|SG": {
+    "lat": 1.24587,
+    "lng": 103.83982,
+    "country": "SG",
+    "city": "Singapore",
+    "precision": "partial"
+  },
+  "20/35, Moo.2, Phuket Boat Lagoon Marina, Thepkrasattri Road, Muang District, Phuket 83000, Thailand|TH": {
+    "lat": 7.96175,
+    "lng": 98.38674,
+    "country": "TH",
+    "city": "Ko Kaeo",
+    "precision": "partial"
+  },
+  "Tepecik Yolu No 82 Etiler 34337 Beşiktaş / İstanbul / Türkiye|TR": {
+    "lat": 41.08736,
+    "lng": 29.03291,
+    "country": "TR",
+    "city": "Beşiktaş",
+    "precision": "address"
+  },
+  "SIDNEY AT PORT SIDNEY MARINA 9835 Seaport Pl, Unit 1D Sidney BC, V8L 4X3|CA": {
+    "lat": 48.65058,
+    "lng": -123.39832,
+    "country": "CA",
+    "city": "Sidney",
+    "precision": "partial"
+  },
+  "50, 62ième avenue Île-aux-Noix, J0J 1G0|CA": {
+    "lat": 45.13153,
+    "lng": -73.27338,
+    "country": "CA",
+    "city": "Saint-Paul-de-l'Île-aux-Noix",
+    "precision": "partial"
+  },
+  "18025 US Hwy 19 N, Clearwater, FL 33764, Stany Zjednoczone|US": {
+    "lat": 27.93607,
+    "lng": -82.72971,
+    "country": "US",
+    "city": "Clearwater",
+    "precision": "address"
+  },
+  "1601 Ken Thompson Parkway, Sarasota, Florida 34236|US": {
+    "lat": 27.33262,
+    "lng": -82.57958,
+    "country": "US",
+    "city": "Sarasota",
+    "precision": "address"
+  },
+  "1146 6th Avenue South, Naples, Florida 34102|US": {
+    "lat": 26.14105,
+    "lng": -81.79168,
+    "country": "US",
+    "city": "Naples",
+    "precision": "address"
+  },
+  "2370 SW Palm City Road, Stuart, Florida 34994|US": {
+    "lat": 27.18544,
+    "lng": -80.25705,
+    "country": "US",
+    "city": "Stuart",
+    "precision": "address"
+  },
+  "700 South Federal Highway, Pompano Beach, Florida 33062|US": {
+    "lat": 26.22489,
+    "lng": -80.10301,
+    "country": "US",
+    "city": "Pompano Beach",
+    "precision": "address"
+  },
+  "700 N.E. 79th Street, Miami, Florida 33138|US": {
+    "lat": 25.8453,
+    "lng": -80.26189,
+    "country": "US",
+    "city": "Hialeah",
+    "precision": "address"
+  },
+  "1490 N Stemmons FWY, Lewisville, Texas 75067-2505|US": {
+    "lat": 33.06385,
+    "lng": -97.014,
+    "country": "US",
+    "city": "Lewisville",
+    "precision": "address"
+  },
+  "1860 Bald Ridge Marina Road, Cumming, Georgia 30041|US": {
+    "lat": 34.20936,
+    "lng": -84.123,
+    "country": "US",
+    "city": "Cumming",
+    "precision": "address"
+  },
+  "1991 N.E. Catawba Road, Port Clinton, Ohio 43452|US": {
+    "lat": 41.512,
+    "lng": -82.93769,
+    "country": "US",
+    "city": "Port Clinton",
+    "precision": "partial"
+  },
+  "3605 Thomas Drive, Panama City, Florida 32408|US": {
+    "lat": 30.14465,
+    "lng": -85.74801,
+    "country": "US",
+    "city": "Panama City Beach",
+    "precision": "address"
+  },
+  "84 W. Airport Blvd., Pensacola, Florida 32503|US": {
+    "lat": 30.48139,
+    "lng": -87.22353,
+    "country": "US",
+    "city": "Pensacola",
+    "precision": "address"
+  },
+  "3001 NASA Parkway, Seabrook, Texas 77586|US": {
+    "lat": 29.5599,
+    "lng": -95.03963,
+    "country": "US",
+    "city": "Seabrook",
+    "precision": "address"
+  },
+  "3070 Bagnell Dam Blvd., Lake Ozark, Missouri 65049|US": {
+    "lat": 38.18009,
+    "lng": -92.62651,
+    "country": "US",
+    "city": "Lake Ozark",
+    "precision": "address"
+  },
+  "451107 E. 320 Road, Afton, Oklahoma 74331|US": {
+    "lat": 36.69391,
+    "lng": -94.96287,
+    "country": "US",
+    "city": "Afton",
+    "precision": "partial"
+  },
+  "200 Fifth Avenue South, Bayport, Minnesota 55003|US": {
+    "lat": 45.02126,
+    "lng": -92.78132,
+    "country": "US",
+    "city": "Bayport",
+    "precision": "partial"
+  },
+  "2540 Shelter Island Drive San Diego, California 92106|US": {
+    "lat": 32.72081,
+    "lng": -117.22651,
+    "country": "US",
+    "city": "San Diego",
+    "precision": "address"
+  },
+  "1500 Riverside, Brick, New Jersey 08724|US": {
+    "lat": 40.10066,
+    "lng": -74.0953,
+    "country": "US",
+    "city": "Brick Township",
+    "precision": "address"
+  },
+  "600 Bay Avenue, Somers Point, New Jersey 08244|US": {
+    "lat": 39.31467,
+    "lng": -74.59023,
+    "country": "US",
+    "city": "Somers Point",
+    "precision": "address"
+  },
+  "1800 S. Clinton Street, Baltimore, Maryland 21224|US": {
+    "lat": 39.27133,
+    "lng": -76.57087,
+    "country": "US",
+    "city": "Baltimore",
+    "precision": "address"
+  },
+  "106 Wells Cove Road, Grasonville, Maryland 21638|US": {
+    "lat": 38.96683,
+    "lng": -76.24326,
+    "country": "US",
+    "city": "Grasonville",
+    "precision": "address"
+  },
+  "1 Masthead Dr, Warwick, Rhode Island 02886|US": {
+    "lat": 41.68517,
+    "lng": -71.44971,
+    "country": "US",
+    "city": "Warwick",
+    "precision": "address"
+  },
+  "Vordermayrbergstraße 33 A4030 LINZ|AT": {
+    "lat": 48.21087,
+    "lng": 14.29396,
+    "country": "AT",
+    "city": "Ansfelden",
+    "precision": "address"
+  },
+  "Rohr 1 6973 Fußach Austria|AT": {
+    "lat": 47.49741,
+    "lng": 9.63068,
+    "country": "AT",
+    "city": "Fußach",
+    "precision": "address"
+  },
+  "Győrújbarát, Veres Péter u. 10, 9081 Węgry|BG,HU": {
+    "lat": 47.51504,
+    "lng": 17.52622,
+    "country": "HU",
+    "city": "Tét",
+    "precision": "partial"
+  },
+  "Zeleni Trg 1 Zagreb|HR": {
+    "lat": 45.79513,
+    "lng": 15.96455,
+    "country": "HR",
+    "city": "City of Zagreb",
+    "precision": "address"
+  },
+  "Put gradine 1 22243 Murter|HR": {
+    "lat": 43.82749,
+    "lng": 15.59285,
+    "country": "HR",
+    "city": "Murter",
+    "precision": "address"
+  },
+  "Ayia Napa Marina East Tower, Office 6, 52 Ayia Thekla Street Ayia Napa, 5330|CY": {
+    "lat": 34.98882,
+    "lng": 33.99318,
+    "country": "CY",
+    "city": "Ayia Napa",
+    "precision": "partial"
+  },
+  "Nicosia: Iras 2B, Latsia Industrial Area, 2234, Nicosia,|CY": {
+    "lat": 35.08766,
+    "lng": 33.38163,
+    "country": "CY",
+    "city": "Latsia",
+    "precision": "partial"
+  },
+  "Building D2, Limassol Marina St-Shop 7, Limassol 3601|CY": {
+    "lat": 34.68529,
+    "lng": 33.03327,
+    "country": "CY",
+    "city": "Limassol",
+    "precision": "partial"
+  },
+  "Bohdalecká 1576/23C, 101 00, Praha|CZ": {
+    "lat": 50.06001,
+    "lng": 14.46944,
+    "country": "CZ",
+    "city": "Prague",
+    "precision": "address"
+  },
+  "Kejlstrupvej 241 8600 Silkeborg|DK": {
+    "lat": 56.19788,
+    "lng": 9.55781,
+    "country": "DK",
+    "city": "Silkeborg",
+    "precision": "address"
+  },
+  "Ratatie 16 B 67 01300 VANTAA|FI": {
+    "lat": 60.29035,
+    "lng": 25.04034,
+    "country": "FI",
+    "city": "Vantaa",
+    "precision": "address"
+  },
+  "Espace Joseph Grimaud, 430 Cor Philippe Giovannini 83500 La Seyne-sur-Mer|FR": {
+    "lat": 43.10044,
+    "lng": 5.90972,
+    "country": "FR",
+    "city": "La Seyne-sur-Mer",
+    "precision": "partial"
+  },
+  "14 Av. du Dr Robin, 83400 Hyères|FR": {
+    "lat": 43.12026,
+    "lng": 6.13016,
+    "country": "FR",
+    "city": "Hyères",
+    "precision": "partial"
+  },
+  "Port de la Napoule 06210 Mandelieu La Napoule|FR": {
+    "lat": 43.52546,
+    "lng": 6.94404,
+    "country": "FR",
+    "city": "Mandelieu-la-Napoule",
+    "precision": "address"
+  },
+  "1, allee du Grand Port 83310 Cogolin|FR": {
+    "lat": 43.26634,
+    "lng": 6.57678,
+    "country": "FR",
+    "city": "Cogolin",
+    "precision": "address"
+  },
+  "2 Impasse des Gabiers 56640 ARZON|FR": {
+    "lat": 47.54601,
+    "lng": -2.8874,
+    "country": "FR",
+    "city": "Kerners",
+    "precision": "address"
+  },
+  "Port Olona 85100 LES SABLES D’OLONNE|FR": {
+    "lat": 46.50233,
+    "lng": -1.79162,
+    "country": "FR",
+    "city": "Les Sables-d'Olonne",
+    "precision": "address"
+  },
+  "30 rue des Champs Francs 44210 PORNIC|FR": {
+    "lat": 47.12426,
+    "lng": -2.11657,
+    "country": "FR",
+    "city": "Pornic",
+    "precision": "address"
+  },
+  "Yachthafen Ringel, An d. Havel 38, 14542 Werder (Havel), Germany|DE": {
+    "lat": 52.38325,
+    "lng": 12.88465,
+    "country": "DE",
+    "city": "Werder (Havel)",
+    "precision": "partial"
+  },
+  "Büro Ostsee, Ancora Marina, An der Wiek 7 – 15, 23730 Neustadt in Holstein, Germany|DE": {
+    "lat": 54.0917,
+    "lng": 10.80528,
+    "country": "DE",
+    "city": "Neustadt in Holstein",
+    "precision": "partial"
+  },
+  "Reichenaustr. 45 78467 Konstanz|DE": {
+    "lat": 47.67234,
+    "lng": 9.16072,
+    "country": "DE",
+    "city": "Constance",
+    "precision": "address"
+  },
+  "Im Wassersportzentrum 5 Schnaidt 41, 88079 Kressbronn am Bodensee, Niemcy|DE": {
+    "lat": 47.60384,
+    "lng": 9.60226,
+    "country": "DE",
+    "city": "Kressbronn am Bodensee",
+    "precision": "partial"
+  },
+  "Bootswerk Berlin, Adlergestell 351, 12489 Berlin|DE": {
+    "lat": 52.42789,
+    "lng": 13.55571,
+    "country": "DE",
+    "city": "Berlin",
+    "precision": "partial"
+  },
+  "19 Poseidonos Avenue 17455, Alimos, Athens|GR": {
+    "lat": 37.91121,
+    "lng": 23.71311,
+    "country": "GR",
+    "city": "Municipality of Alimos",
+    "precision": "partial"
+  },
+  "Via San Rocco, 11 – 26100 Cremona|IT": {
+    "lat": 45.12622,
+    "lng": 10.03966,
+    "country": "IT",
+    "city": "Cremona",
+    "precision": "address"
+  },
+  "Porto Mirabello, Viale Italia – 19100 La Spezia|IT": {
+    "lat": 44.10535,
+    "lng": 9.82769,
+    "country": "IT",
+    "city": "La Spezia",
+    "precision": "partial"
+  },
+  "Marina Colombiera, Via Poggio Scafa – 19031 Ameglia (SP)|IT": {
+    "lat": 44.06169,
+    "lng": 9.97526,
+    "country": "IT",
+    "city": "Cafaggio",
+    "precision": "partial"
+  },
+  "Dubysos g. 25A, Klaipėda LT-93194|LT": {
+    "lat": 55.69124,
+    "lng": 21.16061,
+    "country": "LT",
+    "city": "Klaipėda",
+    "precision": "address"
+  },
+  "Focus Building, Mdina Road, Attard ATD 9037, Malta|MT": {
+    "lat": 35.88956,
+    "lng": 14.43992,
+    "country": "MT",
+    "city": "Attard",
+    "precision": "partial"
+  },
+  "Prvomajska 4 85310 Budva, Mne|ME": {
+    "lat": 42.85167,
+    "lng": 18.91605,
+    "country": "ME",
+    "city": "Vidrovan",
+    "precision": "partial"
+  },
+  "Nieuwe Zeedijk 1, 3221 LZ Hellevoetsluis, Nederland|NL": {
+    "lat": 51.82432,
+    "lng": 4.12358,
+    "country": "NL",
+    "city": "Hellevoetsluis",
+    "precision": "address"
+  },
+  "8GMQ+J8G Grimstad, Norwegia|NO": {
+    "lat": 61.15294,
+    "lng": 8.78767,
+    "country": "NO",
+    "precision": "partial"
+  },
+  "Mazurska 98, 11-513 Rydzewo|PL": {
+    "lat": 53.96567,
+    "lng": 21.76047,
+    "country": "PL",
+    "city": "Rydzewo",
+    "precision": "address"
+  },
+  "Starogardzka 22, 83-010 Straszyn|PL": {
+    "lat": 54.27918,
+    "lng": 18.59084,
+    "country": "PL",
+    "city": "Rotmanka",
+    "precision": "address"
+  },
+  "Generala Milutina Vlajica 6 Beograd 11000|RS": {
+    "lat": 44.76068,
+    "lng": 20.40915,
+    "country": "RS",
+    "city": "Cukarica Urban Municipality",
+    "precision": "address"
+  },
+  "Bajkalská 29/C, 82101 Bratislava, Slovakia|SK": {
+    "lat": 48.15105,
+    "lng": 17.14939,
+    "country": "SK",
+    "city": "Bratislava",
+    "precision": "address"
+  },
+  "Torre de Capitanía s/n, Edificio C5 Locales 103-104, 07181 – Portals Nous (Calvià) Mallorca, Spain|ES": {
+    "lat": 39.32607,
+    "lng": -4.83798,
+    "country": "ES",
+    "precision": "partial"
+  },
+  "Lugar Urbanización Puerto Deportivo, 0 S/N, 29680 Estepona, Málaga, Hiszpania|ES": {
+    "lat": 36.44303,
+    "lng": -5.09897,
+    "country": "ES",
+    "city": "Estepona",
+    "precision": "partial"
+  },
+  "Port Petit 320, ES – 07660, Cala D’Or, Mallorca, Spain|ES": {
+    "lat": 39.57131,
+    "lng": 2.62609,
+    "country": "ES",
+    "city": "Palma",
+    "precision": "partial"
+  },
+  "Local 114, Marina Botafoc, 07800, Ibiza, Spain|ES": {
+    "lat": 38.9114,
+    "lng": 1.44956,
+    "country": "ES",
+    "city": "Ibiza",
+    "precision": "partial"
+  },
+  "Moll de Llevant 215, Mahon, 07701|ES": {
+    "lat": 39.89048,
+    "lng": 4.27507,
+    "country": "ES",
+    "city": "Maó",
+    "precision": "address"
+  },
+  "Náutica Paco Avda. de León, 25 – 36960 Sanxenxo (Pontevedra)|ES": {
+    "lat": 42.40047,
+    "lng": -8.79798,
+    "country": "ES",
+    "city": "Sanxenxo",
+    "precision": "address"
+  },
+  "Nautica Paco Avda. De Leon 25 - 36960 Sanxenxo (Pontevedra)|ES": {
+    "lat": 42.40047,
+    "lng": -8.79798,
+    "country": "ES",
+    "city": "Sanxenxo",
+    "precision": "address"
+  },
+  "Avenida Julio Iglesias (Puerto Banús), S/N, 29660, Nueva Andalucía, Marbella (MÁLAGA)|ES": {
+    "lat": 36.49541,
+    "lng": -4.95074,
+    "country": "ES",
+    "city": "Marbella",
+    "precision": "partial"
+  },
+  "Domherrevägen 19B, 178 39 Ekerö, Szwecja|SE": {
+    "lat": 59.28595,
+    "lng": 17.76316,
+    "country": "SE",
+    "city": "Ekerö kommun",
+    "precision": "address"
+  },
+  "CH-6053 Alpnachstad|CH": {
+    "lat": 46.95506,
+    "lng": 8.27777,
+    "country": "CH",
+    "city": "Alpnach",
+    "precision": "address"
+  },
+  "Khmelnetskogo,32 01030 Kiev|UA": {
+    "lat": 50.46734,
+    "lng": 30.45188,
+    "country": "UA",
+    "city": "Kyiv",
+    "precision": "partial"
+  },
+  "Turnchapel Wharf, Barton Road, Turnchapel, Plymouth, PL9 9RQ|GB": {
+    "lat": 50.359,
+    "lng": -4.11591,
+    "country": "GB",
+    "city": "Plymouth",
+    "precision": "partial"
+  },
+  "Unit 1, Alexandra Wharf, 1 Maritime Walk, Ocean Village, Southampton SO14 3QR|GB": {
+    "lat": 50.89555,
+    "lng": -1.39282,
+    "country": "GB",
+    "city": "Southampton",
+    "precision": "partial"
+  },
+  "New North Quay, St Helier, Jersey JE2 3ND, Jersey|GB": {
+    "lat": 51.76337,
+    "lng": -0.29948,
+    "country": "GB",
+    "city": "St Albans",
+    "precision": "partial"
+  },
+  "Windermere Marina Village, Bowness-on-Windermere, Windermere LA23 3JQ|GB": {
+    "lat": 54.35335,
+    "lng": -2.92582,
+    "country": "GB",
+    "city": "Bowness-on-Windermere",
+    "precision": "address"
+  },
+  "175-179 Parramatta Rd, Haberfield|AU": {
+    "lat": -33.87422,
+    "lng": 151.12769,
+    "country": "AU",
+    "city": "Sydney",
+    "precision": "address"
+  },
+  "Gartengasse 38, 7093, Jois|AT": {
+    "lat": 47.95723,
+    "lng": 16.79452,
+    "country": "AT",
+    "city": "Jois",
+    "precision": "address"
+  },
+  "WATERSPORTLAAN 12, NIEUWPOORT|BE": {
+    "lat": 51.13802,
+    "lng": 2.74853,
+    "country": "BE",
+    "city": "Nieuwpoort",
+    "precision": "address"
+  },
+  "6 Monsignor Angelo Ronkali Str, Nessebar|BG": {
+    "lat": 42.66079,
+    "lng": 27.71675,
+    "country": "BG",
+    "city": "Nesebar",
+    "precision": "partial"
+  },
+  "6771 Oldfield Road, Saanichton, BC|CA": {
+    "lat": 48.59379,
+    "lng": -123.3827,
+    "country": "CA",
+    "city": "Central Saanich",
+    "precision": "partial"
+  },
+  "4566 Prospect Road, Bayside Nova Scotia Canada|CA": {
+    "lat": 44.52698,
+    "lng": -63.80776,
+    "country": "CA",
+    "city": "Bayside",
+    "precision": "address"
+  },
+  "4191 fossambault, S. Catherine de la Jacques Cartier|CA": {
+    "lat": 46.84065,
+    "lng": -71.61062,
+    "country": "CA",
+    "city": "Sainte-Catherine-de-la-Jacques-Cartier",
+    "precision": "partial"
+  },
+  "34 Xi Xiang Da Dao, Bao An Qu, Shen Zhen|CN": {
+    "lat": 22.58627,
+    "lng": 113.87053,
+    "country": "CN",
+    "city": "Bao'an District",
+    "precision": "address"
+  },
+  "Carrera 20 No. 24-58 Edificio UBI, Cartagena|CO": {
+    "lat": 10.42656,
+    "lng": -75.54417,
+    "country": "CO",
+    "city": "Cartagena",
+    "precision": "partial"
+  },
+  "Put brodograditelja 16, Trogir|HR": {
+    "lat": 43.51242,
+    "lng": 16.23898,
+    "country": "HR",
+    "city": "Grad Trogir",
+    "precision": "address"
+  },
+  "Andrea Araouzou, 38, Nicosia|CY": {
+    "lat": 35.16045,
+    "lng": 33.36434,
+    "country": "CY",
+    "city": "Nicosia",
+    "precision": "address"
+  },
+  "Týnice 3, Milevsko|CZ": {
+    "lat": 49.4503,
+    "lng": 14.35952,
+    "country": "CZ",
+    "city": "Milevsko",
+    "precision": "partial"
+  },
+  "Reinus tee 6, Viimsi, Puunsi|EE": {
+    "lat": 59.54861,
+    "lng": 24.80108,
+    "country": "EE",
+    "city": "Viimsi vald",
+    "precision": "partial"
+  },
+  "Quai de la chabossière, Ars en Ré|FR": {
+    "lat": 46.20806,
+    "lng": -1.51583,
+    "country": "FR",
+    "city": "Ars-en-Ré",
+    "precision": "partial"
+  },
+  "130 Rue de l'Argentière, Mandelieu-la-Napoule|FR": {
+    "lat": 43.52621,
+    "lng": 6.94268,
+    "country": "FR",
+    "city": "Mandelieu-la-Napoule",
+    "precision": "address"
+  },
+  "ZA Le Net - Route d'Arzon, Saint-Gildas-de-Rhuys|FR": {
+    "lat": 47.50042,
+    "lng": -2.84032,
+    "country": "FR",
+    "city": "Saint-Gildas-de-Rhuys",
+    "precision": "partial"
+  },
+  "9-1741 Quai des Voileries, Sarzeau|FR": {
+    "lat": 47.52752,
+    "lng": -2.76845,
+    "country": "FR",
+    "city": "Sarzeau",
+    "precision": "partial"
+  },
+  "Rte de Grignallou, Trégunc|FR": {
+    "lat": 47.85642,
+    "lng": -3.87924,
+    "country": "FR",
+    "city": "Lambell",
+    "precision": "address"
+  },
+  "6 Rue du Moros, Concarneau|FR": {
+    "lat": 47.87483,
+    "lng": -3.90648,
+    "country": "FR",
+    "city": "Concarneau",
+    "precision": "address"
+  },
+  "Moelan Sur Mer, ZA de Kerancalvez|FR": {
+    "lat": 47.80672,
+    "lng": -3.66645,
+    "country": "FR",
+    "city": "Kergroës",
+    "precision": "address"
+  },
+  "Effrico 21, Sarrola-Carcopino|FR": {
+    "lat": 41.9663,
+    "lng": 8.81198,
+    "country": "FR",
+    "city": "Sarrola-Carcopino",
+    "precision": "address"
+  },
+  "23 A QUAI RIVE NEUVE, MARSEILLE|FR": {
+    "lat": 43.29292,
+    "lng": 5.36996,
+    "country": "FR",
+    "city": "Marseille",
+    "precision": "address"
+  },
+  "Port de Pêche Quai Chrisian Grozioso, Le Grau-du-Roi|FR": {
+    "lat": 43.53601,
+    "lng": 4.13718,
+    "country": "FR",
+    "city": "Le Grau-du-Roi",
+    "precision": "partial"
+  },
+  "Za du, Rue du Pladreau, Piriac-sur-Mer|FR": {
+    "lat": 47.37407,
+    "lng": -2.53893,
+    "country": "FR",
+    "city": "Piriac-sur-Mer",
+    "precision": "partial"
+  },
+  "2 Rte du Marais, Saint-Vaast-la-Hougue|FR": {
+    "lat": 49.60118,
+    "lng": -1.27541,
+    "country": "FR",
+    "city": "Saint-Vaast-la-Hougue",
+    "precision": "address"
+  },
+  "Zone technique du port, FRONTIGNAN|FR": {
+    "lat": 43.44894,
+    "lng": 3.75309,
+    "country": "FR",
+    "city": "Frontignan",
+    "precision": "partial"
+  },
+  "220 Chemin de la catonnière, BOUZIGUES|FR": {
+    "lat": 43.44994,
+    "lng": 3.64824,
+    "country": "FR",
+    "city": "Bouzigues",
+    "precision": "address"
+  },
+  "89 Av. du Lac, Hourtin|FR": {
+    "lat": 45.18616,
+    "lng": -1.05753,
+    "country": "FR",
+    "city": "Hourtin",
+    "precision": "address"
+  },
+  "Rebhuhnweg 1, Roggentin|DE": {
+    "lat": 54.07438,
+    "lng": 12.20966,
+    "country": "DE",
+    "city": "Kösterbeck",
+    "precision": "address"
+  },
+  "Haßberg 6, Kiel|DE": {
+    "lat": 54.29961,
+    "lng": 10.09457,
+    "country": "DE",
+    "city": "Kiel",
+    "precision": "address"
+  },
+  "Pullacher Str. 10, Seeon-Seebruck|DE": {
+    "lat": 47.93981,
+    "lng": 12.4796,
+    "country": "DE",
+    "city": "Seeon-Seebruck",
+    "precision": "address"
+  },
+  "Im Gewerbegebiet 9, Marxzell-Pfaffenrot|DE": {
+    "lat": 48.85382,
+    "lng": 8.47929,
+    "country": "DE",
+    "city": "Pfaffenrot",
+    "precision": "address"
+  },
+  "12 Filippou str.1, Piraeus|GR": {
+    "lat": 37.94316,
+    "lng": 23.64706,
+    "country": "GR",
+    "city": "Piraeus",
+    "precision": "partial"
+  },
+  "148 Connaught Road West, Sai Wan|HK": {
+    "lat": 22.28827,
+    "lng": 114.14282,
+    "country": "CN",
+    "city": "Hong Kong",
+    "precision": "address"
+  },
+  "Vonyarcvashegy hrsz2107/1, Vonyarcvashegy|HU": {
+    "lat": 46.76419,
+    "lng": 17.30957,
+    "country": "HU",
+    "city": "Vonyarcvashegy",
+    "precision": "partial"
+  },
+  "26/299 A Konthuruthy Cochin, Kerala|IN": {
+    "lat": 10.35287,
+    "lng": 76.51204,
+    "country": "IN",
+    "city": "Kerala",
+    "precision": "partial"
+  },
+  "Malahide Marina Village, Malahide|IE": {
+    "lat": 53.45434,
+    "lng": -6.15572,
+    "country": "IE",
+    "city": "Malahide",
+    "precision": "address"
+  },
+  "via Cordari, 38 - Porto Marina di Varazze, Varazze|IT": {
+    "lat": 44.3593,
+    "lng": 8.57533,
+    "country": "IT",
+    "city": "Varazze",
+    "precision": "partial"
+  },
+  "Via Busento, 24 Vadue di, Carolei|IT": {
+    "lat": 39.28113,
+    "lng": 16.22833,
+    "country": "IT",
+    "city": "Vadue",
+    "precision": "partial"
+  },
+  "4-16-1 NISHINOMIYAHAMA, NISHINOMIYA HYOGO|JP": {
+    "lat": 34.7177,
+    "lng": 135.33792,
+    "country": "JP",
+    "city": "Nishinomiya",
+    "precision": "address"
+  },
+  "Zavetnaya 31, Turksibsky dstr., Almaty|KZ": {
+    "lat": 43.23639,
+    "lng": 76.94573,
+    "country": "KZ",
+    "city": "Almaty",
+    "precision": "partial"
+  },
+  "Krasta 7, Rīga|LV": {
+    "lat": 56.93359,
+    "lng": 24.13591,
+    "country": "LV",
+    "city": "Riga",
+    "precision": "address"
+  },
+  "Dubysos g. 25A, Klaipėda|LT": {
+    "lat": 55.69124,
+    "lng": 21.16061,
+    "country": "LT",
+    "city": "Klaipėda",
+    "precision": "address"
+  },
+  "33 J. F. Marks, San Ġwann|MT": {
+    "lat": 35.90798,
+    "lng": 14.48024,
+    "country": "MT",
+    "city": "San Ġwann",
+    "precision": "address"
+  },
+  "PO Box 432 Pauanui, Pauanui|NZ": {
+    "lat": -37.02427,
+    "lng": 175.86481,
+    "country": "NZ",
+    "city": "Pauanui",
+    "precision": "partial"
+  },
+  "Mittelwendung 39, Weyhe-Dreye|DE": {
+    "lat": 53.01828,
+    "lng": 8.87253,
+    "country": "DE",
+    "city": "Weyhe",
+    "precision": "address"
+  },
+  "Warzelnicza 1, Kołobrzeg|PL": {
+    "lat": 54.17961,
+    "lng": 15.55965,
+    "country": "PL",
+    "city": "Kołobrzeg",
+    "precision": "address"
+  },
+  "Przestrzenna 76, Szczecin|PL": {
+    "lat": 53.39726,
+    "lng": 14.66104,
+    "country": "PL",
+    "city": "Szczecin",
+    "precision": "address"
+  },
+  "Zygmunta Augusta 5/A25, Gdynia|PL": {
+    "lat": 54.52021,
+    "lng": 18.54027,
+    "country": "PL",
+    "city": "Gdynia",
+    "precision": "address"
+  },
+  "Mazurska 98 11-513, Rydzewo|PL": {
+    "lat": 53.96567,
+    "lng": 21.76047,
+    "country": "PL",
+    "city": "Rydzewo",
+    "precision": "address"
+  },
+  "Ul. Rokicińska 142 lok 7A, Łódź|PL": {
+    "lat": 51.77282,
+    "lng": 19.47849,
+    "country": "PL",
+    "city": "Łódź Voivodeship",
+    "precision": "partial"
+  },
+  "Ekomarina Siemiany, Siemiany|PL": {
+    "lat": 53.73811,
+    "lng": 19.58728,
+    "country": "PL",
+    "city": "Siemiany",
+    "precision": "address"
+  },
+  "Marina de Vilamoura, Villamoura|PT": {
+    "lat": 37.10816,
+    "lng": -8.1186,
+    "country": "PT",
+    "city": "Quarteira",
+    "precision": "partial"
+  },
+  "Stefan Karadja Str 10, Ruse|RO": {
+    "lat": 43.88827,
+    "lng": 26.0064,
+    "country": "RO",
+    "city": "Giurgiu",
+    "precision": "partial"
+  },
+  "East Fulton, Farm Darluith Road, Linwood|GB": {
+    "lat": 55.84814,
+    "lng": -4.48865,
+    "country": "GB",
+    "city": "Linwood",
+    "precision": "partial"
+  },
+  "1, Tuas Siuth Ave 6#1-18, Singapore|SG": {
+    "lat": 1.35711,
+    "lng": 103.8195,
+    "country": "SG",
+    "precision": "partial"
+  },
+  "CESTA V MESTNI LOG 88, LJUBLJANA|SI": {
+    "lat": 46.03477,
+    "lng": 14.48002,
+    "country": "SI",
+    "city": "Ljubljana",
+    "precision": "address"
+  },
+  "#2207, 17, APEC-ro, Haeundae-gu, Busan|KR": {
+    "lat": 35.1653,
+    "lng": 129.13227,
+    "country": "KR",
+    "city": "Busan",
+    "precision": "partial"
+  },
+  "Sector Aeroclub 46, Empuriabrava|ES": {
+    "lat": 42.25808,
+    "lng": 3.10719,
+    "country": "ES",
+    "city": "Castelló d'Empúries",
+    "precision": "address"
+  },
+  "Kanalstrasse 15, Stansstad|CH": {
+    "lat": 46.97051,
+    "lng": 8.34293,
+    "country": "CH",
+    "city": "Stansstad",
+    "precision": "address"
+  },
+  "No.178, Sec. 2, Nanjing E. Road., Taipei|TW": {
+    "lat": 25.05163,
+    "lng": 121.55907,
+    "country": "TW",
+    "city": "Taipei",
+    "precision": "partial"
+  },
+  "180/24 Soi Sukhumvit 54, Bangkok|TH": {
+    "lat": 13.70101,
+    "lng": 100.59932,
+    "country": "TH",
+    "city": "Bangkok",
+    "precision": "address"
+  },
+  "Münir Nurettin Selçuk, cad.nr 7/2, Fenerbahce|TR": {
+    "lat": 40.96961,
+    "lng": 29.03757,
+    "country": "TR",
+    "city": "Kadıköy",
+    "precision": "partial"
+  },
+  "Suite 814, The Onyx Tower 2, Dubai|AE": {
+    "lat": 25.07428,
+    "lng": 55.18856,
+    "country": "AE",
+    "city": "Dubai Emirate",
+    "precision": "partial"
+  },
+  "Romana Shukhevycha Ave, Kyiv|UA": {
+    "lat": 50.49426,
+    "lng": 30.55206,
+    "country": "UA",
+    "city": "Kyiv",
+    "precision": "address"
+  },
+  "Ferry Road, Littlehampton Marina|GB": {
+    "lat": 50.8103,
+    "lng": -0.55623,
+    "country": "GB",
+    "city": "Arun",
+    "precision": "address"
+  },
+  "Essex Marina, Wallasea Island, Essex|GB": {
+    "lat": 51.60958,
+    "lng": 0.83359,
+    "country": "GB",
+    "city": "Rochford",
+    "precision": "partial"
+  },
+  "The Boatyard, Chichester Marina|GB": {
+    "lat": 50.80408,
+    "lng": -0.82108,
+    "country": "GB",
+    "city": "Chichester",
+    "precision": "partial"
+  },
+  "Suite #102, 101 S. 12th St., Tampa|US": {
+    "lat": 27.94704,
+    "lng": -82.44683,
+    "country": "US",
+    "city": "Tampa",
+    "precision": "partial"
+  },
+  "33/1A2 Đ. Đặng Văn Ngữ, Hồ Chí Minh|VN": {
+    "lat": 10.77373,
+    "lng": 106.7166,
+    "country": "VN",
+    "city": "Ho Chi Minh City",
+    "precision": "partial"
+  },
+  "Hurghada, Red Sea|EG": {
+    "lat": 27.22256,
+    "lng": 33.83071,
+    "country": "EG",
+    "city": "Hurghada",
+    "precision": "address"
+  },
+  "Av. Winston Maruca, s/n, Lote 30 A/B, Angra dos Reis - RJ|BR": {
+    "lat": -22.99784,
+    "lng": -44.3121,
+    "country": "BR",
+    "city": "Angra dos Reis",
+    "precision": "partial"
+  },
+  "171 Midland Ave, Midland, Ontario, L4R 4K6|CA": {
+    "lat": 44.75298,
+    "lng": -79.88611,
+    "country": "CA",
+    "city": "Midland",
+    "precision": "address"
+  },
+  "5700 NW 27th Ave, Miami, FL 33142|US": {
+    "lat": 25.82702,
+    "lng": -80.24134,
+    "country": "US",
+    "city": "Miami",
+    "precision": "address"
+  },
+  "1520 N Old Dixie Hwy, West Palm Beach, FL|US": {
+    "lat": 26.71536,
+    "lng": -80.05329,
+    "country": "US",
+    "city": "West Palm Beach",
+    "precision": "partial"
+  },
+  "2500 S Federal Hwy, Fort Lauderdale, FL|US": {
+    "lat": 26.09187,
+    "lng": -80.13636,
+    "country": "US",
+    "city": "Fort Lauderdale",
+    "precision": "address"
+  },
+  "700 US-1, Vero Beach, FL 32962|US": {
+    "lat": 27.61447,
+    "lng": -80.38592,
+    "country": "US",
+    "city": "Vero Beach",
+    "precision": "address"
+  },
+  "2600 SE Monterey Rd, Stuart, FL 34996|US": {
+    "lat": 27.18512,
+    "lng": -80.22656,
+    "country": "US",
+    "city": "Stuart",
+    "precision": "address"
+  },
+  "81219 Overseas Hwy, Islamorada, FL 33036|US": {
+    "lat": 24.91095,
+    "lng": -80.64362,
+    "country": "US",
+    "city": "Islamorada",
+    "precision": "address"
+  },
+  "1300 Ocean Ave, Sea Bright, NJ 07760|US": {
+    "lat": 40.37958,
+    "lng": -73.97455,
+    "country": "US",
+    "city": "Sea Bright",
+    "precision": "address"
+  },
+  "Liberty Landing Marina, Jersey City, NJ|US": {
+    "lat": 40.71049,
+    "lng": -74.04396,
+    "country": "US",
+    "city": "Jersey City",
+    "precision": "address"
+  },
+  "1312 5th Ave S, Naples, FL 34102|US": {
+    "lat": 26.14074,
+    "lng": -81.78793,
+    "country": "US",
+    "city": "Naples",
+    "precision": "address"
+  },
+  "214 Harbor Blvd, Destin, FL 32541|US": {
+    "lat": 30.39471,
+    "lng": -86.50737,
+    "country": "US",
+    "city": "Destin",
+    "precision": "address"
+  },
+  "200 Madonna Blvd, Tierra Verde, FL 33715|US": {
+    "lat": 27.69051,
+    "lng": -82.72469,
+    "country": "US",
+    "city": "Tierra Verde",
+    "precision": "address"
+  },
+  "Marina Pez Vela, Quepos|CR": {
+    "lat": 9.42642,
+    "lng": -84.16872,
+    "country": "CR",
+    "city": "Quepos",
+    "precision": "address"
+  },
+  "Paseo del Mar 1, Marina de Casa de Campo, La Romana|DO": {
+    "lat": 18.42273,
+    "lng": -68.96635,
+    "country": "DO",
+    "city": "La Romana",
+    "precision": "partial"
+  },
+  "Antonio Dovali Jaime 75, Mexico City|MX": {
+    "lat": 19.3682,
+    "lng": -99.26065,
+    "country": "MX",
+    "city": "Mexico City",
+    "precision": "address"
+  },
+  "Panama City|PA": {
+    "lat": 8.97145,
+    "lng": -79.53418,
+    "country": "PA",
+    "city": "Panama City",
+    "precision": "address"
+  },
+  "Kingdom of Bahrain|BH": {
+    "lat": 26.15512,
+    "lng": 50.53446,
+    "country": "BH",
+    "precision": "address"
+  },
+  "22/f Jonsim place, 228 Queen’s Road East, Wanchai|CN,HK": {
+    "lat": 22.27742,
+    "lng": 114.1681,
+    "country": "CN",
+    "city": "Hong Kong",
+    "precision": "partial"
+  },
+  "1 Ratchadapisek Rd., Yannawa, Bangkok 10120|ID,TH": {
+    "lat": 13.71735,
+    "lng": 100.51352,
+    "country": "TH",
+    "city": "Bangkok",
+    "precision": "partial"
+  },
+  "Herzliya Marina, Israel|IL": {
+    "lat": 32.16214,
+    "lng": 34.795,
+    "country": "IL",
+    "city": "Herzliya",
+    "precision": "address"
+  },
+  "Al-Rai, Block 1, St. 14, Kuwait City|KW": {
+    "lat": 29.37659,
+    "lng": 47.97015,
+    "country": "KW",
+    "city": "Kuwait City",
+    "precision": "partial"
+  },
+  "H.Kudhilunboamaage I Galadhun Golhi, Male|MV": {
+    "lat": 4.17799,
+    "lng": 73.51074,
+    "country": "MV",
+    "city": "Malé",
+    "precision": "partial"
+  },
+  "Ho Chi Minh City|VN": {
+    "lat": 10.77373,
+    "lng": 106.7166,
+    "country": "VN",
+    "city": "Ho Chi Minh City",
+    "precision": "address"
+  },
+  "Andréstrasse 2, 63067 Offenbach am Main|AT,DE": {
+    "lat": 50.11118,
+    "lng": 8.75225,
+    "country": "DE",
+    "city": "Offenbach am Main",
+    "precision": "address"
+  },
+  "Genappe, Belgium|BE": {
+    "lat": 50.61087,
+    "lng": 4.45107,
+    "country": "BE",
+    "city": "Genappe",
+    "precision": "address"
+  },
+  "Balchik, Bulgaria|BG": {
+    "lat": 43.40494,
+    "lng": 28.16811,
+    "country": "BG",
+    "city": "Balchik",
+    "precision": "address"
+  },
+  "Marina Baotic, Don Petra Spike 2A, 21218 Seget Donji|HR": {
+    "lat": 43.51903,
+    "lng": 16.23005,
+    "country": "HR",
+    "city": "Seget Donji",
+    "precision": "partial"
+  },
+  "3 Iosifidou Street, 167 77 Elliniko - Athens|CY,GR": {
+    "lat": 37.9019,
+    "lng": 23.74481,
+    "country": "GR",
+    "city": "Municipal Unit of Elliniko",
+    "precision": "partial"
+  },
+  "Silkeborg, Denmark|DK": {
+    "lat": 56.16945,
+    "lng": 9.54951,
+    "country": "DK",
+    "city": "Silkeborg",
+    "precision": "address"
+  },
+  "Port de Mandelieu La Napoule, 06210|FR": {
+    "lat": 43.52458,
+    "lng": 6.9464,
+    "country": "FR",
+    "city": "Mandelieu-la-Napoule",
+    "precision": "address"
+  },
+  "Port de l’Amirauté, 20090 Ajaccio|FR": {
+    "lat": 41.92888,
+    "lng": 8.74059,
+    "country": "FR",
+    "city": "Ajaccio",
+    "precision": "address"
+  },
+  "N8 Quai Goslar, 33120 Arcachon|FR": {
+    "lat": 44.65696,
+    "lng": -1.14393,
+    "country": "FR",
+    "city": "Arcachon",
+    "precision": "address"
+  },
+  "13, Quai Aristide Briand, 83430 St-Mandrier sur Mer|FR": {
+    "lat": 43.0778,
+    "lng": 5.92605,
+    "country": "FR",
+    "city": "Saint-Mandrier-sur-Mer",
+    "precision": "address"
+  },
+  "30 Rue du Port, 30220 Aigues Mortes|FR": {
+    "lat": 43.56787,
+    "lng": 4.18698,
+    "country": "FR",
+    "city": "Aigues-Mortes",
+    "precision": "address"
+  },
+  "319 Route des Blaquieres, 83310 Grimaud|FR": {
+    "lat": 43.27207,
+    "lng": 6.57124,
+    "country": "FR",
+    "city": "Grimaud",
+    "precision": "address"
+  },
+  "Andréstraße 2, 63067 Offenbach am Main|DE": {
+    "lat": 50.11118,
+    "lng": 8.75225,
+    "country": "DE",
+    "city": "Offenbach am Main",
+    "precision": "address"
+  },
+  "1032 Budapest, Bécsi út 189|HU": {
+    "lat": 47.54048,
+    "lng": 19.03129,
+    "country": "HU",
+    "city": "Budapest",
+    "precision": "address"
+  },
+  "Porto Turistico di Lavagna, box 102, 16033 Lavagna|IT": {
+    "lat": 44.30577,
+    "lng": 9.35133,
+    "country": "IT",
+    "city": "Lavagna",
+    "precision": "partial"
+  },
+  "Via G. Cesare 86, 80070 Bacoli (NA)|IT": {
+    "lat": 40.79659,
+    "lng": 14.07777,
+    "country": "IT",
+    "city": "Bacoli",
+    "precision": "partial"
+  },
+  "Marina di Nettuno, box 11, 00048 Nettuno|IT": {
+    "lat": 41.4647,
+    "lng": 12.66621,
+    "country": "IT",
+    "city": "Nettuno",
+    "precision": "partial"
+  },
+  "Marina di Portorosa, via Prestipaolo, 98054 Furnari|IT": {
+    "lat": 38.12415,
+    "lng": 15.11272,
+    "country": "IT",
+    "city": "Tonnarella",
+    "precision": "address"
+  },
+  "Via del Coregolo 32, 33053 Aprilia Marittima|IT": {
+    "lat": 45.69278,
+    "lng": 13.06934,
+    "country": "IT",
+    "city": "Latisana",
+    "precision": "partial"
+  },
+  "Valdor Bldgs, Triq is-Sebh, Qormi QRM 9055|MT": {
+    "lat": 35.87746,
+    "lng": 14.47396,
+    "country": "MT",
+    "city": "Qormi",
+    "precision": "partial"
+  },
+  "Sassenheim, Netherlands|NL": {
+    "lat": 52.22464,
+    "lng": 4.51992,
+    "country": "NL",
+    "city": "Sassenheim",
+    "precision": "address"
+  },
+  "Pharoes vei 5, 4877 Grimstad|NO": {
+    "lat": 58.34452,
+    "lng": 8.57736,
+    "country": "NO",
+    "city": "Grimstad",
+    "precision": "partial"
+  },
+  "Rydzewo, Ul. Mazurska 98, Miłki|PL": {
+    "lat": 53.94243,
+    "lng": 21.87309,
+    "country": "PL",
+    "city": "Miłki",
+    "precision": "partial"
+  },
+  "Marina de Cascais, Terraço 5, 2750-800 Cascais|PT": {
+    "lat": 38.69689,
+    "lng": -9.42045,
+    "country": "PT",
+    "city": "Cascais",
+    "precision": "partial"
+  },
+  "Nicifora Ninkovica 5/2, 11000 Belgrade|RS": {
+    "lat": 44.72082,
+    "lng": 20.42907,
+    "country": "RS",
+    "city": "Rakovica Urban Municipality",
+    "precision": "address"
+  },
+  "Maksimirska 282, 10 000 Zagreb|SI": {
+    "lat": 45.82355,
+    "lng": 16.03785,
+    "country": "HR",
+    "city": "City of Zagreb",
+    "precision": "address"
+  },
+  "Av. Del Higuerón 48, 29640 Fuengirola|ES": {
+    "lat": 36.57978,
+    "lng": -4.59532,
+    "country": "ES",
+    "city": "Fuengirola",
+    "precision": "address"
+  },
+  "Calle Dr. Fleming 6, 08017 Barcelona|ES": {
+    "lat": 41.40408,
+    "lng": 2.11741,
+    "country": "ES",
+    "city": "Barcelona",
+    "precision": "partial"
+  },
+  "Marina de Dénia, Edificio D, Local 2, 03700 Dénia|ES": {
+    "lat": 38.83734,
+    "lng": 0.10666,
+    "country": "ES",
+    "city": "Dénia",
+    "precision": "partial"
+  },
+  "Ctra. de Figueres a Roses, km 34,4, Empúries|ES": {
+    "lat": 42.26118,
+    "lng": 3.07257,
+    "country": "ES",
+    "city": "Castelló d'Empúries",
+    "precision": "partial"
+  },
+  "Av. de Castell d’Aro,114, 17250 Platja d’Aro|ES": {
+    "lat": 41.8177,
+    "lng": 3.06526,
+    "country": "ES",
+    "city": "Castell d'Aro, Platja d'Aro i s'Agaró",
+    "precision": "address"
+  },
+  "Bajada a Lagoa S/N, 36207 Vigo|ES": {
+    "lat": 42.24759,
+    "lng": -8.69977,
+    "country": "ES",
+    "city": "Vigo",
+    "precision": "partial"
+  },
+  "Pasito Blanco, Gran Canaria|ES": {
+    "lat": 27.958,
+    "lng": -15.60623,
+    "country": "ES",
+    "city": "Canary Islands",
+    "precision": "partial"
+  },
+  "Paseo Juan Carlos I no. 23, 07800 Ibiza|ES": {
+    "lat": 38.91369,
+    "lng": 1.4194,
+    "country": "ES",
+    "city": "Ibiza",
+    "precision": "partial"
+  },
+  "Port Calanova Av. Juan Miró 327, Palma|ES": {
+    "lat": 39.56958,
+    "lng": 2.65007,
+    "country": "ES",
+    "city": "Palma",
+    "precision": "partial"
+  },
+  "Calle S´Esperó, 16 - Poima, 07714 Mahón|ES": {
+    "lat": 39.88676,
+    "lng": 4.23874,
+    "country": "ES",
+    "city": "Maó",
+    "precision": "partial"
+  },
+  "Stockholm, Sweden|SE": {
+    "lat": 59.32512,
+    "lng": 18.07109,
+    "country": "SE",
+    "city": "Stockholm",
+    "precision": "address"
+  },
+  "Chemin des Graviers 5, 1244 Meinier|CH": {
+    "lat": 46.24672,
+    "lng": 6.23336,
+    "country": "CH",
+    "city": "Meinier",
+    "precision": "partial"
+  },
+  "Pendik Marina, Istanbul|TR": {
+    "lat": 40.87141,
+    "lng": 29.23231,
+    "country": "TR",
+    "city": "Pendik",
+    "precision": "address"
+  },
+  "Cobbs Quay Marina, Poole, Dorset|GB": {
+    "lat": 50.7402,
+    "lng": -1.95375,
+    "country": "GB",
+    "city": "Poole",
+    "precision": "partial"
+  },
+  "PO Box 8324, Angelo St, South Perth WA 6151|AU": {
+    "lat": -31.98095,
+    "lng": 115.86398,
+    "country": "AU",
+    "city": "Perth",
+    "precision": "partial"
+  },
+  "474-3, Innoshima Shigeicho Onomichi, Hiroshima, 722-2102|JP": {
+    "lat": 34.33809,
+    "lng": 133.15165,
+    "country": "JP",
+    "city": "Onomichi",
+    "precision": "address"
+  },
+  "5A Avenue des Marsoins, Morcellement Saltpans, Tamarin 90917|MU": {
+    "lat": -20.32922,
+    "lng": 57.37768,
+    "country": "MU",
+    "city": "Tamarin VCA",
+    "precision": "partial"
+  },
+  "Parque Industrial Sapec Bay 2910-567 Setúbal|PT": {
+    "lat": 38.4967,
+    "lng": -8.82717,
+    "country": "PT",
+    "city": "Setúbal",
+    "precision": "address"
+  },
+  "Ämma tee 70, 74206 Iru küla|EE": {
+    "lat": 59.45108,
+    "lng": 24.91456,
+    "country": "EE",
+    "city": "Maardu",
+    "precision": "address"
+  },
+  "Local 114 Marina Botafoc 07800, Ibiza|ES": {
+    "lat": 38.97439,
+    "lng": 1.41975,
+    "country": "ES",
+    "city": "Ibiza",
+    "precision": "partial"
+  },
+  "Edificio C5 Locales 103-104, 07181 Portals Nous|ES": {
+    "lat": 39.53503,
+    "lng": 2.5705,
+    "country": "ES",
+    "city": "Calvià",
+    "precision": "partial"
+  },
+  "Port Petit 320 ES 07660 Cala D’or|ES": {
+    "lat": 39.3733,
+    "lng": 3.22419,
+    "country": "ES",
+    "city": "Cala d'Or",
+    "precision": "address"
+  },
+  "Calle de Ribera P5, Puerto Jose Banus Marbella|ES": {
+    "lat": 36.48896,
+    "lng": -4.9528,
+    "country": "ES",
+    "city": "Marbella",
+    "precision": "partial"
+  },
+  "Moll de Llevant, 215, B, 07701 Mahón|ES": {
+    "lat": 39.88383,
+    "lng": 4.27066,
+    "country": "ES",
+    "city": "Maó",
+    "precision": "partial"
+  },
+  "An der Wiek 7-15, 23730, Neustadt in Holstein|DE": {
+    "lat": 54.0917,
+    "lng": 10.80528,
+    "country": "DE",
+    "city": "Neustadt in Holstein",
+    "precision": "address"
+  },
+  "Haogen st 1, Herzliya Marina, Herzliya|IL": {
+    "lat": 32.16214,
+    "lng": 34.795,
+    "country": "IL",
+    "city": "Herzliya",
+    "precision": "partial"
+  },
+  "Lumberveien 35d, 46214 Kristiansand|NO": {
+    "lat": 58.12395,
+    "lng": 7.97197,
+    "country": "NO",
+    "city": "Kristiansand",
+    "precision": "address"
+  },
+  "Watersportlaan 8620 Nieuwpoort|BE": {
+    "lat": 51.13601,
+    "lng": 2.74941,
+    "country": "BE",
+    "city": "Nieuwpoort",
+    "precision": "address"
+  },
+  "Grimstadvegen 93, Søreidgrend 5252 Bergen|NO": {
+    "lat": 60.31591,
+    "lng": 5.25539,
+    "country": "NO",
+    "city": "Bergen",
+    "precision": "address"
+  },
+  "Sletten Havn 3, 3050 Humlebaek|DK": {
+    "lat": 55.95382,
+    "lng": 12.53519,
+    "country": "DK",
+    "city": "Fredensborg",
+    "precision": "address"
+  },
+  "1125 Bd Champlain, Québec, QC G1K 0A2|CA": {
+    "lat": 45.42412,
+    "lng": -73.61637,
+    "country": "CA",
+    "city": "Montreal",
+    "precision": "address"
+  },
+  "ul. Mazurska 98, 11-513 Rydzewo|PL": {
+    "lat": 53.93068,
+    "lng": 22.35334,
+    "country": "PL",
+    "city": "Rydzewo",
+    "precision": "partial"
+  },
+  "pl. Kościelny 1 11-730 Mikołajki|PL": {
+    "lat": 53.8026,
+    "lng": 21.56991,
+    "country": "PL",
+    "city": "Mikołajki",
+    "precision": "address"
+  },
+  "39a The Promenade, Sanctuary Cove, QLD 4212|AU": {
+    "lat": -27.85231,
+    "lng": 153.36283,
+    "country": "AU",
+    "city": "Hope Island",
+    "precision": "address"
+  },
+  "Perth WA, Australia|AU": {
+    "lat": -31.95065,
+    "lng": 115.79788,
+    "country": "AU",
+    "city": "Perth",
+    "precision": "address"
+  },
+  "2 Maritime Court, Rozelle NSW 2039|AU": {
+    "lat": -33.86928,
+    "lng": 151.17978,
+    "country": "AU",
+    "city": "Sydney",
+    "precision": "address"
+  },
+  "International Yacht Center, San Ya, Hai Nan|CN": {
+    "lat": 18.25347,
+    "lng": 109.50344,
+    "country": "CN",
+    "city": "Sanya City",
+    "precision": "partial"
+  },
+  "SHANGHAI, China|CN": {
+    "lat": 31.23127,
+    "lng": 121.47002,
+    "country": "CN",
+    "city": "Shanghai",
+    "precision": "address"
+  },
+  "No.5059 Ting Hai Da Dao, Shen Zhen|CN": {
+    "lat": 36.23788,
+    "lng": 115.66674,
+    "country": "CN",
+    "city": "Shenxian County",
+    "precision": "partial"
+  },
+  "Jakarta, Indonesia|ID": {
+    "lat": -6.1754,
+    "lng": 106.82717,
+    "country": "ID",
+    "city": "Special Capital Region of Jakarta",
+    "precision": "address"
+  },
+  "Seoul, South Korea|KR": {
+    "lat": 37.56668,
+    "lng": 126.97829,
+    "country": "KR",
+    "city": "Seoul",
+    "precision": "address"
+  },
+  "Manila, Philippines|PH": {
+    "lat": 14.59045,
+    "lng": 120.98036,
+    "country": "PH",
+    "city": "Manila",
+    "precision": "address"
+  },
+  "One15 Marine, Sentosa Cove, #02-02|SG": {
+    "lat": 1.24811,
+    "lng": 103.84061,
+    "country": "SG",
+    "city": "Singapore",
+    "precision": "partial"
+  },
+  "Taipei, Taiwan|TW": {
+    "lat": 25.03752,
+    "lng": 121.56368,
+    "country": "TW",
+    "city": "Taipei",
+    "precision": "address"
+  },
+  "8160 Lakeridge Rd. Uxbridge, ON L9P 1R3|CA": {
+    "lat": 44.14272,
+    "lng": -79.10619,
+    "country": "CA",
+    "city": "Uxbridge",
+    "precision": "partial"
+  },
+  "Marina Portobello, Cartagena|CO": {
+    "lat": 10.42656,
+    "lng": -75.54417,
+    "country": "CO",
+    "city": "Cartagena",
+    "precision": "partial"
+  },
+  "Oceanía Business Plaza, Torre 2000, Panamá|PA": {
+    "lat": 8.97608,
+    "lng": -79.50759,
+    "country": "PA",
+    "city": "San Francisco",
+    "precision": "partial"
+  },
+  "Marina de Casa de Campo, La Romana|DO": {
+    "lat": 18.42273,
+    "lng": -68.96635,
+    "country": "DO",
+    "city": "La Romana",
+    "precision": "partial"
+  },
+  "9 Morgartenstrasse, 6003 Luzern|CH": {
+    "lat": 47.04882,
+    "lng": 8.30858,
+    "country": "CH",
+    "city": "Lucerne",
+    "precision": "address"
+  },
+  "27 quai du Mont-Blanc, 1201 Geneva|CH": {
+    "lat": 46.21106,
+    "lng": 6.15212,
+    "country": "CH",
+    "city": "Geneva",
+    "precision": "address"
+  },
+  "Kaya Rotterdam 22, Kralendijk|BQ": {
+    "lat": 12.17838,
+    "lng": -68.29208,
+    "country": "NL",
+    "city": "Kralendijk",
+    "precision": "address"
+  },
+  "Zuiderzeeweg 6D, 1095 KG Amsterdam|NL": {
+    "lat": 52.36918,
+    "lng": 4.96441,
+    "country": "NL",
+    "city": "Amsterdam",
+    "precision": "address"
+  },
+  "Pwllheli Marina, LL53 5YT|GB": {
+    "lat": 52.88651,
+    "lng": -4.40584,
+    "country": "GB",
+    "city": "Pwllheli",
+    "precision": "address"
+  },
+  "146 Millbank Street, Southampton, SO14 5QN|GB": {
+    "lat": 50.91019,
+    "lng": -1.38529,
+    "country": "GB",
+    "city": "Southampton",
+    "precision": "address"
+  },
+  "Tornsangerveien 25, Fornebu|NO": {
+    "lat": 59.89606,
+    "lng": 10.59944,
+    "country": "NO",
+    "city": "Høvik",
+    "precision": "address"
+  },
+  "Eksporta iela 1A, LV-1010, Riga|LV": {
+    "lat": 56.95849,
+    "lng": 24.09778,
+    "country": "LV",
+    "city": "Riga",
+    "precision": "address"
+  },
+  "Birzes street 9A, Riga|LV": {
+    "lat": 56.9494,
+    "lng": 24.10518,
+    "country": "LV",
+    "city": "Riga",
+    "precision": "partial"
+  },
+  "Ukmergės 123a LT-08104, Vilnius|LT": {
+    "lat": 54.70289,
+    "lng": 25.26203,
+    "country": "LT",
+    "city": "Vilnius",
+    "precision": "address"
+  },
+  "No 462, Virsola, Britona|IN": {
+    "lat": 15.52053,
+    "lng": 73.84752,
+    "country": "IN",
+    "city": "Britona",
+    "precision": "partial"
+  },
+  "16 A Chowringhee Mansions, Kolkata|IN": {
+    "lat": 22.57265,
+    "lng": 88.3639,
+    "country": "IN",
+    "city": "Kolkata",
+    "precision": "partial"
+  },
+  "1 A, Maker Tower E, Cuffe Parade, Mumbai|IN": {
+    "lat": 18.91579,
+    "lng": 72.8189,
+    "country": "IN",
+    "city": "Mumbai",
+    "precision": "partial"
+  },
+  "144 Ocean Avenue, Amityville, NY 11701|US": {
+    "lat": 40.66548,
+    "lng": -73.41492,
+    "country": "US",
+    "city": "Village of Amityville",
+    "precision": "address"
+  },
+  "64 Washington Court, Quincy, MA 02169|US": {
+    "lat": 42.25024,
+    "lng": -70.97541,
+    "country": "US",
+    "city": "Quincy",
+    "precision": "address"
+  },
+  "1500 Riverside Drive North, Brick Township, NJ|US": {
+    "lat": 40.10066,
+    "lng": -74.0953,
+    "country": "US",
+    "city": "Brick Township",
+    "precision": "address"
+  },
+  "152 Sportsman Island Dr. Charleston, SC 29492|US": {
+    "lat": 32.87567,
+    "lng": -79.9322,
+    "country": "US",
+    "city": "Charleston",
+    "precision": "address"
+  },
+  "Highway 19 North, Clearwater, FL 33764|US": {
+    "lat": 27.93806,
+    "lng": -82.73041,
+    "country": "US",
+    "city": "Clearwater",
+    "precision": "address"
+  },
+  "1410 West King Street, Cocoa, FL 32922|US": {
+    "lat": 28.35566,
+    "lng": -80.73253,
+    "country": "US",
+    "city": "Cocoa",
+    "precision": "partial"
+  },
+  "1490 North Stemmons Freeway, Lewisville, TX|US": {
+    "lat": 33.06384,
+    "lng": -97.01502,
+    "country": "US",
+    "city": "Lewisville",
+    "precision": "address"
+  },
+  "1481 E Hill Park Rd, Lewisville, TX 75056|US": {
+    "lat": 33.07271,
+    "lng": -96.92148,
+    "country": "US",
+    "city": "Lewisville",
+    "precision": "address"
+  },
+  "10 Hutchinson Dr, Danvers, MA 01923|US": {
+    "lat": 42.55293,
+    "lng": -70.93268,
+    "country": "US",
+    "city": "Danvers",
+    "precision": "address"
+  },
+  "141 Minnetonka Blvd, Excelsior, MN 55331|US": {
+    "lat": 44.90417,
+    "lng": -93.55909,
+    "country": "US",
+    "city": "Excelsior",
+    "precision": "address"
+  },
+  "14030 McGregor Boulevard, Fort Myers, FL 33919|US": {
+    "lat": 26.59417,
+    "lng": -81.89173,
+    "country": "US",
+    "city": "Fort Myers",
+    "precision": "address"
+  },
+  "14 Miracle Strip Parkway Southwest, FL 32548|US": {
+    "lat": 30.41498,
+    "lng": -86.62056,
+    "country": "US",
+    "city": "Fort Walton Beach",
+    "precision": "partial"
+  },
+  "28100 OK-125, Monkey Island, OK 74331|US": {
+    "lat": 36.59318,
+    "lng": -94.87684,
+    "country": "US",
+    "city": "Delaware County",
+    "precision": "partial"
+  },
+  "14 Burty Road, Greenville, SC 29605|US": {
+    "lat": 34.79022,
+    "lng": -82.41979,
+    "country": "US",
+    "city": "Gantt",
+    "precision": "address"
+  },
+  "3829 Gulf Shores Parkway, AL 36542|US": {
+    "lat": 30.3036,
+    "lng": -87.6839,
+    "country": "US",
+    "city": "Gulf Shores",
+    "precision": "address"
+  },
+  "3001 Nasa parkway, Seabrook, TX 77586|US": {
+    "lat": 29.5599,
+    "lng": -95.03963,
+    "country": "US",
+    "city": "Seabrook",
+    "precision": "address"
+  },
+  "155 West Shore Road, Huntington, NY 11743|US": {
+    "lat": 40.88912,
+    "lng": -73.42374,
+    "country": "US",
+    "city": "Town of Huntington",
+    "precision": "address"
+  },
+  "80460 Overseas Hwy, Islamorada, FL 33036|US": {
+    "lat": 24.92366,
+    "lng": -80.62915,
+    "country": "US",
+    "city": "Islamorada",
+    "precision": "partial"
+  },
+  "Beach Boulevard, Jacksonville Beach, FL|US": {
+    "lat": 30.28836,
+    "lng": -81.3938,
+    "country": "US",
+    "city": "Jacksonville Beach",
+    "precision": "address"
+  },
+  "1095 N Hwy A1A, Jupiter, Florida 33477|US": {
+    "lat": 26.93422,
+    "lng": -80.09421,
+    "country": "US",
+    "city": "Jupiter",
+    "precision": "partial"
+  },
+  "448 Kent Narrow Way North, Grasonville, MD|US": {
+    "lat": 38.9594,
+    "lng": -76.19722,
+    "country": "US",
+    "city": "Grasonville",
+    "precision": "partial"
+  },
+  "134 Espanong Road, NJ 07849|US": {
+    "lat": 40.96116,
+    "lng": -74.61287,
+    "country": "US",
+    "city": "Jefferson Township",
+    "precision": "address"
+  },
+  "1860 Bald Ridge Marina Road, Cumming, GA|US": {
+    "lat": 34.20743,
+    "lng": -84.12982,
+    "country": "US",
+    "city": "Cumming",
+    "precision": "address"
+  },
+  "Cornelius, NC 28031|US": {
+    "lat": 35.48171,
+    "lng": -80.859,
+    "country": "US",
+    "city": "Cornelius",
+    "precision": "address"
+  },
+  "3070 Bagnell Dam Blvd, Lake Ozark, MO 65049|US": {
+    "lat": 38.1802,
+    "lng": -92.62532,
+    "country": "US",
+    "city": "Lake Ozark",
+    "precision": "address"
+  },
+  "310 Blucher Circle, Lake Wylie, SC 29710|US": {
+    "lat": 35.11079,
+    "lng": -81.04115,
+    "country": "US",
+    "city": "York County",
+    "precision": "address"
+  },
+  "700 NE 79th Street Miami, Florida 33138|US": {
+    "lat": 25.84728,
+    "lng": -80.18222,
+    "country": "US",
+    "city": "Miami",
+    "precision": "address"
+  },
+  "1146 6th Avenue South, Naples, FL 34102|US": {
+    "lat": 26.14124,
+    "lng": -81.79149,
+    "country": "US",
+    "city": "Naples",
+    "precision": "address"
+  },
+  "24238 Smiley Road, Nisswa, MN 56468|US": {
+    "lat": 46.50361,
+    "lng": -94.29759,
+    "country": "US",
+    "city": "Nisswa",
+    "precision": "address"
+  },
+  "130 Water Street, Norwalk, CT 06854|US": {
+    "lat": 41.09558,
+    "lng": -73.41434,
+    "country": "US",
+    "city": "Norwalk",
+    "precision": "address"
+  },
+  "2 Fishing Village Drive Key Largo, FL 33037|US": {
+    "lat": 25.14117,
+    "lng": -80.40511,
+    "country": "US",
+    "city": "Monroe County",
+    "precision": "partial"
+  },
+  "2602 Shore Road, Ocean View, NJ|US": {
+    "lat": 39.18311,
+    "lng": -74.7268,
+    "country": "US",
+    "city": "Dennis Township",
+    "precision": "address"
+  },
+  "4543 Osage Beach Parkway, MO 65065|US": {
+    "lat": 38.14706,
+    "lng": -92.62208,
+    "country": "US",
+    "city": "Osage Beach",
+    "precision": "address"
+  },
+  "2361 PGA Boulevard Palm Beach Gardens, FL|US": {
+    "lat": 26.8447,
+    "lng": -80.06825,
+    "country": "US",
+    "city": "North Palm Beach",
+    "precision": "address"
+  },
+  "3605 Thomas Drive, FL 32408|US": {
+    "lat": 30.14465,
+    "lng": -85.74801,
+    "country": "US",
+    "city": "Panama City Beach",
+    "precision": "address"
+  },
+  "1901 Cypress St, Pensacola, FL 32502|US": {
+    "lat": 30.40257,
+    "lng": -87.24024,
+    "country": "US",
+    "city": "Pensacola",
+    "precision": "address"
+  },
+  "700 South Federal Highway Pompano Beach, FL|US": {
+    "lat": 26.22489,
+    "lng": -80.10301,
+    "country": "US",
+    "city": "Pompano Beach",
+    "precision": "address"
+  },
+  "20300 County Road 81, Rogers, MN 55374|US": {
+    "lat": 45.18146,
+    "lng": -93.53842,
+    "country": "US",
+    "city": "Rogers",
+    "precision": "address"
+  },
+  "1601 Ken Thompson Parkway, Sarasota, FL 34236|US": {
+    "lat": 27.33262,
+    "lng": -82.57958,
+    "country": "US",
+    "city": "Sarasota",
+    "precision": "address"
+  },
+  "3518 Old Tybee Road, Thunderbolt, GA 31410|US": {
+    "lat": 32.03354,
+    "lng": -81.04983,
+    "country": "US",
+    "city": "Thunderbolt",
+    "precision": "partial"
+  },
+  "600 Bay Avenue, Somers Point, NJ 08244|US": {
+    "lat": 39.31467,
+    "lng": -74.59023,
+    "country": "US",
+    "city": "Somers Point",
+    "precision": "address"
+  },
+  "6810 Gulfport Blvd S, St. Petersburg, FL|US": {
+    "lat": 27.77123,
+    "lng": -82.63403,
+    "country": "US",
+    "city": "Saint Petersburg",
+    "precision": "partial"
+  },
+  "2370 SW Palm City Road Stuart, Florida 34994|US": {
+    "lat": 27.1776,
+    "lng": -80.25719,
+    "country": "US",
+    "city": "Stuart",
+    "precision": "address"
+  },
+  "1485 South Tamiami Trail, Venice, FL 34285|US": {
+    "lat": 27.09515,
+    "lng": -82.44433,
+    "country": "US",
+    "city": "Venice",
+    "precision": "address"
+  },
+  "362 Pond St, Wakefield, RI 02879|US": {
+    "lat": 41.42696,
+    "lng": -71.5005,
+    "country": "US",
+    "city": "South Kingstown",
+    "precision": "address"
+  },
+  "251 Banyan Blvd, West Palm Beach, FL 33401|US": {
+    "lat": 26.7144,
+    "lng": -80.05126,
+    "country": "US",
+    "city": "West Palm Beach",
+    "precision": "address"
+  },
+  "627 Boston Post Road, Westbrook, CT 06498|US": {
+    "lat": 41.27959,
+    "lng": -72.46035,
+    "country": "US",
+    "city": "Westbrook",
+    "precision": "address"
+  },
+  "130 Short Street, NC 28480|US": {
+    "lat": 34.2157,
+    "lng": -77.81194,
+    "country": "US",
+    "city": "Wrightsville Beach",
+    "precision": "address"
+  },
+  "750 Federal Highway, Pompano Beach, FL|US": {
+    "lat": 26.23852,
+    "lng": -80.10281,
+    "country": "US",
+    "city": "Pompano Beach",
+    "precision": "address"
+  },
+  "Port de Toga, 20200 Bastia|FR": {
+    "lat": 42.70826,
+    "lng": 9.45543,
+    "country": "FR",
+    "city": "Ville-di-Pietrabugno",
+    "precision": "address"
+  },
+  "Av du port, 20260 Lumio|FR": {
+    "lat": 42.57906,
+    "lng": 8.8338,
+    "country": "FR",
+    "city": "Lumio",
+    "precision": "partial"
+  },
+  "Porto Vecchio|FR": {
+    "lat": 41.59114,
+    "lng": 9.27945,
+    "country": "FR",
+    "city": "Porto-Vecchio",
+    "precision": "address"
+  },
+  "Mandelieu-la-Napoule|FR": {
+    "lat": 43.54392,
+    "lng": 6.93591,
+    "country": "FR",
+    "city": "Mandelieu-la-Napoule",
+    "precision": "address"
+  },
+  "46 bd Jules Verger 35800 DINARD|FR": {
+    "lat": 48.61162,
+    "lng": -2.07203,
+    "country": "FR",
+    "city": "Dinard",
+    "precision": "address"
+  },
+  "Quai de la Galiote 83310 Cogolin|FR": {
+    "lat": 43.26375,
+    "lng": 6.58778,
+    "country": "FR",
+    "city": "Cogolin",
+    "precision": "address"
+  },
+  "47 Quai de rive neuve 13007 Marseille|FR": {
+    "lat": 43.29225,
+    "lng": 5.36634,
+    "country": "FR",
+    "city": "Marseille",
+    "precision": "address"
+  },
+  "27 Quai De L'epi 83990 Saint-Tropez|FR": {
+    "lat": 43.27242,
+    "lng": 6.63646,
+    "country": "FR",
+    "city": "Saint-Tropez",
+    "precision": "address"
+  },
+  "Na-Jomtien, Sattahip, Chonburi|TH": {
+    "lat": 12.83644,
+    "lng": 100.90633,
+    "country": "TH",
+    "city": "Ban Na Chom Thian",
+    "precision": "address"
+  },
+  "Tumbon Ko-Kaeo, Muang Phuket|TH": {
+    "lat": 8.05797,
+    "lng": 98.27362,
+    "country": "TH",
+    "city": "Si Sunthon",
+    "precision": "partial"
+  },
+  "Kapteeninkatu 8-10, 00140 Helsinki|FI": {
+    "lat": 60.15673,
+    "lng": 24.94501,
+    "country": "FI",
+    "city": "Helsinki",
+    "precision": "address"
+  },
+  "Kalamis Kadikoy - Istanbul|TR": {
+    "lat": 40.97022,
+    "lng": 29.03382,
+    "country": "TR",
+    "city": "Kadıköy",
+    "precision": "address"
+  },
+  "Aeroclub, 14, 17487 EMPURIABRAVA|ES": {
+    "lat": 42.25743,
+    "lng": 3.1129,
+    "country": "ES",
+    "city": "Castelló d'Empúries",
+    "precision": "address"
+  },
+  "Port La Clota, 17130 L’ESCALA|ES": {
+    "lat": 42.11851,
+    "lng": 3.14687,
+    "country": "ES",
+    "city": "l'Escala",
+    "precision": "address"
+  },
+  "Ctra. Orriols a L'Escala Km 16,6|ES": {
+    "lat": 41.40658,
+    "lng": 2.15828,
+    "country": "ES",
+    "city": "Barcelona",
+    "precision": "partial"
+  },
+  "Porto Montenegro, Tivat|ME": {
+    "lat": 42.43357,
+    "lng": 18.69015,
+    "country": "ME",
+    "city": "Tivat",
+    "precision": "address"
+  },
+  "Vienna, Austria|AT": {
+    "lat": 48.20835,
+    "lng": 16.3725,
+    "country": "AT",
+    "city": "Vienna",
+    "precision": "address"
+  },
+  "Celarčeva 12, 1000 Ljubljana|SI": {
+    "lat": 46.04834,
+    "lng": 14.45793,
+    "country": "SI",
+    "city": "Žuleva vas",
+    "precision": "address"
+  },
+  "Marina Portorož|SI": {
+    "lat": 45.50455,
+    "lng": 13.59722,
+    "country": "SI",
+    "city": "Seča / Sezza",
+    "precision": "address"
+  },
+  "Šetalište Vijeća Europe 1, 52210 Rovinj|HR": {
+    "lat": 45.07587,
+    "lng": 13.63476,
+    "country": "HR",
+    "city": "Rovinj",
+    "precision": "address"
+  },
+  "Marina Dalmacija, Bibinje-Sukošan|HR": {
+    "lat": 44.06142,
+    "lng": 15.29521,
+    "country": "HR",
+    "city": "Općina Bibinje",
+    "precision": "partial"
+  },
+  "Av de las Americas 4916, Montevideo|UY": {
+    "lat": -34.87077,
+    "lng": -56.02939,
+    "country": "UY",
+    "city": "Ciudad de la Costa",
+    "precision": "address"
+  },
+  "Expo Plaza Los Alamos, Cancún|MX": {
+    "lat": 21.15275,
+    "lng": -86.84258,
+    "country": "MX",
+    "city": "Cancún",
+    "precision": "partial"
+  },
+  "Calle Veleros Esq. Botaderos, Ixtapa|MX": {
+    "lat": 16.80762,
+    "lng": -92.89865,
+    "country": "MX",
+    "city": "Ixtapa",
+    "precision": "partial"
+  },
+  "Fraccionamiento Las Playas, Acapulco|MX": {
+    "lat": 16.8361,
+    "lng": -99.91183,
+    "country": "MX",
+    "city": "Acapulco",
+    "precision": "address"
+  },
+  "Antonio Dovalí Jaime 75, CDMX|MX": {
+    "lat": 19.3682,
+    "lng": -99.26065,
+    "country": "MX",
+    "city": "Mexico City",
+    "precision": "address"
+  },
+  "Villa Las Flores, C.P. 48335|MX": {
+    "lat": 22.21308,
+    "lng": -100.97249,
+    "country": "MX",
+    "city": "San Luis Potosí City",
+    "precision": "address"
+  },
+  "Avandaro, Estado de México|MX": {
+    "lat": 19.16366,
+    "lng": -100.12938,
+    "country": "MX",
+    "city": "Avandaro",
+    "precision": "address"
+  },
+  "52 River Esplanade, Docklands VIC 3008|AU": {
+    "lat": -37.82326,
+    "lng": 144.94253,
+    "country": "AU",
+    "city": "Melbourne",
+    "precision": "address"
+  },
+  "51/1 Antonio Sciortino Street, Msida|MT": {
+    "lat": 35.89569,
+    "lng": 14.48918,
+    "country": "MT",
+    "city": "Msida",
+    "precision": "partial"
+  },
+  "Tala Bay Area, Aqaba 77110|JO": {
+    "lat": 29.51007,
+    "lng": 35.10695,
+    "country": "JO",
+    "city": "Aqaba Sub-District",
+    "precision": "partial"
+  },
+  "ZI de Jarry 97122 Baie-Mahault|GP": {
+    "lat": 16.23979,
+    "lng": -61.55981,
+    "country": "FR",
+    "city": "Baie-Mahault",
+    "precision": "address"
+  },
+  "Marigot, Saint-Martin|SX": {
+    "lat": 18.06685,
+    "lng": -63.08489,
+    "country": "FR",
+    "city": "Marigot",
+    "precision": "address"
+  },
+  "Dbayeh Main High Way, Beirut|LB": {
+    "lat": 33.88923,
+    "lng": 35.50256,
+    "country": "LB",
+    "city": "Basta Tahta",
+    "precision": "partial"
+  },
+  "Lagos, Nigeria|NG": {
+    "lat": 6.45506,
+    "lng": 3.39418,
+    "country": "NG",
+    "city": "Lagos",
+    "precision": "address"
+  },
+  "Jeddah, Saudi Arabia|SA": {
+    "lat": 21.55044,
+    "lng": 39.17424,
+    "country": "SA",
+    "city": "Jeddah",
+    "precision": "address"
+  },
+  "Bjölavägen 15, 421 66 Västra Frölunda|SE": {
+    "lat": 57.62402,
+    "lng": 11.90564,
+    "country": "SE",
+    "city": "Gothenburg",
+    "precision": "address"
+  },
+  "Varvsvägen 1, 181 46 Lidingö|SE": {
+    "lat": 59.36999,
+    "lng": 18.16242,
+    "country": "SE",
+    "city": "Stockby",
+    "precision": "address"
+  },
+  "Media City, Dubai, UAE|BH,AE,OM": {
+    "lat": 25.09277,
+    "lng": 55.15247,
+    "country": "AE",
+    "city": "Al Sufouh",
+    "precision": "address"
+  },
+  "Al Rai, Kuwait|KW": {
+    "lat": 29.31116,
+    "lng": 47.95287,
+    "country": "KW",
+    "city": "Rai",
+    "precision": "address"
+  },
+  "Al Sadd, Doha, Qatar|QA": {
+    "lat": 25.27818,
+    "lng": 51.5019,
+    "country": "QA",
+    "city": "Doha",
+    "precision": "address"
+  },
+  "Concord Tower, Dubai, UAE|AE": {
+    "lat": 25.0979,
+    "lng": 55.15617,
+    "country": "AE",
+    "city": "Al Sufouh",
+    "precision": "address"
+  },
+  "301 Shipyard Way Newport Beach, CA|US": {
+    "lat": 33.61322,
+    "lng": -117.92712,
+    "country": "US",
+    "city": "Newport Beach",
+    "precision": "address"
+  },
+  "2385 Shelter Island Drive San Diego, CA|US": {
+    "lat": 32.71882,
+    "lng": -117.22553,
+    "country": "US",
+    "city": "San Diego",
+    "precision": "address"
+  },
+  "300 Harbor Drive Sausalito, CA 94965|US": {
+    "lat": 37.86846,
+    "lng": -122.49839,
+    "country": "US",
+    "city": "Sausalito",
+    "precision": "address"
+  },
+  "901 Fairview Ave N. Seattle, WA 98109|US": {
+    "lat": 47.62758,
+    "lng": -122.33396,
+    "country": "US",
+    "city": "Seattle",
+    "precision": "address"
+  },
+  "Harrison Twp., MI 48045|US": {
+    "lat": 42.58862,
+    "lng": -82.82171,
+    "country": "US",
+    "city": "Harrison Township",
+    "precision": "address"
+  },
+  "11 Harbor Island Drive, MI 49417|US": {
+    "lat": 43.07231,
+    "lng": -86.21796,
+    "country": "US",
+    "city": "Grand Haven",
+    "precision": "address"
+  },
+  "Marblehead, OH 43440|US": {
+    "lat": 41.54033,
+    "lng": -82.73546,
+    "country": "US",
+    "city": "Marblehead",
+    "precision": "address"
+  },
+  "Winthrop Harbor, IL 60096|US": {
+    "lat": 42.47893,
+    "lng": -87.82385,
+    "country": "US",
+    "city": "Winthrop Harbor",
+    "precision": "address"
+  },
+  "1030 Silvernail Road, WI 53072|US": {
+    "lat": 43.04518,
+    "lng": -88.24282,
+    "country": "US",
+    "city": "Village of Pewaukee",
+    "precision": "address"
+  },
+  "705 Quarterdeck Lane, WI 54235|US": {
+    "lat": 44.82134,
+    "lng": -87.37248,
+    "country": "US",
+    "city": "Sturgeon Bay",
+    "precision": "address"
+  },
+  "1 Long Bay Hwy. Providenciales|TC": {
+    "lat": 21.76364,
+    "lng": -72.17531,
+    "country": "TC",
+    "city": "Providenciales",
+    "precision": "address"
+  },
+  "Santa Cruz de Tenerife|ES": {
+    "lat": 28.46718,
+    "lng": -16.25078,
+    "country": "ES",
+    "city": "Santa Cruz de Tenerife",
+    "precision": "address"
+  },
+  "131 Westhaven Drive Westhaven|NZ": {
+    "lat": -36.83591,
+    "lng": 174.74295,
+    "country": "NZ",
+    "city": "Auckland",
+    "precision": "address"
+  },
+  "507 Moorhouse Avenue, Christchurch|NZ": {
+    "lat": -43.53976,
+    "lng": 172.65234,
+    "country": "NZ",
+    "city": "Christchurch",
+    "precision": "address"
+  },
+  "Puławska 145 02-715 Warszawa|PL": {
+    "lat": 52.181,
+    "lng": 21.02345,
+    "country": "PL",
+    "city": "Warsaw",
+    "precision": "address"
+  },
+  "Mickiewicza 13, 19-300, Ełk|PL": {
+    "lat": 53.82459,
+    "lng": 22.34884,
+    "country": "PL",
+    "city": "Elk",
+    "precision": "address"
+  },
+  "ul. Piaskowa 1-3, Wiślinka|PL": {
+    "lat": 54.33061,
+    "lng": 18.8006,
+    "country": "PL",
+    "city": "Wiślinka",
+    "precision": "partial"
+  },
+  "ul. A.Hryniewickiego 10, 81-340 Gdynia|PL": {
+    "lat": 54.52216,
+    "lng": 18.55305,
+    "country": "PL",
+    "city": "Gdynia",
+    "precision": "partial"
+  },
+  "SS 148 Pontina, Km 78.200, Latina|IT": {
+    "lat": 41.39632,
+    "lng": 13.00148,
+    "country": "IT",
+    "city": "Sabaudia",
+    "precision": "address"
+  },
+  "Via per Massafra 82/84, Taranto|IT": {
+    "lat": 40.48115,
+    "lng": 17.22162,
+    "country": "IT",
+    "city": "Taranto",
+    "precision": "address"
+  },
+  "Via del Molo 16, Porto Rotondo|IT": {
+    "lat": 41.02799,
+    "lng": 9.54633,
+    "country": "IT",
+    "city": "Olbia",
+    "precision": "address"
+  },
+  "Via Cala 52, Palermo|IT": {
+    "lat": 38.11914,
+    "lng": 13.36879,
+    "country": "IT",
+    "city": "Palermo",
+    "precision": "address"
+  },
+  "9 Av. J.F. Kennedy, 98000, Monaco|MC": {
+    "lat": 43.7363,
+    "lng": 7.42313,
+    "country": "MC",
+    "city": "Monaco",
+    "precision": "partial"
+  },
+  "Via Gerolamo Borgazzi 8, Monza|IT": {
+    "lat": 45.57407,
+    "lng": 9.2687,
+    "country": "IT",
+    "city": "Monza",
+    "precision": "address"
+  },
+  "Molo Duca degli Abruzzi, Rapallo|IT": {
+    "lat": 44.34921,
+    "lng": 9.23161,
+    "country": "IT",
+    "city": "Rapallo",
+    "precision": "partial"
+  },
+  "via Settecà 289, Vicenza|IT": {
+    "lat": 45.53266,
+    "lng": 11.58882,
+    "country": "IT",
+    "city": "Vicenza",
+    "precision": "address"
+  },
+  "Via Maestri d’Ascia 24, Varazze|IT": {
+    "lat": 44.35168,
+    "lng": 8.5655,
+    "country": "IT",
+    "city": "Varazze",
+    "precision": "address"
+  },
+  "20 Strovolos Avenue, Nicosia|CY": {
+    "lat": 35.17465,
+    "lng": 33.36388,
+    "country": "CY",
+    "city": "Nicosia",
+    "precision": "partial"
+  },
+  "Harbour View Building, Ho Chi Minh City|VN": {
+    "lat": 10.77373,
+    "lng": 106.7166,
+    "country": "VN",
+    "city": "Ho Chi Minh City",
+    "precision": "partial"
+  },
+  "Sun Business Center, Tirane|AL": {
+    "lat": 41.32838,
+    "lng": 19.81798,
+    "country": "AL",
+    "city": "Tirana",
+    "precision": "partial"
+  },
+  "Port Varna|BG": {
+    "lat": 43.19395,
+    "lng": 27.90957,
+    "country": "BG",
+    "city": "Varna",
+    "precision": "address"
+  },
+  "22 Marinou Antypa, Alimos, 17455|GR": {
+    "lat": 37.90498,
+    "lng": 23.73214,
+    "country": "GR",
+    "city": "Municipality of Alimos",
+    "precision": "address"
+  },
+  "Skopje|MK": {
+    "lat": 41.99609,
+    "lng": 21.4317,
+    "country": "MK",
+    "city": "Skopje",
+    "precision": "address"
+  },
+  "Bucharest|RO": {
+    "lat": 44.43614,
+    "lng": 26.10268,
+    "country": "RO",
+    "city": "Bucharest",
+    "precision": "address"
+  },
+  "Hajógyári sziget 606, Budapest|HU": {
+    "lat": 47.54167,
+    "lng": 19.0476,
+    "country": "HU",
+    "city": "Budapest",
+    "precision": "address"
+  },
+  "Bratislava, Slovakia|SK": {
+    "lat": 48.1435,
+    "lng": 17.10829,
+    "country": "SK",
+    "city": "Bratislava",
+    "precision": "address"
+  },
+  "Bandar Puncak Alam, Shah Alam|MY": {
+    "lat": 3.23816,
+    "lng": 101.40931,
+    "country": "MY",
+    "city": "Bandar Puncak Alam",
+    "precision": "address"
+  },
+  "The Boat Works Complex Waterfront Suite 2 Building A 200 Beattie Road Coomera Queensland 4209|AU": {
+    "lat": -27.84034,
+    "lng": 153.30406,
+    "country": "AU",
+    "city": "Coomera",
+    "precision": "partial"
+  },
+  "VANCOUVER SEAWALL AT COAL HARBOUR MARINA 510 Nicola Street #100 Vancouver BC, V6G 3J7|CA": {
+    "lat": 48.52727,
+    "lng": -123.46963,
+    "country": "CA",
+    "city": "Saanich",
+    "precision": "partial"
+  },
+  "Regus Vienna Europaplatz 2/1/2 A1150 Vienna|AT": {
+    "lat": 48.20835,
+    "lng": 16.3725,
+    "country": "AT",
+    "city": "Vienna",
+    "precision": "partial"
+  },
+  "Navis Yachts Zeewindstraat 3 8300 Knokke|BE,LU": {
+    "lat": 51.33385,
+    "lng": 3.2373,
+    "country": "BE",
+    "city": "Knokke-Heist",
+    "precision": "partial"
+  },
+  "MARINA PUNAT Puntica 7 51521 Punat Croatia|HR": {
+    "lat": 45.02228,
+    "lng": 14.62862,
+    "country": "HR",
+    "city": "Punat",
+    "precision": "partial"
+  },
+  "Terre-plein O Port de L’Herbaudière 85330 Noirmoutier-en-l’Île|FR": {
+    "lat": 47.0227,
+    "lng": -2.29756,
+    "country": "FR",
+    "city": "L'Herbaudière",
+    "precision": "partial"
+  },
+  "23 quai Marillac17000 LA ROCHELLE|FR": {
+    "lat": 46.15973,
+    "lng": -1.1516,
+    "country": "FR",
+    "city": "La Rochelle",
+    "precision": "partial"
+  },
+  "Route de la Roche sur Yon 85800 SAINT-GILLES-CROIX-DE-VIE|FR": {
+    "lat": 46.69619,
+    "lng": -1.94174,
+    "country": "FR",
+    "city": "Saint-Gilles-Croix-de-Vie",
+    "precision": "partial"
+  },
+  "Punta Asfodeli, Via Iscia Piumica – 07026 Porto Rotondo (SS)|IT": {
+    "lat": 41.02831,
+    "lng": 9.54771,
+    "country": "IT",
+    "city": "Olbia",
+    "precision": "partial"
+  },
+  "Porto Carolina, Via Ameglia 9 – 19032 Senato di Lerici (SP)|IT": {
+    "lat": 44.07285,
+    "lng": 9.90721,
+    "country": "IT",
+    "city": "Lerici",
+    "precision": "partial"
+  },
+  "Senato – Via Ameglia 9 – 19032 Senato di Lerici (SP)|IT": {
+    "lat": 44.07285,
+    "lng": 9.90721,
+    "country": "IT",
+    "city": "Lerici",
+    "precision": "partial"
+  },
+  "Club Náutico Port Balis – Local n°13 Sant Andreu de Llavaneres 08392 Barcelona|ES": {
+    "lat": 41.57395,
+    "lng": 2.48282,
+    "country": "ES",
+    "city": "Sant Andreu de Llavaneres",
+    "precision": "partial"
+  },
+  "Port Ginesta – Local n°810 Castelldefels 08860 Barcelona|ES": {
+    "lat": 41.2861,
+    "lng": 1.98242,
+    "country": "ES",
+    "city": "Castelldefels",
+    "precision": "partial"
+  },
+  "Varadero Puerto Cabopino. Marbella. 29602|ES": {
+    "lat": 36.48678,
+    "lng": -4.74102,
+    "country": "ES",
+    "city": "Marbella",
+    "precision": "partial"
+  },
+  "Ctra N340 Km 202 29602 Marbella|ES": {
+    "lat": 36.50748,
+    "lng": -4.80472,
+    "country": "ES",
+    "city": "Marbella",
+    "precision": "partial"
+  },
+  "Unit 1 The Saltings Swanwick Marina Bridge Road Swanwick Southampton SO31 1F|GB": {
+    "lat": 55.92258,
+    "lng": -3.13699,
+    "country": "GB",
+    "city": "City of Edinburgh",
+    "precision": "partial"
+  },
+  "Puerto Deportivo Salinas Paseo Vistalegre s/n Torrevieja|ES": {
+    "lat": 37.97573,
+    "lng": -0.68252,
+    "country": "ES",
+    "city": "Torrevieja",
+    "precision": "partial"
+  },
+  "Wahlweg 6 D-97525 Schwebheim|DE": {
+    "lat": 49.48559,
+    "lng": 10.35077,
+    "country": "DE",
+    "city": "Burgbernheim",
+    "precision": "partial"
+  },
+  "ul. Łąkowa 83-011 Wiślinka|PL": {
+    "lat": 54.33956,
+    "lng": 18.80628,
+    "country": "PL",
+    "city": "Wiślinka",
+    "precision": "partial"
+  },
+  "Abu Tig Marina, El Guona Red Sea|EG": {
+    "lat": 24.66018,
+    "lng": 34.13999,
+    "country": "EG",
+    "city": "Red Sea",
+    "precision": "partial"
+  }
+}

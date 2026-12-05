@@ -64,8 +64,11 @@ Kilka wariantów zależnie od miejsca (strona modelu, egzemplarz, marka,
 porównanie, poradnik/alert) i zaangażowania; drugi krok po wysłaniu
 (kraj, termin, budżet, łódź w rozliczeniu, finansowanie); intencja
 (oferta / oglądanie / finansowanie) zamiast jednego formularza pod
-różnymi przyciskami; do leada dołączane oglądane modele. ⏳ projekt do
-akceptacji (wariant zgód — patrz audyt §6 i odpowiedź z 2026-12-05).
+różnymi przyciskami; do leada dołączane oglądane modele.
+Zaakceptowane 2026-12-05 (P17): warianty wg miejsca, krok 2 opcjonalny,
+lista oglądanych widoczna w formularzu z możliwością usunięcia,
+zapisywana **tylko po zgodzie na cookies** (wariant B). Formularz
+zależny od zaangażowania — później, na danych z historii przeglądania.
 
 ### A3. Zgoda i polityka prywatności (K4) — P0
 Tekst zgody: kontakt doradcy Herev + przekazanie danych dealerowi marki;
@@ -73,10 +76,10 @@ szablony polityk (`scripts/text-pages/templates.ts`) zgodne z nowym
 przepływem; kontekst przeglądania opisany w polityce.
 
 ### A4. Sieć dealerów (K2) — P0
-Import docelowych danych od Tomasza (format: `docs/kontrakt-locations.md`
-— do sprawdzenia, czy pasuje do jego danych); usunięcie nazw „Herev X”;
-co pokazujemy na karcie dealera i stronach krajów. ⏳ dane + decyzje
-„tematu dealerów”.
+Import arkusza Tomasza (`scripts/import-locations.ts`, kontrakt
+rozszerzony — P18): prawdziwi dealerzy 4 marek, obsługiwane kraje,
+strona dealera, link u producenta. ⏳ Chris-Craft — dealerzy od Tomasza;
+poprawki adresów z `docs/locations-import-report.md`.
 
 ### A5. Porównywarka na wierzchu (K6) — P1
 Wejście na stronie głównej i stronach marek; decyzja o statycznych
@@ -109,6 +112,9 @@ SHIPYARDS”; plany pokładów z fixture'ów.
 
 ### A12. CMS 9.4 — marki i jachty + pełne gamy (K9)
 `docs/cms-plan.md`; przy migracji dochodzą brakujące modele marek.
+Lista modeli: `docs/client/DRZEWO PRODUKTOWE(1).xlsx` (od Tomasza, poza
+repo) — 60 modeli 4 marek z typem, długością, kabinami, broszurą PDF
+i linkiem do producenta; Chris-Craft do dostarczenia.
 
 ### A13. CMS 9.5 — łodzie dostępne od ręki
 `docs/cms-plan.md` (cena opcjonalna, „sprzedany”).

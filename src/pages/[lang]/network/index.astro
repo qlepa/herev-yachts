@@ -11,19 +11,14 @@ import type { NetworkLocation } from '../../../islands/NetworkDirectory';
 import { getLocalePaths, LOCALES, type Locale } from '../../../lib/i18n';
 import { loadTranslations } from '../../../lib/server/cms/uiStrings';
 import { REGION_KEYS, regionOf } from '../../../lib/regions';
-import rawLocations from '../../../data/locations.json';
+import { countriesOf, locations } from '../../../lib/locations';
+import { dealerCardStrings, siteName } from '../../../lib/network-strings';
 import heroPic from '../../../assets/site/cannes-marina.avif';
 import { staticPathProps } from '../../../lib/staticPaths';
 
 export function getStaticPaths() {
   return getLocalePaths();
 }
-
-type LocationEntry = {
-  id: string; name: string; city: string; country: string;
-  address: string; lat: number; lng: number;
-  brandKeys: string[]; dealerId?: string;
-};
 
 const { lang } = Astro.params as { lang: Locale };
 // Rendered on demand on the CMS deployment, where getStaticPaths does not run.
@@ -45,25 +40,27 @@ const brandEntries = (await getCollection('brands', ({ id }) => id.startsWith(`$
 const brands = brandEntries.map((b) => ({ key: b.data.brandKey, label: b.data.name }));
 
 // Locations enriched at build time: localised country name, region, country-page anchor
-const allLocations: NetworkLocation[] = (rawLocations as LocationEntry[]).map((l) => ({
+const allLocations: NetworkLocation[] = locations.map((l) => ({
   id: l.id,
   name: l.name,
   city: l.city,
   country: l.country,
   countryName: getDisplayName(lang, l.country),
-  address: l.address,
+  servedCountryNames: l.servedCountries?.map((c) => getDisplayName(lang, c)),
   lat: l.lat,
   lng: l.lng,
   brandKeys: l.brandKeys,
+  website: l.website,
+  listedOn: l.manufacturerUrl ? { href: l.manufacturerUrl, site: siteName(l.manufacturerUrl) } : undefined,
   region: regionOf(l.country),
   href: `/${lang}/network/${l.country.toLowerCase()}/#loc-${l.id}`,
 }));
 
 const regions = REGION_KEYS.map((key) => ({ key, label: np.regions[key] }));
 
-// Stats
-const countryCodes = [...new Set(allLocations.map((l) => l.country))];
-const continentsCount = new Set(allLocations.map((l) => l.region).filter((r) => r !== 'other')).size;
+// Stats — a dealer counts in every country it serves
+const countryCodes = [...new Set(locations.flatMap(countriesOf))];
+const continentsCount = new Set(countryCodes.map(regionOf).filter((r) => r !== 'other')).size;
 const heroStats = [
   { value: String(brands.length), label: np.stats.brands, icon: 'brands' },
   { value: String(allLocations.length), label: np.stats.dealers, icon: 'dealers' },
@@ -74,11 +71,12 @@ const heroStats = [
 // Country directory (kept for SEO: every country page linked from here)
 const byCountry = countryCodes
   .map((code) => {
-    const locs = allLocations.filter((l) => l.country === code);
+    const locs = locations.filter((l) => countriesOf(l).includes(code));
+    const local = locs.filter((l) => l.country === code);
     return {
-      displayName: locs[0]!.countryName,
+      displayName: getDisplayName(lang, code),
       count: locs.length,
-      cities: [...new Set(locs.map((l) => l.city))].slice(0, 2).join(' · '),
+      cities: [...new Set(local.map((l) => l.city).filter(Boolean))].slice(0, 2).join(' · '),
       href: `/${lang}/network/${code.toLowerCase()}/`,
     };
   })
@@ -173,6 +171,7 @@ const pageDescription = np.hero.subtext;
           accessToken={import.meta.env.PUBLIC_MAPBOX_TOKEN ?? ''}
           lang={lang}
           t={np.explorer}
+          card={dealerCardStrings[lang]}
         />
       </div>
     </section>

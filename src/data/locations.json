@@ -1,505 +1,5707 @@
 [
   {
-    "id": "warsaw-01",
-    "name": "Herev Warsaw",
-    "city": "Warsaw",
-    "country": "PL",
-    "address": "ul. Wiertnicza 1, 02-952 Warszawa",
-    "lat": 52.1645,
-    "lng": 21.0764,
-    "brandKeys": ["galeon", "saxdor"],
-    "dealerId": "dealer-01"
-  },
-  {
-    "id": "gdynia-01",
-    "name": "Herev Gdynia",
-    "city": "Gdynia",
-    "country": "PL",
-    "address": "ul. Portowa 12, 81-350 Gdynia",
-    "lat": 54.5189,
-    "lng": 18.5305,
-    "brandKeys": ["galeon", "parker", "chris-craft"],
-    "dealerId": "dealer-01"
-  },
-  {
-    "id": "mallorca-01",
-    "name": "Herev Mallorca",
-    "city": "Palma de Mallorca",
-    "country": "ES",
-    "address": "Passeig Marítim 12, 07014 Palma",
-    "lat": 39.5696,
-    "lng": 2.6502,
-    "brandKeys": ["saxdor", "de-antonio"],
-    "dealerId": "dealer-01"
-  },
-  {
-    "id": "gdansk-01",
-    "name": "Herev Gdańsk",
-    "city": "Gdańsk",
-    "country": "PL",
-    "address": "ul. Szafarnia 10, 80-755 Gdańsk",
-    "lat": 54.349,
-    "lng": 18.659,
-    "brandKeys": ["galeon", "saxdor"]
-  },
-  {
-    "id": "szczecin-01",
-    "name": "Herev Szczecin",
-    "city": "Szczecin",
-    "country": "PL",
-    "address": "ul. Przestrzenna 6, 70-800 Szczecin",
-    "lat": 53.428,
-    "lng": 14.553,
-    "brandKeys": ["galeon", "parker"]
-  },
-  {
-    "id": "barcelona-01",
-    "name": "Herev Barcelona",
-    "city": "Barcelona",
-    "country": "ES",
-    "address": "Moll de la Fusta s/n, 08039 Barcelona",
-    "lat": 41.375,
-    "lng": 2.185,
-    "brandKeys": ["saxdor", "de-antonio", "parker"]
-  },
-  {
-    "id": "valencia-01",
-    "name": "Herev Valencia",
-    "city": "Valencia",
-    "country": "ES",
-    "address": "Muelle de la Aduana s/n, 46024 Valencia",
-    "lat": 39.456,
-    "lng": -0.318,
-    "brandKeys": ["saxdor", "galeon"]
-  },
-  {
-    "id": "marbella-01",
-    "name": "Herev Marbella",
-    "city": "Marbella",
-    "country": "ES",
-    "address": "Puerto Banús, Local 12, 29660 Marbella",
-    "lat": 36.487,
-    "lng": -4.956,
-    "brandKeys": ["de-antonio", "chris-craft", "saxdor"]
-  },
-  {
-    "id": "san-sebastian-01",
-    "name": "Herev San Sebastián",
-    "city": "San Sebastián",
-    "country": "ES",
-    "address": "Puerto Pesquero de Pasaia, Local 4, 20110 Pasaia",
-    "lat": 43.324,
-    "lng": -1.985,
-    "brandKeys": ["parker", "galeon"]
-  },
-  {
-    "id": "vigo-01",
-    "name": "Herev Vigo",
-    "city": "Vigo",
-    "country": "ES",
-    "address": "Estación Marítima de Vigo, 36202 Vigo",
-    "lat": 42.237,
-    "lng": -8.724,
-    "brandKeys": ["galeon", "parker"]
-  },
-  {
-    "id": "cannes-01",
-    "name": "Herev Cannes",
-    "city": "Cannes",
-    "country": "FR",
-    "address": "Vieux Port, Quai Saint-Pierre, 06400 Cannes",
-    "lat": 43.546,
-    "lng": 7.012,
-    "brandKeys": ["de-antonio", "saxdor", "chris-craft"]
-  },
-  {
-    "id": "marseille-01",
-    "name": "Herev Marseille",
-    "city": "Marseille",
-    "country": "FR",
-    "address": "Quai du Port, 13002 Marseille",
-    "lat": 43.297,
-    "lng": 5.37,
-    "brandKeys": ["saxdor", "galeon"]
-  },
-  {
-    "id": "la-rochelle-01",
-    "name": "Herev La Rochelle",
-    "city": "La Rochelle",
-    "country": "FR",
-    "address": "Bassin des Chalutiers, 17000 La Rochelle",
-    "lat": 46.159,
-    "lng": -1.15,
-    "brandKeys": ["parker", "saxdor"]
-  },
-  {
-    "id": "bordeaux-01",
-    "name": "Herev Bordeaux",
-    "city": "Bordeaux",
-    "country": "FR",
-    "address": "Quai Louis XVIII, 33000 Bordeaux",
-    "lat": 44.842,
-    "lng": -0.574,
-    "brandKeys": ["galeon", "parker"]
-  },
-  {
-    "id": "nice-01",
-    "name": "Herev Nice",
-    "city": "Nice",
-    "country": "FR",
-    "address": "Port Lympia, Quai Entrecasteaux, 06300 Nice",
-    "lat": 43.697,
-    "lng": 7.285,
-    "brandKeys": ["de-antonio", "saxdor"]
-  },
-  {
-    "id": "genoa-01",
-    "name": "Herev Genoa",
-    "city": "Genoa",
-    "country": "IT",
-    "address": "Calata Molo Vecchio 15, 16128 Genova",
-    "lat": 44.397,
-    "lng": 8.927,
-    "brandKeys": ["galeon", "saxdor", "parker"]
-  },
-  {
-    "id": "venice-01",
-    "name": "Herev Venice",
-    "city": "Venice",
-    "country": "IT",
-    "address": "Via delle Industrie 25, 30175 Venezia",
-    "lat": 45.441,
-    "lng": 12.316,
-    "brandKeys": ["de-antonio", "chris-craft"]
-  },
-  {
-    "id": "naples-01",
-    "name": "Herev Naples",
-    "city": "Naples",
-    "country": "IT",
-    "address": "Via Mergellina 14, 80122 Napoli",
-    "lat": 40.836,
-    "lng": 14.249,
-    "brandKeys": ["saxdor", "de-antonio"]
-  },
-  {
-    "id": "bari-01",
-    "name": "Herev Bari",
-    "city": "Bari",
-    "country": "IT",
-    "address": "Molo San Nicola, 70122 Bari",
-    "lat": 41.127,
-    "lng": 16.882,
-    "brandKeys": ["galeon", "parker"]
-  },
-  {
-    "id": "palermo-01",
-    "name": "Herev Palermo",
-    "city": "Palermo",
-    "country": "IT",
-    "address": "Porto di Palermo, Molo Beverello, 90139 Palermo",
-    "lat": 38.116,
-    "lng": 13.362,
-    "brandKeys": ["saxdor", "galeon"]
-  },
-  {
-    "id": "ostia-01",
-    "name": "Herev Ostia",
-    "city": "Ostia",
-    "country": "IT",
-    "address": "Via della Scafa 98, 00119 Roma Ostia",
-    "lat": 41.731,
-    "lng": 12.278,
-    "brandKeys": ["de-antonio", "saxdor"]
-  },
-  {
-    "id": "split-01",
-    "name": "Herev Split",
-    "city": "Split",
-    "country": "HR",
-    "address": "ACI Marina Split, Uvala Baluni bb, 21000 Split",
-    "lat": 43.508,
-    "lng": 16.44,
-    "brandKeys": ["saxdor", "parker", "galeon"]
-  },
-  {
-    "id": "dubrovnik-01",
-    "name": "Herev Dubrovnik",
-    "city": "Dubrovnik",
-    "country": "HR",
-    "address": "Gruška obala 1, 20000 Dubrovnik",
-    "lat": 42.651,
-    "lng": 18.094,
-    "brandKeys": ["de-antonio", "chris-craft"]
-  },
-  {
-    "id": "zadar-01",
-    "name": "Herev Zadar",
-    "city": "Zadar",
-    "country": "HR",
-    "address": "Obala kneza Domagoja 1, 23000 Zadar",
-    "lat": 44.119,
-    "lng": 15.242,
-    "brandKeys": ["galeon", "saxdor"]
-  },
-  {
-    "id": "rovinj-01",
-    "name": "Herev Rovinj",
-    "city": "Rovinj",
-    "country": "HR",
-    "address": "Obala Alda Rismondo 2, 52210 Rovinj",
-    "lat": 45.08,
-    "lng": 13.638,
-    "brandKeys": ["parker", "saxdor"]
-  },
-  {
-    "id": "piraeus-01",
-    "name": "Herev Piraeus",
-    "city": "Piraeus",
-    "country": "GR",
-    "address": "Akti Miaouli 93, 185 38 Piraeus",
-    "lat": 37.949,
-    "lng": 23.644,
-    "brandKeys": ["galeon", "saxdor", "de-antonio"]
-  },
-  {
-    "id": "thessaloniki-01",
-    "name": "Herev Thessaloniki",
-    "city": "Thessaloniki",
-    "country": "GR",
-    "address": "Leoforos Nikis 5, 546 25 Thessaloniki",
-    "lat": 40.64,
-    "lng": 22.944,
-    "brandKeys": ["galeon", "parker"]
-  },
-  {
-    "id": "rhodes-01",
-    "name": "Herev Rhodes",
-    "city": "Rhodes",
-    "country": "GR",
-    "address": "Mandraki Harbour, 851 00 Rhodes",
-    "lat": 36.435,
-    "lng": 28.218,
-    "brandKeys": ["saxdor", "de-antonio"]
-  },
-  {
-    "id": "corfu-01",
-    "name": "Herev Corfu",
-    "city": "Corfu",
-    "country": "GR",
-    "address": "New Port of Corfu, 491 00 Corfu",
-    "lat": 39.624,
-    "lng": 19.922,
-    "brandKeys": ["parker", "saxdor"]
-  },
-  {
-    "id": "hamburg-01",
-    "name": "Herev Hamburg",
-    "city": "Hamburg",
-    "country": "DE",
-    "address": "Neumühlen 19, 22763 Hamburg",
-    "lat": 53.545,
-    "lng": 9.969,
-    "brandKeys": ["galeon", "parker", "chris-craft"]
-  },
-  {
-    "id": "kiel-01",
-    "name": "Herev Kiel",
-    "city": "Kiel",
-    "country": "DE",
-    "address": "Schiffbrücke 1, 24103 Kiel",
-    "lat": 54.323,
-    "lng": 10.123,
-    "brandKeys": ["galeon", "saxdor"]
-  },
-  {
-    "id": "wannsee-01",
-    "name": "Herev Berlin-Wannsee",
-    "city": "Berlin",
-    "country": "DE",
-    "address": "Wannseebadweg 25, 14129 Berlin",
-    "lat": 52.428,
-    "lng": 13.183,
-    "brandKeys": ["chris-craft", "de-antonio"]
-  },
-  {
-    "id": "amsterdam-01",
-    "name": "Herev Amsterdam",
-    "city": "Amsterdam",
-    "country": "NL",
-    "address": "NDSM-Plein 28, 1033 WB Amsterdam",
-    "lat": 52.37,
-    "lng": 4.914,
-    "brandKeys": ["galeon", "saxdor"]
-  },
-  {
-    "id": "rotterdam-01",
-    "name": "Herev Rotterdam",
-    "city": "Rotterdam",
-    "country": "NL",
-    "address": "Wilhelminakade 909, 3072 AP Rotterdam",
-    "lat": 51.923,
-    "lng": 4.479,
-    "brandKeys": ["parker", "galeon"]
-  },
-  {
-    "id": "scheveningen-01",
-    "name": "Herev Scheveningen",
-    "city": "Scheveningen",
-    "country": "NL",
-    "address": "Dr. Lelykade 10, 2583 CL Den Haag",
-    "lat": 52.1,
-    "lng": 4.265,
-    "brandKeys": ["saxdor", "parker"]
-  },
-  {
-    "id": "southampton-01",
-    "name": "Herev Southampton",
-    "city": "Southampton",
-    "country": "GB",
-    "address": "Ocean Village Marina, SO14 3TL Southampton",
-    "lat": 50.898,
-    "lng": -1.405,
-    "brandKeys": ["galeon", "chris-craft", "saxdor"]
-  },
-  {
-    "id": "brighton-01",
-    "name": "Herev Brighton",
-    "city": "Brighton",
-    "country": "GB",
-    "address": "Brighton Marina, BN2 5UF Brighton",
-    "lat": 50.814,
-    "lng": -0.133,
-    "brandKeys": ["saxdor", "parker"]
-  },
-  {
-    "id": "plymouth-01",
-    "name": "Herev Plymouth",
-    "city": "Plymouth",
-    "country": "GB",
-    "address": "Queen Anne's Battery Marina, PL4 0LP Plymouth",
-    "lat": 50.366,
-    "lng": -4.144,
-    "brandKeys": ["galeon", "parker"]
-  },
-  {
-    "id": "lisbon-01",
-    "name": "Herev Lisbon",
-    "city": "Lisbon",
-    "country": "PT",
-    "address": "Doca de Alcântara Norte, 1350-352 Lisboa",
-    "lat": 38.708,
-    "lng": -9.174,
-    "brandKeys": ["de-antonio", "saxdor", "galeon"]
-  },
-  {
-    "id": "porto-01",
-    "name": "Herev Porto",
-    "city": "Porto",
-    "country": "PT",
-    "address": "Cais de Gaia, Av. Diogo Leite 78, 4400-111 Vila Nova de Gaia",
-    "lat": 41.15,
-    "lng": -8.611,
-    "brandKeys": ["parker", "galeon"]
-  },
-  {
-    "id": "stockholm-01",
-    "name": "Herev Stockholm",
-    "city": "Stockholm",
-    "country": "SE",
-    "address": "Wasahamnen, Frihamnen, 115 56 Stockholm",
-    "lat": 59.329,
-    "lng": 18.069,
-    "brandKeys": ["galeon", "chris-craft"]
-  },
-  {
-    "id": "gothenburg-01",
-    "name": "Herev Gothenburg",
-    "city": "Gothenburg",
-    "country": "SE",
-    "address": "Fiskhamnsgatan 2, 414 58 Göteborg",
-    "lat": 57.709,
-    "lng": 11.975,
-    "brandKeys": ["galeon", "saxdor"]
-  },
-  {
-    "id": "oslo-01",
-    "name": "Herev Oslo",
-    "city": "Oslo",
-    "country": "NO",
-    "address": "Aker Brygge, Stranden 3, 0250 Oslo",
-    "lat": 59.914,
-    "lng": 10.752,
-    "brandKeys": ["parker", "galeon", "chris-craft"]
-  },
-  {
-    "id": "bergen-01",
-    "name": "Herev Bergen",
-    "city": "Bergen",
-    "country": "NO",
-    "address": "Festningskaien 1, 5003 Bergen",
-    "lat": 60.391,
-    "lng": 5.322,
-    "brandKeys": ["parker", "saxdor"]
-  },
-  {
-    "id": "bodrum-01",
-    "name": "Herev Bodrum",
-    "city": "Bodrum",
-    "country": "TR",
-    "address": "Neyzen Tevfik Cad. 228, 48400 Bodrum",
-    "lat": 37.034,
-    "lng": 27.431,
-    "brandKeys": ["de-antonio", "saxdor", "galeon"]
-  },
-  {
-    "id": "antalya-01",
-    "name": "Herev Antalya",
-    "city": "Antalya",
-    "country": "TR",
-    "address": "Setur Antalya Marina, Konyaaltı Cd., 07050 Antalya",
-    "lat": 36.897,
-    "lng": 30.713,
-    "brandKeys": ["saxdor", "de-antonio"]
-  },
-  {
-    "id": "dubai-marina-01",
-    "name": "Herev Dubai Marina",
-    "city": "Dubai",
+    "id": "ocean-world-group-ae",
+    "name": "Ocean World Group",
     "country": "AE",
-    "address": "Dubai Marina Yacht Club, Marina Walk, Dubai",
-    "lat": 25.076,
-    "lng": 55.139,
-    "brandKeys": ["chris-craft", "de-antonio", "saxdor"]
+    "city": "Jumeirah Lakes Towers",
+    "address": "HDS business Center, Cluster M. 908 JLT, Dubai, UAE",
+    "lat": 25.06435,
+    "lng": 55.13849,
+    "brandKeys": [
+      "galeon"
+    ],
+    "servedCountries": [
+      "SC",
+      "BH",
+      "SA",
+      "LB",
+      "OM",
+      "QA"
+    ],
+    "website": "https://oceanworldgroup.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/ocean-world-group-se"
   },
   {
-    "id": "miami-01",
-    "name": "Herev Miami",
-    "city": "Miami",
-    "country": "US",
-    "address": "Miamarina at Bayside, 401 Biscayne Blvd, Miami, FL 33132",
-    "lat": 25.762,
-    "lng": -80.192,
-    "brandKeys": ["chris-craft", "galeon", "saxdor"]
+    "id": "royal-yachting-middle-east-ae",
+    "name": "Royal Yachting Middle East",
+    "country": "AE",
+    "city": "Dubai Emirate",
+    "address": "Suite 814, The Onyx Tower 2, Dubai",
+    "lat": 25.07428,
+    "lng": 55.18856,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.royalyachting.ae/"
   },
   {
-    "id": "fort-lauderdale-01",
-    "name": "Herev Fort Lauderdale",
-    "city": "Fort Lauderdale",
-    "country": "US",
-    "address": "Bahia Mar Marina, 801 Seabreeze Blvd, Fort Lauderdale, FL 33316",
-    "lat": 26.122,
-    "lng": -80.137,
-    "brandKeys": ["chris-craft", "de-antonio"]
+    "id": "seas-and-deserts-group-ae",
+    "name": "Seas & Deserts Group",
+    "country": "AE",
+    "city": "Al Sufouh",
+    "address": "Concord Tower, Dubai, UAE",
+    "lat": 25.0979,
+    "lng": 55.15617,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://seandeserts.com/"
   },
   {
-    "id": "sydney-01",
-    "name": "Herev Sydney",
-    "city": "Sydney",
+    "id": "seas-and-deserts-group-ae-2",
+    "name": "Seas & Deserts Group",
+    "country": "AE",
+    "city": "Al Sufouh",
+    "address": "Media City, Dubai, UAE",
+    "lat": 25.09277,
+    "lng": 55.15247,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "servedCountries": [
+      "BH",
+      "OM"
+    ],
+    "website": "https://seandeserts.com/"
+  },
+  {
+    "id": "thrace-labea-albania-al",
+    "name": "Thrace Labea Albania",
+    "country": "AL",
+    "city": "Tirana",
+    "address": "Sun Business Center, Tirane",
+    "lat": 41.32838,
+    "lng": 19.81798,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://thracelabea.com/"
+  },
+  {
+    "id": "aventura-boats-at",
+    "name": "Aventura Boats",
+    "country": "AT",
+    "city": "Ansfelden",
+    "address": "Vordermayrbergstraße 33 A4030 LINZ",
+    "lat": 48.21087,
+    "lng": 14.29396,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.aventuraboats.sk/en/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/aventura-boats-austria"
+  },
+  {
+    "id": "aventura-boats-at-2",
+    "name": "Aventura Boats",
+    "country": "AT",
+    "city": "Fußach",
+    "address": "Rohr 1 6973 Fußach Austria",
+    "lat": 47.49741,
+    "lng": 9.63068,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.aventuraboats.sk/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/aventura-boats-bodensee"
+  },
+  {
+    "id": "aventura-point-sro-at",
+    "name": "Aventura Point s.r.o.",
+    "country": "AT",
+    "city": "Vienna",
+    "address": "Regus Vienna Europaplatz 2/1/2 A1150 Vienna",
+    "lat": 48.20835,
+    "lng": 16.3725,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://aventuraboats.eu/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/aventura-point-s-r-o---austria"
+  },
+  {
+    "id": "m-and-d-boote-at",
+    "name": "M&D Boote",
+    "country": "AT",
+    "city": "Jois",
+    "address": "Gartengasse 38, 7093, Jois",
+    "lat": 47.95723,
+    "lng": 16.79452,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.md-boote.eu/"
+  },
+  {
+    "id": "newera-yachting-austria-at",
+    "name": "NEWERA Yachting Austria",
+    "country": "AT",
+    "city": "Vienna",
+    "address": "Vienna, Austria",
+    "lat": 48.20835,
+    "lng": 16.3725,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://newera-yachting.com/"
+  },
+  {
+    "id": "alexander-marine-au",
+    "name": "Alexander Marine",
     "country": "AU",
-    "address": "Jones Bay Wharf, 26-32 Pirrama Rd, Pyrmont NSW 2009",
-    "lat": -33.869,
-    "lng": 151.209,
-    "brandKeys": ["galeon", "saxdor"]
+    "city": "Coomera",
+    "address": "The Boat Works Complex Waterfront Suite 2 Building A 200 Beattie Road Coomera Queensland 4209",
+    "lat": -27.84034,
+    "lng": 153.30406,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.alexandermarineaust.com.au/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/alexander-marine-australia-pty-ltd---australia"
+  },
+  {
+    "id": "alexander-marine-au-2",
+    "name": "Alexander Marine",
+    "country": "AU",
+    "city": "Sydney",
+    "address": "Sydney Superyacht Marina Suite A, 2 Maritime Court Rozelle NSW 2039 Australia",
+    "lat": -33.86928,
+    "lng": 151.17978,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.alexandermarineaust.com.au/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/alexander-marine-australia-nz"
+  },
+  {
+    "id": "dch-marine-gold-coast-au",
+    "name": "DCH MARINE GOLD COAST",
+    "country": "AU",
+    "city": "Hope Island",
+    "address": "39a The Promenade, Sanctuary Cove, QLD 4212",
+    "lat": -27.85231,
+    "lng": 153.36283,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "dch-marine-perth-au",
+    "name": "DCH MARINE PERTH",
+    "country": "AU",
+    "city": "Perth",
+    "address": "Perth WA, Australia",
+    "lat": -31.95065,
+    "lng": 115.79788,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "dch-marine-sydney-au",
+    "name": "DCH MARINE SYDNEY",
+    "country": "AU",
+    "city": "Sydney",
+    "address": "2 Maritime Court, Rozelle NSW 2039",
+    "lat": -33.86928,
+    "lng": 151.17978,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "nautilus-australia-au",
+    "name": "Nautilus Australia",
+    "country": "AU",
+    "city": "Sydney",
+    "address": "175-179 Parramatta Rd, Haberfield",
+    "lat": -33.87422,
+    "lng": 151.12769,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.nautilusaustralia.com.au/"
+  },
+  {
+    "id": "premier-yachting-melbourne-au",
+    "name": "PREMIER YACHTING MELBOURNE",
+    "country": "AU",
+    "city": "Melbourne",
+    "address": "52 River Esplanade, Docklands VIC 3008",
+    "lat": -37.82326,
+    "lng": 144.94253,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://premieryachting.com.au/"
+  },
+  {
+    "id": "sd-nautical-au",
+    "name": "SD Nautical",
+    "country": "AU",
+    "city": "Perth",
+    "address": "PO Box 8324, Angelo St, South Perth WA 6151",
+    "lat": -31.98095,
+    "lng": 115.86398,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.sdnautical.com.au/"
+  },
+  {
+    "id": "belgian-boat-service-be",
+    "name": "Belgian Boat Service",
+    "country": "BE",
+    "city": "Nieuwpoort",
+    "address": "WATERSPORTLAAN 12, NIEUWPOORT",
+    "lat": 51.13802,
+    "lng": 2.74853,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.belgianboatservice.com/"
+  },
+  {
+    "id": "belgian-boat-service-be-2",
+    "name": "Belgian Boat Service",
+    "country": "BE",
+    "city": "Nieuwpoort",
+    "address": "Watersportlaan 8620 Nieuwpoort",
+    "lat": 51.13601,
+    "lng": 2.74941,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://belgianboatservice.be/"
+  },
+  {
+    "id": "nautisport-be",
+    "name": "Nautisport",
+    "country": "BE",
+    "city": "Genappe",
+    "address": "Genappe, Belgium",
+    "lat": 50.61087,
+    "lng": 4.45107,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.nautisport.be/"
+  },
+  {
+    "id": "navis-yachts-be",
+    "name": "NAVIS YACHTS",
+    "country": "BE",
+    "city": "Knokke-Heist",
+    "address": "Navis Yachts Zeewindstraat 3 8300 Knokke",
+    "lat": 51.33385,
+    "lng": 3.2373,
+    "brandKeys": [
+      "galeon"
+    ],
+    "servedCountries": [
+      "LU"
+    ],
+    "website": "https://navis-yachting.nl/en/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/rcmarine"
+  },
+  {
+    "id": "bg-yachting-bg",
+    "name": "BG Yachting",
+    "country": "BG",
+    "city": "Nesebar",
+    "address": "6 Monsignor Angelo Ronkali Str, Nessebar",
+    "lat": 42.66079,
+    "lng": 27.71675,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.bgyachting.com/"
+  },
+  {
+    "id": "lighthouse-golf-and-spa-resort-bg",
+    "name": "Lighthouse Golf & Spa Resort",
+    "country": "BG",
+    "city": "Balchik",
+    "address": "Balchik, Bulgaria",
+    "lat": 43.40494,
+    "lng": 28.16811,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.lighthousegolfresort.com/"
+  },
+  {
+    "id": "thrace-labea-bulgaria-bg",
+    "name": "Thrace Labea Bulgaria",
+    "country": "BG",
+    "city": "Varna",
+    "address": "Port Varna",
+    "lat": 43.19395,
+    "lng": 27.90957,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://thracelabea.com/"
+  },
+  {
+    "id": "de-antonio-yachts-bahrain-bh",
+    "name": "De Antonio Yachts Bahrain",
+    "country": "BH",
+    "address": "Kingdom of Bahrain",
+    "lat": 26.15512,
+    "lng": 50.53446,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.deantonioyachts.com/"
+  },
+  {
+    "id": "holland-sport-bonaire-bq",
+    "name": "Holland Sport Bonaire",
+    "country": "BQ",
+    "city": "Kralendijk",
+    "address": "Kaya Rotterdam 22, Kralendijk",
+    "lat": 12.17838,
+    "lng": -68.29208,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://hollandsport.nl/"
+  },
+  {
+    "id": "yi-yachts-international-br",
+    "name": "Y.I - Yachts International",
+    "country": "BR",
+    "city": "Angra dos Reis",
+    "address": "Av. Winston Maruca, s/n, Lote 30 A/B, Angra dos Reis - RJ",
+    "lat": -22.99784,
+    "lng": -44.3121,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://yb-nauticgroup.com/"
+  },
+  {
+    "id": "cabano-marine-ca",
+    "name": "Cabano Marine",
+    "country": "CA",
+    "city": "Montreal",
+    "address": "1125 Bd Champlain, Québec, QC G1K 0A2",
+    "lat": 45.42412,
+    "lng": -73.61637,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://cabanomarine.com/"
+  },
+  {
+    "id": "central-marine-ca",
+    "name": "Central Marine",
+    "country": "CA",
+    "city": "Midland",
+    "address": "171 Midland Ave, Midland, Ontario, L4R 4K6",
+    "lat": 44.75298,
+    "lng": -79.88611,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.centralmarine.ca/"
+  },
+  {
+    "id": "dt-power-sports-and-marine-ca",
+    "name": "DT Power Sports and Marine",
+    "country": "CA",
+    "city": "Uxbridge",
+    "address": "8160 Lakeridge Rd. Uxbridge, ON L9P 1R3",
+    "lat": 44.14272,
+    "lng": -79.10619,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dtpowersports.com/"
+  },
+  {
+    "id": "freedom-marine-canada-ca",
+    "name": "Freedom Marine Canada",
+    "country": "CA",
+    "city": "Saanich",
+    "address": "VANCOUVER SEAWALL AT COAL HARBOUR MARINA 510 Nicola Street #100 Vancouver BC, V6G 3J7",
+    "lat": 48.52727,
+    "lng": -123.46963,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://boatingfreedom.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/freedom-marine-sidney"
+  },
+  {
+    "id": "freedom-marine-sidney-ca",
+    "name": "Freedom Marine Sidney",
+    "country": "CA",
+    "city": "Sidney",
+    "address": "SIDNEY AT PORT SIDNEY MARINA 9835 Seaport Pl, Unit 1D Sidney BC, V8L 4X3",
+    "lat": 48.65058,
+    "lng": -123.39832,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://boatingfreedom.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/freedom-marine-canada"
+  },
+  {
+    "id": "iron-wind-marine-ca",
+    "name": "Iron Wind Marine",
+    "country": "CA",
+    "city": "Bayside",
+    "address": "4566 Prospect Road, Bayside Nova Scotia Canada",
+    "lat": 44.52698,
+    "lng": -63.80776,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.ironwind.ca/"
+  },
+  {
+    "id": "marine-360-ca",
+    "name": "Marine 360",
+    "country": "CA",
+    "city": "Saint-Paul-de-l'Île-aux-Noix",
+    "address": "50, 62ième avenue Île-aux-Noix, J0J 1G0",
+    "lat": 45.13153,
+    "lng": -73.27338,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://marine360.ca/fr/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marine-360-v9ez6"
+  },
+  {
+    "id": "pomerleau-les-bateaux-ca",
+    "name": "Pomerleau Les Bateaux",
+    "country": "CA",
+    "city": "Sainte-Catherine-de-la-Jacques-Cartier",
+    "address": "4191 fossambault, S. Catherine de la Jacques Cartier",
+    "lat": 46.84065,
+    "lng": -71.61062,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.pomerleaulesbateaux.com/"
+  },
+  {
+    "id": "sherwood-marine-centre-ca",
+    "name": "Sherwood Marine Centre",
+    "country": "CA",
+    "city": "Central Saanich",
+    "address": "6771 Oldfield Road, Saanichton, BC",
+    "lat": 48.59379,
+    "lng": -123.3827,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.sherwoodmarine.com/"
+  },
+  {
+    "id": "genevaboats-ch",
+    "name": "GenevaBoats",
+    "country": "CH",
+    "city": "Geneva",
+    "address": "27 quai du Mont-Blanc, 1201 Geneva",
+    "lat": 46.21106,
+    "lng": 6.15212,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://genevaboats.com/"
+  },
+  {
+    "id": "genevaboats-ch-2",
+    "name": "GenevaBoats",
+    "country": "CH",
+    "city": "Lucerne",
+    "address": "9 Morgartenstrasse, 6003 Luzern",
+    "lat": 47.04882,
+    "lng": 8.30858,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://genevaboats.com/"
+  },
+  {
+    "id": "herzog-marinecenter-ag-ch",
+    "name": "Herzog Marinecenter AG",
+    "country": "CH",
+    "city": "Alpnach",
+    "address": "CH-6053 Alpnachstad",
+    "lat": 46.95506,
+    "lng": 8.27777,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://herzog.ch/"
+  },
+  {
+    "id": "hochmuth-bootsbau-ag-ch",
+    "name": "Hochmuth Bootsbau AG",
+    "country": "CH",
+    "city": "Stansstad",
+    "address": "Kanalstrasse 15, Stansstad",
+    "lat": 46.97051,
+    "lng": 8.34293,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.hochmuth.ch/"
+  },
+  {
+    "id": "swiss-yachting-ch",
+    "name": "Swiss Yachting",
+    "country": "CH",
+    "city": "Meinier",
+    "address": "Chemin des Graviers 5, 1244 Meinier",
+    "lat": 46.24672,
+    "lng": 6.23336,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.swiss-yachting.ch/"
+  },
+  {
+    "id": "asia-marine-yacht-services-cn",
+    "name": "ASIA MARINE YACHT SERVICES",
+    "country": "CN",
+    "address": "UNIT 8, G/F, ABERDEEN MARINA TOWER 8 SHUM WAN ROAD ABERDEEN, HONG KONG",
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://asiamarine.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/asia-marine-yacht-services-ltd-china"
+  },
+  {
+    "id": "dch-boats-co-ltd-cn",
+    "name": "DCH Boats Co Ltd",
+    "country": "CN",
+    "city": "Bao'an District",
+    "address": "34 Xi Xiang Da Dao, Bao An Qu, Shen Zhen",
+    "lat": 22.58627,
+    "lng": 113.87053,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "https://www.dchmcl.com/"
+  },
+  {
+    "id": "dch-marine-sanya-cn",
+    "name": "DCH MARINE Sanya",
+    "country": "CN",
+    "city": "Sanya City",
+    "address": "International Yacht Center, San Ya, Hai Nan",
+    "lat": 18.25347,
+    "lng": 109.50344,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "dch-marine-shanghai-cn",
+    "name": "DCH MARINE SHANGHAI",
+    "country": "CN",
+    "city": "Shanghai",
+    "address": "SHANGHAI, China",
+    "lat": 31.23127,
+    "lng": 121.47002,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "dch-marine-shenzhen-cn",
+    "name": "DCH MARINE Shenzhen",
+    "country": "CN",
+    "city": "Shenxian County",
+    "address": "No.5059 Ting Hai Da Dao, Shen Zhen",
+    "lat": 36.23788,
+    "lng": 115.66674,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "sun-azure-ltd-cn",
+    "name": "Sun Azure Ltd",
+    "country": "CN",
+    "city": "Hong Kong",
+    "address": "22/f Jonsim place, 228 Queen’s Road East, Wanchai",
+    "lat": 22.27742,
+    "lng": 114.1681,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "servedCountries": [
+      "HK"
+    ],
+    "website": "https://www.deantonioyachts.com/"
+  },
+  {
+    "id": "elite-yachts-co",
+    "name": "Elite Yachts",
+    "country": "CO",
+    "city": "Cartagena",
+    "address": "Marina Portobello, Cartagena",
+    "lat": 10.42656,
+    "lng": -75.54417,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://eliteyachts.co/"
+  },
+  {
+    "id": "top-yachts-co",
+    "name": "Top Yachts",
+    "country": "CO",
+    "city": "Cartagena",
+    "address": "Carrera 20 No. 24-58 Edificio UBI, Cartagena",
+    "lat": 10.42656,
+    "lng": -75.54417,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.toppremiumyachts.com/"
+  },
+  {
+    "id": "apex-marine-cr",
+    "name": "Apex Marine",
+    "country": "CR",
+    "city": "Quepos",
+    "address": "Marina Pez Vela, Quepos",
+    "lat": 9.42642,
+    "lng": -84.16872,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.apexmarinecr.com/"
+  },
+  {
+    "id": "holland-sport-curacao-cw",
+    "name": "Holland Sport Curaçao",
+    "country": "CW",
+    "address": "62 Schout Bij Nacht Doormanweg, Willemstad",
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://hollandsport.nl/"
+  },
+  {
+    "id": "importica-ltd-cy",
+    "name": "IMPORTICA LTD",
+    "country": "CY",
+    "city": "Ayia Napa",
+    "address": "Ayia Napa Marina East Tower, Office 6, 52 Ayia Thekla Street Ayia Napa, 5330",
+    "lat": 34.98882,
+    "lng": 33.99318,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://cy-boats.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/importica-ltd-ayia-napa-marina"
+  },
+  {
+    "id": "importica-ltd-cy-2",
+    "name": "IMPORTICA LTD",
+    "country": "CY",
+    "city": "Latsia",
+    "address": "Nicosia: Iras 2B, Latsia Industrial Area, 2234, Nicosia,",
+    "lat": 35.08766,
+    "lng": 33.38163,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://cy-boats.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/importica-ltd-nicosia"
+  },
+  {
+    "id": "importica-ltd-cy-3",
+    "name": "IMPORTICA LTD",
+    "country": "CY",
+    "city": "Limassol",
+    "address": "Building D2, Limassol Marina St-Shop 7, Limassol 3601",
+    "lat": 34.68529,
+    "lng": 33.03327,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://cy-boats.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/diamantides-yachting"
+  },
+  {
+    "id": "k-marine-cy",
+    "name": "K Marine",
+    "country": "CY",
+    "city": "Nicosia",
+    "address": "Andrea Araouzou, 38, Nicosia",
+    "lat": 35.16045,
+    "lng": 33.36434,
+    "brandKeys": [
+      "parker"
+    ]
+  },
+  {
+    "id": "swissclub-marine-cy",
+    "name": "SwissClub Marine",
+    "country": "CY",
+    "city": "Nicosia",
+    "address": "20 Strovolos Avenue, Nicosia",
+    "lat": 35.17465,
+    "lng": 33.36388,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://swissclub.com.cy/"
+  },
+  {
+    "id": "aventura-boats-cz",
+    "name": "Aventura Boats",
+    "country": "CZ",
+    "city": "Prague",
+    "address": "Bohdalecká 1576/23C, 101 00, Praha",
+    "lat": 50.06001,
+    "lng": 14.46944,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.aventuraboats.sk/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/aventura-point-s-r-o---czech-republic"
+  },
+  {
+    "id": "wavy-boats-sro-cz",
+    "name": "Wavy Boats S.r.o",
+    "country": "CZ",
+    "city": "Milevsko",
+    "address": "Týnice 3, Milevsko",
+    "lat": 49.4503,
+    "lng": 14.35952,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.wboats.cz/"
+  },
+  {
+    "id": "argo-yachting-de",
+    "name": "Argo Yachting",
+    "country": "DE",
+    "city": "Neustadt in Holstein",
+    "address": "Büro Ostsee, Ancora Marina, An der Wiek 7 – 15, 23730 Neustadt in Holstein, Germany",
+    "lat": 54.0917,
+    "lng": 10.80528,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-northern-germany-de",
+    "name": "Argo Yachting Northern Germany",
+    "country": "DE",
+    "city": "Neustadt in Holstein",
+    "address": "An der Wiek 7-15, 23730, Neustadt in Holstein",
+    "lat": 54.0917,
+    "lng": 10.80528,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "auto-boote-segel-germany-de",
+    "name": "Auto - Boote - Segel Germany",
+    "country": "DE",
+    "city": "Werder (Havel)",
+    "address": "Yachthafen Ringel, An d. Havel 38, 14542 Werder (Havel), Germany",
+    "lat": 52.38325,
+    "lng": 12.88465,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.galeon-yacht.de/"
+  },
+  {
+    "id": "baotic-yachting-de",
+    "name": "Baotic Yachting",
+    "country": "DE",
+    "city": "Offenbach am Main",
+    "address": "Andréstrasse 2, 63067 Offenbach am Main",
+    "lat": 50.11118,
+    "lng": 8.75225,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "servedCountries": [
+      "AT"
+    ],
+    "website": "https://www.baotic-yachting.de/"
+  },
+  {
+    "id": "baotic-yachting-gmbh-de",
+    "name": "Baotic Yachting GmbH",
+    "country": "DE",
+    "city": "Offenbach am Main",
+    "address": "Andréstraße 2, 63067 Offenbach am Main",
+    "lat": 50.11118,
+    "lng": 8.75225,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.baotic-yachting.de/"
+  },
+  {
+    "id": "bootcenter-konstanz-gmbh-de",
+    "name": "Bootcenter Konstanz GmbH",
+    "country": "DE",
+    "city": "Constance",
+    "address": "Reichenaustr. 45 78467 Konstanz",
+    "lat": 47.67234,
+    "lng": 9.16072,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://bootcenter.com/"
+  },
+  {
+    "id": "boote-pfister-de",
+    "name": "Boote Pfister",
+    "country": "DE",
+    "city": "Burgbernheim",
+    "address": "Wahlweg 6 D-97525 Schwebheim",
+    "lat": 49.48559,
+    "lng": 10.35077,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://bootepfister.de/"
+  },
+  {
+    "id": "booteberkowitz-de",
+    "name": "BooteBerkowitz",
+    "country": "DE",
+    "city": "Kösterbeck",
+    "address": "Rebhuhnweg 1, Roggentin",
+    "lat": 54.07438,
+    "lng": 12.20966,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.booteberkowitz.de/"
+  },
+  {
+    "id": "bootscenter-kiel-gmbh-de",
+    "name": "Bootscenter Kiel Gmbh",
+    "country": "DE",
+    "city": "Kiel",
+    "address": "Haßberg 6, Kiel",
+    "lat": 54.29961,
+    "lng": 10.09457,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.bootscenter-kiel.de/"
+  },
+  {
+    "id": "bootsservice-windrose-de",
+    "name": "Bootsservice-Windrose",
+    "country": "DE",
+    "city": "Pfaffenrot",
+    "address": "Im Gewerbegebiet 9, Marxzell-Pfaffenrot",
+    "lat": 48.85382,
+    "lng": 8.47929,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.boot-ka.de/"
+  },
+  {
+    "id": "hl-schiffstechnik-gmbh-de",
+    "name": "HL Schiffstechnik GmbH",
+    "country": "DE",
+    "city": "Kressbronn am Bodensee",
+    "address": "Im Wassersportzentrum 5 Schnaidt 41, 88079 Kressbronn am Bodensee, Niemcy",
+    "lat": 47.60384,
+    "lng": 9.60226,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://hl-schiffstechnik.de/"
+  },
+  {
+    "id": "hw-bootscenter-gmbh-de",
+    "name": "HW Bootscenter GmbH",
+    "country": "DE",
+    "city": "Weyhe",
+    "address": "Mittelwendung 39, Weyhe-Dreye",
+    "lat": 53.01828,
+    "lng": 8.87253,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.hw-bootscenter.de/"
+  },
+  {
+    "id": "premium-boot-de-gmbh-de",
+    "name": "Premium Boot De GmbH",
+    "country": "DE",
+    "city": "Berlin",
+    "address": "Bootswerk Berlin, Adlergestell 351, 12489 Berlin",
+    "lat": 52.42789,
+    "lng": 13.55571,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.galeon.yachts/dealers/premium-boot-de-gmbh"
+  },
+  {
+    "id": "yacht-and-technik-gmbh-de",
+    "name": "Yacht & Technik GmbH",
+    "country": "DE",
+    "city": "Seeon-Seebruck",
+    "address": "Pullacher Str. 10, Seeon-Seebruck",
+    "lat": 47.93981,
+    "lng": 12.4796,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.yacht-technik.com/"
+  },
+  {
+    "id": "bluebay-marine-dk",
+    "name": "BLUEBAY MARINE",
+    "country": "DK",
+    "city": "Silkeborg",
+    "address": "Kejlstrupvej 241 8600 Silkeborg",
+    "lat": 56.19788,
+    "lng": 9.55781,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.bluebay-marine.dk/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/bluebay-marine-a-s"
+  },
+  {
+    "id": "boathouse-sletten-dk",
+    "name": "BOATHOUSE SLETTEN",
+    "country": "DK",
+    "city": "Fredensborg",
+    "address": "Sletten Havn 3, 3050 Humlebaek",
+    "lat": 55.95382,
+    "lng": 12.53519,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://boathouse-sletten.dk/"
+  },
+  {
+    "id": "siim-bad-and-motor-dk",
+    "name": "Siim Båd & Motor",
+    "country": "DK",
+    "city": "Silkeborg",
+    "address": "Silkeborg, Denmark",
+    "lat": 56.16945,
+    "lng": 9.54951,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.siim.dk/"
+  },
+  {
+    "id": "erh-marine-corp-do",
+    "name": "ERH MARINE, CORP.",
+    "country": "DO",
+    "city": "La Romana",
+    "address": "Marina de Casa de Campo, La Romana",
+    "lat": 18.42273,
+    "lng": -68.96635,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://erhmarine.com/"
+  },
+  {
+    "id": "ibi-nautica-do",
+    "name": "IBI Nautica",
+    "country": "DO",
+    "city": "La Romana",
+    "address": "Paseo del Mar 1, Marina de Casa de Campo, La Romana",
+    "lat": 18.42273,
+    "lng": -68.96635,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://ibinautica.net/"
+  },
+  {
+    "id": "alter-marine-ee",
+    "name": "Alter Marine",
+    "country": "EE",
+    "city": "Maardu",
+    "address": "Ämma tee 70, 74206 Iru küla",
+    "lat": 59.45108,
+    "lng": 24.91456,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://altermarine.ee/"
+  },
+  {
+    "id": "barel-grupp-ou-ee",
+    "name": "Barel Grupp OU",
+    "country": "EE",
+    "city": "Viimsi vald",
+    "address": "Reinus tee 6, Viimsi, Puunsi",
+    "lat": 59.54861,
+    "lng": 24.80108,
+    "brandKeys": [
+      "parker"
+    ]
+  },
+  {
+    "id": "coastal-marine-eg",
+    "name": "Coastal Marine",
+    "country": "EG",
+    "city": "Red Sea",
+    "address": "Abu Tig Marina, El Guona Red Sea",
+    "lat": 24.66018,
+    "lng": 34.13999,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://coastalmarineegypt.com/"
+  },
+  {
+    "id": "sea-and-sky-marine-eg",
+    "name": "Sea & Sky Marine",
+    "country": "EG",
+    "city": "Hurghada",
+    "address": "Hurghada, Red Sea",
+    "lat": 27.22256,
+    "lng": 33.83071,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.seaandskymarine.com/"
+  },
+  {
+    "id": "zenith-marine-eg",
+    "name": "Zenith Marine",
+    "country": "EG",
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.zenithmarine.net/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/zenith-marine-egypt"
+  },
+  {
+    "id": "argo-yachting-es",
+    "name": "Argo Yachting",
+    "country": "ES",
+    "address": "Torre de Capitanía s/n, Edificio C5 Locales 103-104, 07181 – Portals Nous (Calvià) Mallorca, Spain",
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-es-2",
+    "name": "Argo Yachting",
+    "country": "ES",
+    "city": "Ibiza",
+    "address": "Local 114, Marina Botafoc, 07800, Ibiza, Spain",
+    "lat": 38.9114,
+    "lng": 1.44956,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-es-3",
+    "name": "Argo Yachting",
+    "country": "ES",
+    "city": "Maó",
+    "address": "Moll de Llevant 215, Mahon, 07701",
+    "lat": 39.89048,
+    "lng": 4.27507,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-es-4",
+    "name": "Argo Yachting",
+    "country": "ES",
+    "city": "Palma",
+    "address": "Port Petit 320, ES – 07660, Cala D’Or, Mallorca, Spain",
+    "lat": 39.57131,
+    "lng": 2.62609,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-alicante-es",
+    "name": "Argo Yachting Alicante",
+    "country": "ES",
+    "city": "Torrevieja",
+    "address": "Puerto Deportivo Salinas Paseo Vistalegre s/n Torrevieja",
+    "lat": 37.97573,
+    "lng": -0.68252,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-ibiza-es",
+    "name": "Argo Yachting Ibiza",
+    "country": "ES",
+    "city": "Ibiza",
+    "address": "Local 114 Marina Botafoc 07800, Ibiza",
+    "lat": 38.97439,
+    "lng": 1.41975,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-mallorca-es",
+    "name": "Argo Yachting Mallorca",
+    "country": "ES",
+    "city": "Cala d'Or",
+    "address": "Port Petit 320 ES 07660 Cala D’or",
+    "lat": 39.3733,
+    "lng": 3.22419,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-mallorca-es-2",
+    "name": "Argo Yachting Mallorca",
+    "country": "ES",
+    "city": "Calvià",
+    "address": "Edificio C5 Locales 103-104, 07181 Portals Nous",
+    "lat": 39.53503,
+    "lng": 2.5705,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-marbella-es",
+    "name": "Argo Yachting Marbella",
+    "country": "ES",
+    "city": "Marbella",
+    "address": "Calle de Ribera P5, Puerto Jose Banus Marbella",
+    "lat": 36.48896,
+    "lng": -4.9528,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-menorca-es",
+    "name": "Argo Yachting Menorca",
+    "country": "ES",
+    "city": "Maó",
+    "address": "Moll de Llevant, 215, B, 07701 Mahón",
+    "lat": 39.88383,
+    "lng": 4.27066,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "cristal-yachts-mallorca-es",
+    "name": "Cristal Yachts (Mallorca)",
+    "country": "ES",
+    "city": "Palma",
+    "address": "Port Calanova Av. Juan Miró 327, Palma",
+    "lat": 39.56958,
+    "lng": 2.65007,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://cristalyachts.com/"
+  },
+  {
+    "id": "domingo-alonso-gran-canaria-es",
+    "name": "Domingo Alonso (Gran Canaria)",
+    "country": "ES",
+    "city": "Canary Islands",
+    "address": "Pasito Blanco, Gran Canaria",
+    "lat": 27.958,
+    "lng": -15.60623,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://domingoalonsopowersports.com/"
+  },
+  {
+    "id": "donmarino-boats-es",
+    "name": "Donmarino Boats",
+    "country": "ES",
+    "city": "Estepona",
+    "address": "Lugar Urbanización Puerto Deportivo, 0 S/N, 29680 Estepona, Málaga, Hiszpania",
+    "lat": 36.44303,
+    "lng": -5.09897,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://donmarinoboats.es/"
+  },
+  {
+    "id": "draco-servicios-nauticos-barcelona-es",
+    "name": "Draco Servicios Náuticos (Barcelona)",
+    "country": "ES",
+    "city": "Barcelona",
+    "address": "Calle Dr. Fleming 6, 08017 Barcelona",
+    "lat": 41.40408,
+    "lng": 2.11741,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://dracosn.com/"
+  },
+  {
+    "id": "higueron-yachts-andalucia-es",
+    "name": "Higuerón Yachts (Andalucía)",
+    "country": "ES",
+    "city": "Fuengirola",
+    "address": "Av. Del Higuerón 48, 29640 Fuengirola",
+    "lat": 36.57978,
+    "lng": -4.59532,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://higueronyachts.com/"
+  },
+  {
+    "id": "marenostrum-yachts-es",
+    "name": "Marenostrum Yachts",
+    "country": "ES",
+    "city": "Castelldefels",
+    "address": "Port Ginesta – Local n°810 Castelldefels 08860 Barcelona",
+    "lat": 41.2861,
+    "lng": 1.98242,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.mnyachts.com/es/inicio.html"
+  },
+  {
+    "id": "marenostrum-yachts-es-2",
+    "name": "Marenostrum Yachts",
+    "country": "ES",
+    "city": "Sant Andreu de Llavaneres",
+    "address": "Club Náutico Port Balis – Local n°13 Sant Andreu de Llavaneres 08392 Barcelona",
+    "lat": 41.57395,
+    "lng": 2.48282,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.mnyachts.com/es/inicio.html"
+  },
+  {
+    "id": "nautic-center-menorca-es",
+    "name": "Nautic Center Menorca",
+    "country": "ES",
+    "city": "Maó",
+    "address": "Calle S´Esperó, 16 - Poima, 07714 Mahón",
+    "lat": 39.88676,
+    "lng": 4.23874,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://nauticcenter.es/"
+  },
+  {
+    "id": "nautic-luis-es",
+    "name": "Nautic Luis",
+    "country": "ES",
+    "city": "Castelló d'Empúries",
+    "address": "Sector Aeroclub 46, Empuriabrava",
+    "lat": 42.25808,
+    "lng": 3.10719,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.nauticluis.com/"
+  },
+  {
+    "id": "nautica-aza-es",
+    "name": "NAUTICA AZA",
+    "country": "ES",
+    "address": "Avenida de la Pista, 14 E46470 Massanassa",
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.nautica-aza.com/"
+  },
+  {
+    "id": "nautica-casas-costa-brava-sur-es",
+    "name": "Nàutica Casas (Costa Brava Sur)",
+    "country": "ES",
+    "city": "Castell d'Aro, Platja d'Aro i s'Agaró",
+    "address": "Av. de Castell d’Aro,114, 17250 Platja d’Aro",
+    "lat": 41.8177,
+    "lng": 3.06526,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.nauticacasas.com/"
+  },
+  {
+    "id": "nautica-paco-es",
+    "name": "NAUTICA PACO",
+    "country": "ES",
+    "city": "Sanxenxo",
+    "address": "Nautica Paco Avda. De Leon 25 - 36960 Sanxenxo (Pontevedra)",
+    "lat": 42.40047,
+    "lng": -8.79798,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.nauticapaco.es/"
+  },
+  {
+    "id": "nautica-paco-es-2",
+    "name": "NAUTICA PACO",
+    "country": "ES",
+    "city": "Sanxenxo",
+    "address": "Náutica Paco Avda. de León, 25 – 36960 Sanxenxo (Pontevedra)",
+    "lat": 42.40047,
+    "lng": -8.79798,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.nauticapaco.es/"
+  },
+  {
+    "id": "nautivela-empuriabrava-es",
+    "name": "NAUTIVELA EMPURIABRAVA",
+    "country": "ES",
+    "city": "Castelló d'Empúries",
+    "address": "Aeroclub, 14, 17487 EMPURIABRAVA",
+    "lat": 42.25743,
+    "lng": 3.1129,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://nautivela.net/"
+  },
+  {
+    "id": "nautivela-l-escala-es",
+    "name": "NAUTIVELA L’ESCALA",
+    "country": "ES",
+    "city": "l'Escala",
+    "address": "Port La Clota, 17130 L’ESCALA",
+    "lat": 42.11851,
+    "lng": 3.14687,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://nautivela.net/"
+  },
+  {
+    "id": "nautivela-viladamat-es",
+    "name": "NAUTIVELA VILADAMAT",
+    "country": "ES",
+    "city": "Barcelona",
+    "address": "Ctra. Orriols a L'Escala Km 16,6",
+    "lat": 41.40658,
+    "lng": 2.15828,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://nautivela.net/"
+  },
+  {
+    "id": "pleamar-24-nudos-murcia-es",
+    "name": "Pleamar 24 Nudos (Murcia)",
+    "country": "ES",
+    "city": "Dénia",
+    "address": "Marina de Dénia, Edificio D, Local 2, 03700 Dénia",
+    "lat": 38.83734,
+    "lng": 0.10666,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://pleamar.net/"
+  },
+  {
+    "id": "pleamar-24-nudos-valencia-es",
+    "name": "Pleamar 24 Nudos (Valencia)",
+    "country": "ES",
+    "city": "Dénia",
+    "address": "Marina de Dénia, Edificio D, Local 2, 03700 Dénia",
+    "lat": 38.83734,
+    "lng": 0.10666,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://pleamar.net/"
+  },
+  {
+    "id": "probrava-group-costa-brava-es",
+    "name": "Probrava Group (Costa Brava)",
+    "country": "ES",
+    "city": "Castelló d'Empúries",
+    "address": "Ctra. de Figueres a Roses, km 34,4, Empúries",
+    "lat": 42.26118,
+    "lng": 3.07257,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.probrava.com/"
+  },
+  {
+    "id": "rent-me-boat-ibiza-formentera-es",
+    "name": "Rent Me Boat (Ibiza/Formentera)",
+    "country": "ES",
+    "city": "Ibiza",
+    "address": "Paseo Juan Carlos I no. 23, 07800 Ibiza",
+    "lat": 38.91369,
+    "lng": 1.4194,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://rentmeboat.com/"
+  },
+  {
+    "id": "spinnaker-canarias-es",
+    "name": "Spinnaker Canarias",
+    "country": "ES",
+    "city": "Santa Cruz de Tenerife",
+    "address": "Santa Cruz de Tenerife",
+    "lat": 28.46718,
+    "lng": -16.25078,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://spinnaker-canarias.com/"
+  },
+  {
+    "id": "xtreme-marine-es",
+    "name": "Xtreme Marine",
+    "country": "ES",
+    "city": "Marbella",
+    "address": "Avenida Julio Iglesias (Puerto Banús), S/N, 29660, Nueva Andalucía, Marbella (MÁLAGA)",
+    "lat": 36.49541,
+    "lng": -4.95074,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.xtrememarinespain.com/"
+  },
+  {
+    "id": "xtreme-marine-es-2",
+    "name": "Xtreme Marine",
+    "country": "ES",
+    "city": "Marbella",
+    "address": "Ctra N340 Km 202 29602 Marbella",
+    "lat": 36.50748,
+    "lng": -4.80472,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.xtrememarinespain.com/"
+  },
+  {
+    "id": "xtreme-marine-es-3",
+    "name": "Xtreme Marine",
+    "country": "ES",
+    "city": "Marbella",
+    "address": "Varadero Puerto Cabopino. Marbella. 29602",
+    "lat": 36.48678,
+    "lng": -4.74102,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.xtrememarinespain.com/"
+  },
+  {
+    "id": "yatesport-galicia-es",
+    "name": "Yatesport (Galicia)",
+    "country": "ES",
+    "city": "Vigo",
+    "address": "Bajada a Lagoa S/N, 36207 Vigo",
+    "lat": 42.24759,
+    "lng": -8.69977,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://yatesport.es/"
+  },
+  {
+    "id": "gn-boats-oy-fi",
+    "name": "GN BOATS OY",
+    "country": "FI",
+    "city": "Vantaa",
+    "address": "Ratatie 16 B 67 01300 VANTAA",
+    "lat": 60.29035,
+    "lng": 25.04034,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "http://gnboats.fi/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/gn-boats-oy---finland"
+  },
+  {
+    "id": "nautilux-fi",
+    "name": "Nautilux",
+    "country": "FI",
+    "city": "Helsinki",
+    "address": "Kapteeninkatu 8-10, 00140 Helsinki",
+    "lat": 60.15673,
+    "lng": 24.94501,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://nautilux.fi/"
+  },
+  {
+    "id": "azur-marine-fr",
+    "name": "Azur Marine",
+    "country": "FR",
+    "city": "Mandelieu-la-Napoule",
+    "address": "130 Rue de l'Argentière, Mandelieu-la-Napoule",
+    "lat": 43.52621,
+    "lng": 6.94268,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.csbmarine.fr/"
+  },
+  {
+    "id": "blondeau-marine-fr",
+    "name": "Blondeau Marine",
+    "country": "FR",
+    "city": "Ars-en-Ré",
+    "address": "Quai de la chabossière, Ars en Ré",
+    "lat": 46.20806,
+    "lng": -1.51583,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.blondeau-marine.com/"
+  },
+  {
+    "id": "constance-boat-perpignan-montpellier-fr",
+    "name": "Constance Boat (Perpignan/Montpellier)",
+    "country": "FR",
+    "city": "Aigues-Mortes",
+    "address": "30 Rue du Port, 30220 Aigues Mortes",
+    "lat": 43.56787,
+    "lng": 4.18698,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.constanceboat.com/"
+  },
+  {
+    "id": "evasion-pro-yachting-arcachon-fr",
+    "name": "Evasion Pro Yachting (Arcachon)",
+    "country": "FR",
+    "city": "Arcachon",
+    "address": "N8 Quai Goslar, 33120 Arcachon",
+    "lat": 44.65696,
+    "lng": -1.14393,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.proyachting.fr/"
+  },
+  {
+    "id": "evasion-yachting-marseille-fr",
+    "name": "Evasion Yachting (Marseille)",
+    "country": "FR",
+    "city": "Saint-Mandrier-sur-Mer",
+    "address": "13, Quai Aristide Briand, 83430 St-Mandrier sur Mer",
+    "lat": 43.0778,
+    "lng": 5.92605,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.evasion-yachting.com/"
+  },
+  {
+    "id": "golf-nautic-fr",
+    "name": "Golf Nautic",
+    "country": "FR",
+    "city": "Saint-Gildas-de-Rhuys",
+    "address": "ZA Le Net - Route d'Arzon, Saint-Gildas-de-Rhuys",
+    "lat": 47.50042,
+    "lng": -2.84032,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.golfenautic.com/"
+  },
+  {
+    "id": "golf-nautic-fr-2",
+    "name": "Golf Nautic",
+    "country": "FR",
+    "city": "Sarzeau",
+    "address": "9-1741 Quai des Voileries, Sarzeau",
+    "lat": 47.52752,
+    "lng": -2.76845,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.golfenautic.com/"
+  },
+  {
+    "id": "js-marine-fr",
+    "name": "JS Marine",
+    "country": "FR",
+    "city": "Sarrola-Carcopino",
+    "address": "Effrico 21, Sarrola-Carcopino",
+    "lat": 41.9663,
+    "lng": 8.81198,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.jsmarine.fr/"
+  },
+  {
+    "id": "maree-haute-groupe-fr",
+    "name": "Marée Haute Groupe",
+    "country": "FR",
+    "city": "Concarneau",
+    "address": "6 Rue du Moros, Concarneau",
+    "lat": 47.87483,
+    "lng": -3.90648,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.maree-haute.fr/"
+  },
+  {
+    "id": "maree-haute-groupe-fr-2",
+    "name": "Marée Haute Groupe",
+    "country": "FR",
+    "city": "Kergroës",
+    "address": "Moelan Sur Mer, ZA de Kerancalvez",
+    "lat": 47.80672,
+    "lng": -3.66645,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.maree-haute.fr/"
+  },
+  {
+    "id": "maree-haute-groupe-fr-3",
+    "name": "Marée Haute Groupe",
+    "country": "FR",
+    "city": "Lambell",
+    "address": "Rte de Grignallou, Trégunc",
+    "lat": 47.85642,
+    "lng": -3.87924,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.maree-haute.fr/"
+  },
+  {
+    "id": "medyacht-cnb-fr",
+    "name": "MEDYACHT – CNB",
+    "country": "FR",
+    "city": "Ville-di-Pietrabugno",
+    "address": "Port de Toga, 20200 Bastia",
+    "lat": 42.70826,
+    "lng": 9.45543,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://med-yacht.com/"
+  },
+  {
+    "id": "medyacht-cnc-fr",
+    "name": "MEDYACHT – CNC",
+    "country": "FR",
+    "city": "Lumio",
+    "address": "Av du port, 20260 Lumio",
+    "lat": 42.57906,
+    "lng": 8.8338,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://med-yacht.com/"
+  },
+  {
+    "id": "medyacht-corsil-marine-fr",
+    "name": "MEDYACHT – CORSIL MARINE",
+    "country": "FR",
+    "city": "Porto-Vecchio",
+    "address": "Porto Vecchio",
+    "lat": 41.59114,
+    "lng": 9.27945,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://med-yacht.com/"
+  },
+  {
+    "id": "medyacht-uni-bateaux-fr",
+    "name": "MEDYACHT – UNI Bateaux",
+    "country": "FR",
+    "city": "Ajaccio",
+    "address": "Port de l’Amirauté, 20090 Ajaccio",
+    "lat": 41.92888,
+    "lng": 8.74059,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://med-yacht.com/"
+  },
+  {
+    "id": "medyacht-as-marine-fr",
+    "name": "MEDYACHT | AS Marine",
+    "country": "FR",
+    "city": "Mandelieu-la-Napoule",
+    "address": "Mandelieu-la-Napoule",
+    "lat": 43.54392,
+    "lng": 6.93591,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://med-yacht.com/"
+  },
+  {
+    "id": "medyacht-dinard-marine-fr",
+    "name": "MEDYACHT | Dinard Marine",
+    "country": "FR",
+    "city": "Dinard",
+    "address": "46 bd Jules Verger 35800 DINARD",
+    "lat": 48.61162,
+    "lng": -2.07203,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://med-yacht.com/"
+  },
+  {
+    "id": "medyacht-les-marines-de-cogolin-fr",
+    "name": "MEDYACHT Les marines de Cogolin",
+    "country": "FR",
+    "city": "Cogolin",
+    "address": "Quai de la Galiote 83310 Cogolin",
+    "lat": 43.26375,
+    "lng": 6.58778,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://med-yacht.com/"
+  },
+  {
+    "id": "medyacht-marseille-fr",
+    "name": "MEDYACHT Marseille",
+    "country": "FR",
+    "city": "Marseille",
+    "address": "47 Quai de rive neuve 13007 Marseille",
+    "lat": 43.29225,
+    "lng": 5.36634,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://med-yacht.com/"
+  },
+  {
+    "id": "medyacht-saint-tropez-fr",
+    "name": "MEDYACHT Saint Tropez",
+    "country": "FR",
+    "city": "Saint-Tropez",
+    "address": "27 Quai De L'epi 83990 Saint-Tropez",
+    "lat": 43.27242,
+    "lng": 6.63646,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://med-yacht.com/"
+  },
+  {
+    "id": "omv-mercurio-st-tropez-frejus-fr",
+    "name": "OMV - Mercurio (St Tropez/Frejus)",
+    "country": "FR",
+    "city": "Grimaud",
+    "address": "319 Route des Blaquieres, 83310 Grimaud",
+    "lat": 43.27207,
+    "lng": 6.57124,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.omv.fr/"
+  },
+  {
+    "id": "only-boat-cannes-nice-fr",
+    "name": "Only Boat (Cannes/Nice)",
+    "country": "FR",
+    "city": "Mandelieu-la-Napoule",
+    "address": "Port de Mandelieu La Napoule, 06210",
+    "lat": 43.52458,
+    "lng": 6.9464,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.evasion-yachting.com/"
+  },
+  {
+    "id": "pabich-marine-fr",
+    "name": "Pabich Marine",
+    "country": "FR",
+    "city": "Le Grau-du-Roi",
+    "address": "Port de Pêche Quai Chrisian Grozioso, Le Grau-du-Roi",
+    "lat": 43.53601,
+    "lng": 4.13718,
+    "brandKeys": [
+      "parker"
+    ]
+  },
+  {
+    "id": "piriac-nautic-fr",
+    "name": "Piriac Nautic",
+    "country": "FR",
+    "city": "Piriac-sur-Mer",
+    "address": "Za du, Rue du Pladreau, Piriac-sur-Mer",
+    "lat": 47.37407,
+    "lng": -2.53893,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.piriac-nautic.com/"
+  },
+  {
+    "id": "rcmarine-fr",
+    "name": "RCMARINE",
+    "country": "FR",
+    "address": "Marina Baie des Anges 1001 Avenue de la Batterie06270 Villeneuve-Loubet",
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.rc-marine.fr/fr/"
+  },
+  {
+    "id": "rcmarine-fr-2",
+    "name": "RCMARINE",
+    "country": "FR",
+    "city": "Cogolin",
+    "address": "1, allee du Grand Port 83310 Cogolin",
+    "lat": 43.26634,
+    "lng": 6.57678,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.rc-marine.fr/fr/"
+  },
+  {
+    "id": "rcmarine-fr-3",
+    "name": "RCMARINE",
+    "country": "FR",
+    "city": "Hyères",
+    "address": "14 Av. du Dr Robin, 83400 Hyères",
+    "lat": 43.12026,
+    "lng": 6.13016,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.rc-marine.fr/fr/"
+  },
+  {
+    "id": "rcmarine-fr-4",
+    "name": "RCMARINE",
+    "country": "FR",
+    "city": "Kerners",
+    "address": "2 Impasse des Gabiers 56640 ARZON",
+    "lat": 47.54601,
+    "lng": -2.8874,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.rc-marine.fr/fr/"
+  },
+  {
+    "id": "rcmarine-fr-5",
+    "name": "RCMARINE",
+    "country": "FR",
+    "city": "L'Herbaudière",
+    "address": "Terre-plein O Port de L’Herbaudière 85330 Noirmoutier-en-l’Île",
+    "lat": 47.0227,
+    "lng": -2.29756,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.rc-marine.fr/fr/"
+  },
+  {
+    "id": "rcmarine-fr-6",
+    "name": "RCMARINE",
+    "country": "FR",
+    "city": "La Rochelle",
+    "address": "23 quai Marillac17000 LA ROCHELLE",
+    "lat": 46.15973,
+    "lng": -1.1516,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.rc-marine.fr/fr/"
+  },
+  {
+    "id": "rcmarine-fr-7",
+    "name": "RCMARINE",
+    "country": "FR",
+    "city": "La Seyne-sur-Mer",
+    "address": "Espace Joseph Grimaud, 430 Cor Philippe Giovannini 83500 La Seyne-sur-Mer",
+    "lat": 43.10044,
+    "lng": 5.90972,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.rc-marine.fr/fr/"
+  },
+  {
+    "id": "rcmarine-fr-8",
+    "name": "RCMARINE",
+    "country": "FR",
+    "city": "Les Sables-d'Olonne",
+    "address": "Port Olona 85100 LES SABLES D’OLONNE",
+    "lat": 46.50233,
+    "lng": -1.79162,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.rc-marine.fr/fr/"
+  },
+  {
+    "id": "rcmarine-fr-9",
+    "name": "RCMARINE",
+    "country": "FR",
+    "city": "Mandelieu-la-Napoule",
+    "address": "Port de la Napoule 06210 Mandelieu La Napoule",
+    "lat": 43.52546,
+    "lng": 6.94404,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.rc-marine.fr/fr/"
+  },
+  {
+    "id": "rcmarine-fr-10",
+    "name": "RCMARINE",
+    "country": "FR",
+    "city": "Pornic",
+    "address": "30 rue des Champs Francs 44210 PORNIC",
+    "lat": 47.12426,
+    "lng": -2.11657,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.rc-marine.fr/fr/"
+  },
+  {
+    "id": "rcmarine-fr-11",
+    "name": "RCMARINE",
+    "country": "FR",
+    "city": "Saint-Gilles-Croix-de-Vie",
+    "address": "Route de la Roche sur Yon 85800 SAINT-GILLES-CROIX-DE-VIE",
+    "lat": 46.69619,
+    "lng": -1.94174,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.rc-marine.fr/fr/"
+  },
+  {
+    "id": "sad-madco-sxm-fr",
+    "name": "SAD MADCO SXM",
+    "country": "FR",
+    "city": "Marigot",
+    "address": "Marigot, Saint-Martin",
+    "lat": 18.06685,
+    "lng": -63.08489,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "servedCountries": [
+      "SX"
+    ],
+    "website": "https://madco.sx/"
+  },
+  {
+    "id": "saint-vaast-marine-fr",
+    "name": "Saint Vaast Marine",
+    "country": "FR",
+    "city": "Saint-Vaast-la-Hougue",
+    "address": "2 Rte du Marais, Saint-Vaast-la-Hougue",
+    "lat": 49.60118,
+    "lng": -1.27541,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.saintvaastmarine.com/"
+  },
+  {
+    "id": "sud-yachting-bouzigues-fr",
+    "name": "SUD Yachting Bouzigues",
+    "country": "FR",
+    "city": "Bouzigues",
+    "address": "220 Chemin de la catonnière, BOUZIGUES",
+    "lat": 43.44994,
+    "lng": 3.64824,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.sudyachting.com/"
+  },
+  {
+    "id": "sud-yachting-frontignan-fr",
+    "name": "SUD Yachting Frontignan",
+    "country": "FR",
+    "city": "Frontignan",
+    "address": "Zone technique du port, FRONTIGNAN",
+    "lat": 43.44894,
+    "lng": 3.75309,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.sudyachting.com/"
+  },
+  {
+    "id": "union-nautique-corse-fr",
+    "name": "Union Nautique (Corse)",
+    "country": "FR",
+    "city": "Ajaccio",
+    "address": "Port de l’Amirauté, 20090 Ajaccio",
+    "lat": 41.92888,
+    "lng": 8.74059,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.union-nautique.com/"
+  },
+  {
+    "id": "yachting-medoc-fr",
+    "name": "Yachting Medoc",
+    "country": "FR",
+    "city": "Hourtin",
+    "address": "89 Av. du Lac, Hourtin",
+    "lat": 45.18616,
+    "lng": -1.05753,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.yachting-medoc.com/"
+  },
+  {
+    "id": "zeboat-fr",
+    "name": "Zeboat",
+    "country": "FR",
+    "city": "Marseille",
+    "address": "23 A QUAI RIVE NEUVE, MARSEILLE",
+    "lat": 43.29292,
+    "lng": 5.36996,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.zeboat.fr/"
+  },
+  {
+    "id": "argo-yachting-gb",
+    "name": "Argo Yachting",
+    "country": "GB",
+    "city": "City of Edinburgh",
+    "address": "Unit 1 The Saltings Swanwick Marina Bridge Road Swanwick Southampton SO31 1F",
+    "lat": 55.92258,
+    "lng": -3.13699,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-gb-2",
+    "name": "Argo Yachting",
+    "country": "GB",
+    "city": "Plymouth",
+    "address": "Turnchapel Wharf, Barton Road, Turnchapel, Plymouth, PL9 9RQ",
+    "lat": 50.359,
+    "lng": -4.11591,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "argo-yachting-gb-3",
+    "name": "Argo Yachting",
+    "country": "GB",
+    "city": "Southampton",
+    "address": "Unit 1, Alexandra Wharf, 1 Maritime Walk, Ocean Village, Southampton SO14 3QR",
+    "lat": 50.89555,
+    "lng": -1.39282,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "boatsco-uk-ltd-gb",
+    "name": "BoatsCO UK Ltd",
+    "country": "GB",
+    "city": "Rochford",
+    "address": "Essex Marina, Wallasea Island, Essex",
+    "lat": 51.60958,
+    "lng": 0.83359,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.boats.co.uk/"
+  },
+  {
+    "id": "gibbs-quay-boat-sales-gb",
+    "name": "Gibbs Quay Boat Sales",
+    "country": "GB",
+    "city": "Poole",
+    "address": "Cobbs Quay Marina, Poole, Dorset",
+    "lat": 50.7402,
+    "lng": -1.95375,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.gibbsquayboatsales.co.uk/"
+  },
+  {
+    "id": "ideal-boat-pwllheli-gb",
+    "name": "Ideal Boat Pwllheli",
+    "country": "GB",
+    "city": "Pwllheli",
+    "address": "Pwllheli Marina, LL53 5YT",
+    "lat": 52.88651,
+    "lng": -4.40584,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://idealboat.com/"
+  },
+  {
+    "id": "ideal-boat-southampton-gb",
+    "name": "Ideal Boat Southampton",
+    "country": "GB",
+    "city": "Southampton",
+    "address": "146 Millbank Street, Southampton, SO14 5QN",
+    "lat": 50.91019,
+    "lng": -1.38529,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://idealboat.com/"
+  },
+  {
+    "id": "powerboat-marine-gb",
+    "name": "Powerboat Marine",
+    "country": "GB",
+    "city": "Arun",
+    "address": "Ferry Road, Littlehampton Marina",
+    "lat": 50.8103,
+    "lng": -0.55623,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.boatshopgroup.co.uk/"
+  },
+  {
+    "id": "powerboat-marine-gb-2",
+    "name": "Powerboat Marine",
+    "country": "GB",
+    "city": "Chichester",
+    "address": "The Boatyard, Chichester Marina",
+    "lat": 50.80408,
+    "lng": -0.82108,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.boatshopgroup.co.uk/"
+  },
+  {
+    "id": "quay-boats-gb",
+    "name": "Quay Boats",
+    "country": "GB",
+    "city": "St Albans",
+    "address": "New North Quay, St Helier, Jersey JE2 3ND, Jersey",
+    "lat": 51.76337,
+    "lng": -0.29948,
+    "brandKeys": [
+      "galeon"
+    ]
+  },
+  {
+    "id": "shepherds-boat-sales-gb",
+    "name": "Shepherds Boat Sales",
+    "country": "GB",
+    "city": "Bowness-on-Windermere",
+    "address": "Windermere Marina Village, Bowness-on-Windermere, Windermere LA23 3JQ",
+    "lat": 54.35335,
+    "lng": -2.92582,
+    "brandKeys": [
+      "galeon"
+    ]
+  },
+  {
+    "id": "stirling-s-marine-gb",
+    "name": "Stirling's Marine",
+    "country": "GB",
+    "city": "Linwood",
+    "address": "East Fulton, Farm Darluith Road, Linwood",
+    "lat": 55.84814,
+    "lng": -4.48865,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.stirlingsmarine.co.uk/"
+  },
+  {
+    "id": "sad-madco-sxm-gp",
+    "name": "SAD MADCO SXM",
+    "country": "GP",
+    "city": "Baie-Mahault",
+    "address": "ZI de Jarry 97122 Baie-Mahault",
+    "lat": 16.23979,
+    "lng": -61.55981,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://madco.sx/"
+  },
+  {
+    "id": "atalanta-marine-gr",
+    "name": "Atalanta Marine",
+    "country": "GR",
+    "city": "Municipal Unit of Elliniko",
+    "address": "3 Iosifidou Street, 167 77 Elliniko - Athens",
+    "lat": 37.9019,
+    "lng": 23.74481,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "servedCountries": [
+      "CY"
+    ],
+    "website": "https://atalantamarine.com/"
+  },
+  {
+    "id": "extravagant-yachts-ee-gr",
+    "name": "Extravagant Yachts E.E.",
+    "country": "GR",
+    "city": "Municipality of Alimos",
+    "address": "19 Poseidonos Avenue 17455, Alimos, Athens",
+    "lat": 37.91121,
+    "lng": 23.71311,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://extravagant-yachts.com/"
+  },
+  {
+    "id": "praxis-yachts-gr",
+    "name": "Praxis Yachts",
+    "country": "GR",
+    "city": "Piraeus",
+    "address": "12 Filippou str.1, Piraeus",
+    "lat": 37.94316,
+    "lng": 23.64706,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.praxisyachts.gr/"
+  },
+  {
+    "id": "thrace-labea-greece-gr",
+    "name": "Thrace Labea Greece",
+    "country": "GR",
+    "city": "Municipality of Alimos",
+    "address": "22 Marinou Antypa, Alimos, 17455",
+    "lat": 37.90498,
+    "lng": 23.73214,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://thracelabea.com/"
+  },
+  {
+    "id": "maspor-marine-gt",
+    "name": "MASPOR MARINE",
+    "country": "GT",
+    "city": "Guatemala City",
+    "address": "20 Calle 16-00, Zona 10 esquina, Guatemala, Guatemala 01010",
+    "lat": 14.62974,
+    "lng": -90.5113,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://maspor-marine.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/maspor-marine-guatemala"
+  },
+  {
+    "id": "dch-marine-hong-kong-hk",
+    "name": "DCH MARINE HONG KONG",
+    "country": "HK",
+    "address": "1st Floor, Lot 11 Tam Kon Shan Road, Tsing Yi",
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "wah-hing-china-marine-co-ltd-hk",
+    "name": "Wah Hing (China) Marine Co. Ltd.",
+    "country": "HK",
+    "city": "Hong Kong",
+    "address": "148 Connaught Road West, Sai Wan",
+    "lat": 22.28827,
+    "lng": 114.14282,
+    "brandKeys": [
+      "parker"
+    ]
+  },
+  {
+    "id": "maspor-marine-hn",
+    "name": "MASPOR MARINE",
+    "country": "HN",
+    "city": "San Pedro Sula",
+    "address": "29 Calle, 10 Avenida S.O., Bo. La Guardia, San Pedro Sula, Honduras",
+    "lat": 15.47933,
+    "lng": -88.03318,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://maspor-marine.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/maspor-marine-honduras"
+  },
+  {
+    "id": "atal-nautica-hr",
+    "name": "Atal Nautica",
+    "country": "HR",
+    "city": "City of Zagreb",
+    "address": "Zeleni Trg 1 Zagreb",
+    "lat": 45.79513,
+    "lng": 15.96455,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://atal.si/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/atal-nautica"
+  },
+  {
+    "id": "atal-nautica-hr-2",
+    "name": "Atal Nautica",
+    "country": "HR",
+    "city": "Murter",
+    "address": "Put gradine 1 22243 Murter",
+    "lat": 43.82749,
+    "lng": 15.59285,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://atal.si/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/aventura-boats"
+  },
+  {
+    "id": "atal-nautica-hr-3",
+    "name": "Atal Nautica",
+    "country": "HR",
+    "city": "Punat",
+    "address": "MARINA PUNAT Puntica 7 51521 Punat Croatia",
+    "lat": 45.02228,
+    "lng": 14.62862,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://atal.si/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/atal-nautica-d-o-o---croatia"
+  },
+  {
+    "id": "maca-boats-hr",
+    "name": "Maća Boats",
+    "country": "HR",
+    "city": "Grad Trogir",
+    "address": "Put brodograditelja 16, Trogir",
+    "lat": 43.51242,
+    "lng": 16.23898,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "https://www.facebook.com/MacaBoats/"
+  },
+  {
+    "id": "newera-yachting-rovinj-hr",
+    "name": "NEWERA Yachting Rovinj",
+    "country": "HR",
+    "city": "Rovinj",
+    "address": "Šetalište Vijeća Europe 1, 52210 Rovinj",
+    "lat": 45.07587,
+    "lng": 13.63476,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://newera-yachting.com/"
+  },
+  {
+    "id": "newera-yachting-sukosan-hr",
+    "name": "NEWERA Yachting Sukošan",
+    "country": "HR",
+    "city": "Općina Bibinje",
+    "address": "Marina Dalmacija, Bibinje-Sukošan",
+    "lat": 44.06142,
+    "lng": 15.29521,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://newera-yachting.com/"
+  },
+  {
+    "id": "yacht-centar-baotic-seget-donji-hr",
+    "name": "Yacht Centar Baotic (Seget Donji)",
+    "country": "HR",
+    "city": "Seget Donji",
+    "address": "Marina Baotic, Don Petra Spike 2A, 21218 Seget Donji",
+    "lat": 43.51903,
+    "lng": 16.23005,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.marinabaotic.com/"
+  },
+  {
+    "id": "yacht-centar-baotic-zagreb-office-hr",
+    "name": "Yacht Centar Baotic (Zagreb Office)",
+    "country": "HR",
+    "city": "City of Zagreb",
+    "address": "Maksimirska 282, 10 000 Zagreb",
+    "lat": 45.82355,
+    "lng": 16.03785,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "servedCountries": [
+      "SI"
+    ],
+    "website": "https://www.baotic-yachting.de/"
+  },
+  {
+    "id": "high-line-yachting-group-e-hajo-center-hu",
+    "name": "High Line Yachting Group (E-Hajó Center)",
+    "country": "HU",
+    "city": "Budapest",
+    "address": "1032 Budapest, Bécsi út 189",
+    "lat": 47.54048,
+    "lng": 19.03129,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://e-hajocenter.hu/"
+  },
+  {
+    "id": "nls-yachting-group-kft-hu",
+    "name": "NLS Yachting Group Kft.",
+    "country": "HU",
+    "city": "Tét",
+    "address": "Győrújbarát, Veres Péter u. 10, 9081 Węgry",
+    "lat": 47.51504,
+    "lng": 17.52622,
+    "brandKeys": [
+      "galeon"
+    ],
+    "servedCountries": [
+      "BG"
+    ],
+    "website": "https://yachtinggroup.hu/en/home",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/nls-yachting-group-kft---bulgaria"
+  },
+  {
+    "id": "summer-wind-hu",
+    "name": "Summer Wind",
+    "country": "HU",
+    "city": "Vonyarcvashegy",
+    "address": "Vonyarcvashegy hrsz2107/1, Vonyarcvashegy",
+    "lat": 46.76419,
+    "lng": 17.30957,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.parkerhungary.hu/"
+  },
+  {
+    "id": "wiking-yacht-club-hungary-hu",
+    "name": "Wiking Yacht Club Hungary",
+    "country": "HU",
+    "city": "Budapest",
+    "address": "Hajógyári sziget 606, Budapest",
+    "lat": 47.54167,
+    "lng": 19.0476,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://wiking.hu/"
+  },
+  {
+    "id": "dch-marine-indonesia-id",
+    "name": "DCH MARINE INDONESIA",
+    "country": "ID",
+    "city": "Special Capital Region of Jakarta",
+    "address": "Jakarta, Indonesia",
+    "lat": -6.1754,
+    "lng": 106.82717,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "malahide-marina-village-ie",
+    "name": "Malahide Marina Village",
+    "country": "IE",
+    "city": "Malahide",
+    "address": "Malahide Marina Village, Malahide",
+    "lat": 53.45434,
+    "lng": -6.15572,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.malahidemarina.net/"
+  },
+  {
+    "id": "ambil-yam-ltd-il",
+    "name": "Ambil-Yam LTD",
+    "country": "IL",
+    "city": "Netanya",
+    "address": "9 Yad Harutzim St. Poleg Industrial area, Netania",
+    "lat": 32.32862,
+    "lng": 34.85662,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.ambil-yam.co.il/en/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/ambil-yam-ltd---israel"
+  },
+  {
+    "id": "azimut-yachts-israel-ltd-il",
+    "name": "Azimut Yachts Israel Ltd",
+    "country": "IL",
+    "city": "Herzliya",
+    "address": "Haogen st 1, Herzliya Marina, Herzliya",
+    "lat": 32.16214,
+    "lng": 34.795,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://azimutyachts.co.il/"
+  },
+  {
+    "id": "stream-yachts-il",
+    "name": "Stream Yachts",
+    "country": "IL",
+    "city": "Herzliya",
+    "address": "Herzliya Marina, Israel",
+    "lat": 32.16214,
+    "lng": 34.795,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.streamyachts.com/"
+  },
+  {
+    "id": "indmerc-in",
+    "name": "Indmerc",
+    "country": "IN",
+    "city": "Kerala",
+    "address": "26/299 A Konthuruthy Cochin, Kerala",
+    "lat": 10.35287,
+    "lng": 76.51204,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.indmerc.in/"
+  },
+  {
+    "id": "marine-solution-goa-in",
+    "name": "Marine Solution Goa",
+    "country": "IN",
+    "city": "Britona",
+    "address": "No 462, Virsola, Britona",
+    "lat": 15.52053,
+    "lng": 73.84752,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinesolutions.in/"
+  },
+  {
+    "id": "marine-solution-kolkata-in",
+    "name": "Marine Solution Kolkata",
+    "country": "IN",
+    "city": "Kolkata",
+    "address": "16 A Chowringhee Mansions, Kolkata",
+    "lat": 22.57265,
+    "lng": 88.3639,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinesolutions.in/"
+  },
+  {
+    "id": "marine-solution-mumbai-in",
+    "name": "Marine Solution Mumbai",
+    "country": "IN",
+    "city": "Mumbai",
+    "address": "1 A, Maker Tower E, Cuffe Parade, Mumbai",
+    "lat": 18.91579,
+    "lng": 72.8189,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinesolutions.in/"
+  },
+  {
+    "id": "ns-nautica-it",
+    "name": "NS Nautica",
+    "country": "IT",
+    "city": "Vadue",
+    "address": "Via Busento, 24 Vadue di, Carolei",
+    "lat": 39.28113,
+    "lng": 16.22833,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.nsnauticaravans.com/"
+  },
+  {
+    "id": "pagliarini-it",
+    "name": "PAGLIARINI",
+    "country": "IT",
+    "city": "Cafaggio",
+    "address": "Marina Colombiera, Via Poggio Scafa – 19031 Ameglia (SP)",
+    "lat": 44.06169,
+    "lng": 9.97526,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://pagliarini.it/"
+  },
+  {
+    "id": "pagliarini-it-2",
+    "name": "PAGLIARINI",
+    "country": "IT",
+    "city": "Cremona",
+    "address": "Via San Rocco, 11 – 26100 Cremona",
+    "lat": 45.12622,
+    "lng": 10.03966,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://pagliarini.it/"
+  },
+  {
+    "id": "pagliarini-it-3",
+    "name": "PAGLIARINI",
+    "country": "IT",
+    "city": "La Spezia",
+    "address": "Porto Mirabello, Viale Italia – 19100 La Spezia",
+    "lat": 44.10535,
+    "lng": 9.82769,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://pagliarini.it/"
+  },
+  {
+    "id": "pagliarini-it-4",
+    "name": "PAGLIARINI",
+    "country": "IT",
+    "city": "Lerici",
+    "address": "Porto Carolina, Via Ameglia 9 – 19032 Senato di Lerici (SP)",
+    "lat": 44.07285,
+    "lng": 9.90721,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://pagliarini.it/"
+  },
+  {
+    "id": "pagliarini-it-5",
+    "name": "PAGLIARINI",
+    "country": "IT",
+    "city": "Lerici",
+    "address": "Senato – Via Ameglia 9 – 19032 Senato di Lerici (SP)",
+    "lat": 44.07285,
+    "lng": 9.90721,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://pagliarini.it/"
+  },
+  {
+    "id": "pagliarini-it-6",
+    "name": "PAGLIARINI",
+    "country": "IT",
+    "city": "Olbia",
+    "address": "Punta Asfodeli, Via Iscia Piumica – 07026 Porto Rotondo (SS)",
+    "lat": 41.02831,
+    "lng": 9.54771,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://pagliarini.it/"
+  },
+  {
+    "id": "pedetti-yacht-campania-it",
+    "name": "Pedetti Yacht (Campania)",
+    "country": "IT",
+    "city": "Bacoli",
+    "address": "Via G. Cesare 86, 80070 Bacoli (NA)",
+    "lat": 40.79659,
+    "lng": 14.07777,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.nauticafusaro.com/"
+  },
+  {
+    "id": "pedetti-yacht-centrale-it",
+    "name": "Pedetti Yacht (Centrale)",
+    "country": "IT",
+    "city": "Lavagna",
+    "address": "Porto Turistico di Lavagna, box 102, 16033 Lavagna",
+    "lat": 44.30577,
+    "lng": 9.35133,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.pedettiyacht.com/"
+  },
+  {
+    "id": "pedetti-yacht-lazio-marche-it",
+    "name": "Pedetti Yacht (Lazio/Marche)",
+    "country": "IT",
+    "city": "Nettuno",
+    "address": "Marina di Nettuno, box 11, 00048 Nettuno",
+    "lat": 41.4647,
+    "lng": 12.66621,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.pedettiyacht.com/"
+  },
+  {
+    "id": "pedetti-yacht-sicilia-it",
+    "name": "Pedetti Yacht (Sicilia)",
+    "country": "IT",
+    "city": "Tonnarella",
+    "address": "Marina di Portorosa, via Prestipaolo, 98054 Furnari",
+    "lat": 38.12415,
+    "lng": 15.11272,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.siciliamare.it/"
+  },
+  {
+    "id": "pedetti-yacht-triveneto-it",
+    "name": "Pedetti Yacht (Triveneto)",
+    "country": "IT",
+    "city": "Latisana",
+    "address": "Via del Coregolo 32, 33053 Aprilia Marittima",
+    "lat": 45.69278,
+    "lng": 13.06934,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.pedettiyacht.com/"
+  },
+  {
+    "id": "supermarine-latina-it",
+    "name": "SUPERMARINE LATINA",
+    "country": "IT",
+    "city": "Sabaudia",
+    "address": "SS 148 Pontina, Km 78.200, Latina",
+    "lat": 41.39632,
+    "lng": 13.00148,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://supermarine.it/"
+  },
+  {
+    "id": "supermarine-monza-it",
+    "name": "Supermarine Monza",
+    "country": "IT",
+    "city": "Monza",
+    "address": "Via Gerolamo Borgazzi 8, Monza",
+    "lat": 45.57407,
+    "lng": 9.2687,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://supermarine.it/"
+  },
+  {
+    "id": "supermarine-nautica-sud-it",
+    "name": "SUPERMARINE NAUTICA SUD",
+    "country": "IT",
+    "address": "Via Terragneta 72, Torre Annunizata",
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://supermarine.it/"
+  },
+  {
+    "id": "supermarine-palermo-it",
+    "name": "SUPERMARINE PALERMO",
+    "country": "IT",
+    "city": "Palermo",
+    "address": "Via Cala 52, Palermo",
+    "lat": 38.11914,
+    "lng": 13.36879,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://supermarine.it/"
+  },
+  {
+    "id": "supermarine-porto-rotondo-it",
+    "name": "SUPERMARINE PORTO ROTONDO",
+    "country": "IT",
+    "city": "Olbia",
+    "address": "Via del Molo 16, Porto Rotondo",
+    "lat": 41.02799,
+    "lng": 9.54633,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://supermarine.it/"
+  },
+  {
+    "id": "supermarine-rapallo-it",
+    "name": "SUPERMARINE RAPALLO",
+    "country": "IT",
+    "city": "Rapallo",
+    "address": "Molo Duca degli Abruzzi, Rapallo",
+    "lat": 44.34921,
+    "lng": 9.23161,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://supermarine.it/"
+  },
+  {
+    "id": "supermarine-taranto-it",
+    "name": "SUPERMARINE TARANTO",
+    "country": "IT",
+    "city": "Taranto",
+    "address": "Via per Massafra 82/84, Taranto",
+    "lat": 40.48115,
+    "lng": 17.22162,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://supermarine.it/"
+  },
+  {
+    "id": "supermarine-triveneto-it",
+    "name": "SUPERMARINE TRIVENETO",
+    "country": "IT",
+    "city": "Vicenza",
+    "address": "via Settecà 289, Vicenza",
+    "lat": 45.53266,
+    "lng": 11.58882,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://supermarine.it/"
+  },
+  {
+    "id": "supermarine-varazze-it",
+    "name": "SUPERMARINE VARAZZE",
+    "country": "IT",
+    "city": "Varazze",
+    "address": "Via Maestri d’Ascia 24, Varazze",
+    "lat": 44.35168,
+    "lng": 8.5655,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://supermarine.it/"
+  },
+  {
+    "id": "varazze-mare-srl-it",
+    "name": "Varazze Mare S.R.L",
+    "country": "IT",
+    "city": "Varazze",
+    "address": "via Cordari, 38 - Porto Marina di Varazze, Varazze",
+    "lat": 44.3593,
+    "lng": 8.57533,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.varazzemare.net/"
+  },
+  {
+    "id": "royal-marine-jo",
+    "name": "Royal Marine",
+    "country": "JO",
+    "city": "Aqaba Sub-District",
+    "address": "Tala Bay Area, Aqaba 77110",
+    "lat": 29.51007,
+    "lng": 35.10695,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://royalmarine.jo/"
+  },
+  {
+    "id": "royal-marine-ltd-jo",
+    "name": "Royal Marine Ltd.",
+    "country": "JO",
+    "city": "Dabouq",
+    "address": "Mecca St. 251, Amman, Jordan",
+    "lat": 31.97744,
+    "lng": 35.84352,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://royalmarineint.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/royal-marine-ltd-jordan"
+  },
+  {
+    "id": "ad-custom-yacht-jp",
+    "name": "Ad Custom Yacht",
+    "country": "JP",
+    "city": "Onomichi",
+    "address": "474-3, Innoshima Shigeicho Onomichi, Hiroshima, 722-2102",
+    "lat": 34.33809,
+    "lng": 133.15165,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://adcustomyacht.com/"
+  },
+  {
+    "id": "haunts-boat-and-service-jp",
+    "name": "HAUNTS BOAT&SERVICE",
+    "country": "JP",
+    "city": "Yokohama",
+    "address": "Marinaplaza 4F 4-2 SHIRAHO,KANAZAWA-KU,YOKOHAMA,KANAGAWA,JAPAN 2360007",
+    "lat": 35.37994,
+    "lng": 139.64623,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.haunts-bs.net/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/haunts-boat-service"
+  },
+  {
+    "id": "okazaki-yachts-jp",
+    "name": "Okazaki Yachts",
+    "country": "JP",
+    "city": "Nishinomiya",
+    "address": "4-16-1 NISHINOMIYAHAMA, NISHINOMIYA HYOGO",
+    "lat": 34.7177,
+    "lng": 135.33792,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.yachts.co.jp/"
+  },
+  {
+    "id": "dch-marine-korea-kr",
+    "name": "DCH MARINE Korea",
+    "country": "KR",
+    "city": "Seoul",
+    "address": "Seoul, South Korea",
+    "lat": 37.56668,
+    "lng": 126.97829,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "gin-a-co-ltd-kr",
+    "name": "Gin-A Co. Ltd",
+    "country": "KR",
+    "city": "Seongnam-si",
+    "address": "Suite 912, Dongbu Root Building, 36 Hwangsaeul-ro, 200 beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Korea Południowa",
+    "lat": 37.3826,
+    "lng": 127.1188,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://gina-shop.kr/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/gin-a-co-ltd---korea"
+  },
+  {
+    "id": "sungwoo-shipping-kr",
+    "name": "Sungwoo Shipping",
+    "country": "KR",
+    "city": "Busan",
+    "address": "#2207, 17, APEC-ro, Haeundae-gu, Busan",
+    "lat": 35.1653,
+    "lng": 129.13227,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.sungwooshipping.com/"
+  },
+  {
+    "id": "seas-and-deserts-kw",
+    "name": "Seas & Deserts",
+    "country": "KW",
+    "city": "Kuwait City",
+    "address": "Al-Rai, Block 1, St. 14, Kuwait City",
+    "lat": 29.37659,
+    "lng": 47.97015,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.seandeserts.com/"
+  },
+  {
+    "id": "seas-and-deserts-group-kw",
+    "name": "Seas & Deserts Group",
+    "country": "KW",
+    "city": "Rai",
+    "address": "Al Rai, Kuwait",
+    "lat": 29.31116,
+    "lng": 47.95287,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://seandeserts.com/"
+  },
+  {
+    "id": "caspy-boats-kz",
+    "name": "Caspy Boats",
+    "country": "KZ",
+    "city": "Almaty",
+    "address": "Zavetnaya 31, Turksibsky dstr., Almaty",
+    "lat": 43.23639,
+    "lng": 76.94573,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.caspyboats.kz/"
+  },
+  {
+    "id": "eurasia-st-llc-kz",
+    "name": "Eurasia ST LLC",
+    "country": "KZ",
+    "city": "Almaty",
+    "address": "Almaty, Tole bi str., 296",
+    "lat": 43.25198,
+    "lng": 76.88806,
+    "brandKeys": [
+      "galeon"
+    ],
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/eurasia-st-llp-kazakhstan"
+  },
+  {
+    "id": "sea-pros-yachts-lb",
+    "name": "Sea Pros Yachts",
+    "country": "LB",
+    "city": "Basta Tahta",
+    "address": "Dbayeh Main High Way, Beirut",
+    "lat": 33.88923,
+    "lng": 35.50256,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://seapros.com/"
+  },
+  {
+    "id": "hobio-centras-uab-serenika-lt",
+    "name": "Hobio Centras UAB „Serenika“",
+    "country": "LT",
+    "city": "Klaipėda",
+    "address": "Dubysos g. 25A, Klaipėda",
+    "lat": 55.69124,
+    "lng": 21.16061,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.hobiocentras.lt/"
+  },
+  {
+    "id": "hobiocentras-lt",
+    "name": "Hobiocentras",
+    "country": "LT",
+    "city": "Klaipėda",
+    "address": "Dubysos g. 25A, Klaipėda LT-93194",
+    "lat": 55.69124,
+    "lng": 21.16061,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://hobiocentras.lt/"
+  },
+  {
+    "id": "laivu-centrs-vilnius-lt",
+    "name": "Laivu Centrs Vilnius",
+    "country": "LT",
+    "city": "Vilnius",
+    "address": "Ukmergės 123a LT-08104, Vilnius",
+    "lat": 54.70289,
+    "lng": 25.26203,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://laivucentrs.lv/"
+  },
+  {
+    "id": "laivu-centrs-lv",
+    "name": "Laivu Centrs",
+    "country": "LV",
+    "city": "Riga",
+    "address": "Krasta 7, Rīga",
+    "lat": 56.93359,
+    "lng": 24.13591,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.laivucentrs.lv/"
+  },
+  {
+    "id": "laivu-centrs-riga-lv",
+    "name": "Laivu Centrs Riga",
+    "country": "LV",
+    "city": "Riga",
+    "address": "Eksporta iela 1A, LV-1010, Riga",
+    "lat": 56.95849,
+    "lng": 24.09778,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://laivucentrs.lv/"
+  },
+  {
+    "id": "laivu-centrs-riga-2-lv",
+    "name": "Laivu Centrs Riga 2",
+    "country": "LV",
+    "city": "Riga",
+    "address": "Birzes street 9A, Riga",
+    "lat": 56.9494,
+    "lng": 24.10518,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://laivucentrs.lv/"
+  },
+  {
+    "id": "aventura-boats-morocco-ma",
+    "name": "Aventura Boats Morocco",
+    "country": "MA",
+    "address": "Avenue Moulay Hicham 14 PL 92000 Tangier, Morocco",
+    "brandKeys": [
+      "galeon"
+    ],
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/aventura-boats-morocco"
+  },
+  {
+    "id": "hq-de-antonio-yachts-mc",
+    "name": "HQ De Antonio Yachts",
+    "country": "MC",
+    "address": "C/ del Avenir 8, 08006 Barcelona",
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.deantonioyachts.com/"
+  },
+  {
+    "id": "supermarine-monaco-mc",
+    "name": "Supermarine Monaco",
+    "country": "MC",
+    "city": "Monaco",
+    "address": "9 Av. J.F. Kennedy, 98000, Monaco",
+    "lat": 43.7363,
+    "lng": 7.42313,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://supermarine.it/"
+  },
+  {
+    "id": "atal-nautica-me",
+    "name": "Atal Nautica",
+    "country": "ME",
+    "city": "Vidrovan",
+    "address": "Prvomajska 4 85310 Budva, Mne",
+    "lat": 42.85167,
+    "lng": 18.91605,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://atal.si/"
+  },
+  {
+    "id": "newera-yachting-me",
+    "name": "NEWERA Yachting",
+    "country": "ME",
+    "city": "Tivat",
+    "address": "Porto Montenegro, Tivat",
+    "lat": 42.43357,
+    "lng": 18.69015,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://newera-yachting.com/"
+  },
+  {
+    "id": "thrace-labea-n-macedonia-mk",
+    "name": "Thrace Labea N. Macedonia",
+    "country": "MK",
+    "city": "Skopje",
+    "address": "Skopje",
+    "lat": 41.99609,
+    "lng": 21.4317,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://thracelabea.com/"
+  },
+  {
+    "id": "fapi-motors-ltd-mt",
+    "name": "Fapi Motors LTD",
+    "country": "MT",
+    "city": "Attard",
+    "address": "Focus Building, Mdina Road, Attard ATD 9037, Malta",
+    "lat": 35.88956,
+    "lng": 14.43992,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://fapimotors.com/"
+  },
+  {
+    "id": "promarine-ltd-mt",
+    "name": "Promarine Ltd",
+    "country": "MT",
+    "city": "Msida",
+    "address": "51/1 Antonio Sciortino Street, Msida",
+    "lat": 35.89569,
+    "lng": 14.48918,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://promarine.com.mt/"
+  },
+  {
+    "id": "seabrave-marine-mt",
+    "name": "Seabrave Marine",
+    "country": "MT",
+    "city": "San Ġwann",
+    "address": "33 J. F. Marks, San Ġwann",
+    "lat": 35.90798,
+    "lng": 14.48024,
+    "brandKeys": [
+      "parker"
+    ]
+  },
+  {
+    "id": "strand-marine-and-auto-systems-ltd-mt",
+    "name": "Strand Marine & Auto Systems Ltd",
+    "country": "MT",
+    "city": "Qormi",
+    "address": "Valdor Bldgs, Triq is-Sebh, Qormi QRM 9055",
+    "lat": 35.87746,
+    "lng": 14.47396,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.strandmarinemalta.com/"
+  },
+  {
+    "id": "akn-and-sons-ltd-mu",
+    "name": "AKN & SONS LTD",
+    "country": "MU",
+    "city": "Tamarin VCA",
+    "address": "5A Avenue des Marsoins, Morcellement Saltpans, Tamarin 90917",
+    "lat": -20.32922,
+    "lng": 57.37768,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://aknsons.mu/"
+  },
+  {
+    "id": "ocean-group-pvt-ltd-mv",
+    "name": "Ocean Group Pvt Ltd",
+    "country": "MV",
+    "city": "Malé",
+    "address": "H.Kudhilunboamaage I Galadhun Golhi, Male",
+    "lat": 4.17799,
+    "lng": 73.51074,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://oceangroup.mv/"
+  },
+  {
+    "id": "camino-al-mare-tulum-mx",
+    "name": "Camino Al Mare Tulum",
+    "country": "MX",
+    "city": "Centro",
+    "address": "Av Tulum 232 – B8 Manzana 12 SM 4 Cancún, Centro 77500",
+    "lat": 18.02716,
+    "lng": -92.77479,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://caminoalmare.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/camino-al-mare-tulum"
+  },
+  {
+    "id": "camino-al-mare-tulum-mx-2",
+    "name": "Camino Al Mare Tulum",
+    "country": "MX",
+    "city": "Mexico City",
+    "address": "Hidalgo 11560 Ciudad de México",
+    "lat": 19.43741,
+    "lng": -99.14666,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://caminoalmare.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/camino-al-mare"
+  },
+  {
+    "id": "performance-boats-acapulco-mx",
+    "name": "PERFORMANCE BOATS ACAPULCO",
+    "country": "MX",
+    "city": "Acapulco",
+    "address": "Fraccionamiento Las Playas, Acapulco",
+    "lat": 16.8361,
+    "lng": -99.91183,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://performanceboats.com.mx/"
+  },
+  {
+    "id": "performance-boats-cancun-mx",
+    "name": "PERFORMANCE BOATS CANCÚN",
+    "country": "MX",
+    "city": "Cancún",
+    "address": "Expo Plaza Los Alamos, Cancún",
+    "lat": 21.15275,
+    "lng": -86.84258,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://performanceboats.com.mx/"
+  },
+  {
+    "id": "performance-boats-ixtapa-mx",
+    "name": "PERFORMANCE BOATS IXTAPA",
+    "country": "MX",
+    "city": "Ixtapa",
+    "address": "Calle Veleros Esq. Botaderos, Ixtapa",
+    "lat": 16.80762,
+    "lng": -92.89865,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://performanceboats.com.mx/"
+  },
+  {
+    "id": "performance-boats-mexico-mx",
+    "name": "Performance Boats México",
+    "country": "MX",
+    "city": "Mexico City",
+    "address": "Antonio Dovali Jaime 75, Mexico City",
+    "lat": 19.3682,
+    "lng": -99.26065,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://performanceboats.com.mx/"
+  },
+  {
+    "id": "performance-boats-mexico-city-mx",
+    "name": "PERFORMANCE BOATS MEXICO CITY",
+    "country": "MX",
+    "city": "Mexico City",
+    "address": "Antonio Dovalí Jaime 75, CDMX",
+    "lat": 19.3682,
+    "lng": -99.26065,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://performanceboats.com.mx/"
+  },
+  {
+    "id": "performance-boats-puerto-vallarta-mx",
+    "name": "PERFORMANCE BOATS PUERTO VALLARTA",
+    "country": "MX",
+    "city": "San Luis Potosí City",
+    "address": "Villa Las Flores, C.P. 48335",
+    "lat": 22.21308,
+    "lng": -100.97249,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://performanceboats.com.mx/"
+  },
+  {
+    "id": "performance-boats-valle-de-bravo-mx",
+    "name": "PERFORMANCE BOATS VALLE DE BRAVO",
+    "country": "MX",
+    "city": "Avandaro",
+    "address": "Avandaro, Estado de México",
+    "lat": 19.16366,
+    "lng": -100.12938,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://performanceboats.com.mx/"
+  },
+  {
+    "id": "xtreme-machines-sdn-bhd-my",
+    "name": "XTREME MACHINES SDN BHD",
+    "country": "MY",
+    "city": "Bandar Puncak Alam",
+    "address": "Bandar Puncak Alam, Shah Alam",
+    "lat": 3.23816,
+    "lng": 101.40931,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://xtreme.com.my/"
+  },
+  {
+    "id": "sea-pros-yachts-ng",
+    "name": "Sea Pros Yachts",
+    "country": "NG",
+    "city": "Lagos",
+    "address": "Lagos, Nigeria",
+    "lat": 6.45506,
+    "lng": 3.39418,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://seapros.com/"
+  },
+  {
+    "id": "maspor-marine-ni",
+    "name": "MASPOR MARINE",
+    "country": "NI",
+    "city": "Managua",
+    "address": "Camino de Oriente, Managua, Nicaragua",
+    "lat": 12.11149,
+    "lng": -86.25608,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://maspor-marine.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/maspor-marine-nicaragua"
+  },
+  {
+    "id": "holland-sport-boat-centre-nl",
+    "name": "Holland Sport Boat Centre",
+    "country": "NL",
+    "city": "Amsterdam",
+    "address": "Zuiderzeeweg 6D, 1095 KG Amsterdam",
+    "lat": 52.36918,
+    "lng": 4.96441,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://hollandsport.nl/"
+  },
+  {
+    "id": "navis-yachts-nl",
+    "name": "NAVIS YACHTS",
+    "country": "NL",
+    "city": "Hellevoetsluis",
+    "address": "Nieuwe Zeedijk 1, 3221 LZ Hellevoetsluis, Nederland",
+    "lat": 51.82432,
+    "lng": 4.12358,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://navis-yachting.nl/en/"
+  },
+  {
+    "id": "orange-yachting-nl",
+    "name": "Orange Yachting",
+    "country": "NL",
+    "city": "Sassenheim",
+    "address": "Sassenheim, Netherlands",
+    "lat": 52.22464,
+    "lng": 4.51992,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.orangeyachting.nl/"
+  },
+  {
+    "id": "bathuset-kristiansand-as-no",
+    "name": "Båthuset Kristiansand AS",
+    "country": "NO",
+    "city": "Kristiansand",
+    "address": "Lumberveien 35d, 46214 Kristiansand",
+    "lat": 58.12395,
+    "lng": 7.97197,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://bathuset.no/"
+  },
+  {
+    "id": "bergen-marine-as-no",
+    "name": "Bergen Marine AS",
+    "country": "NO",
+    "city": "Bergen",
+    "address": "Grimstadvegen 93, Søreidgrend 5252 Bergen",
+    "lat": 60.31591,
+    "lng": 5.25539,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://bergenmarine.no/"
+  },
+  {
+    "id": "galeon-norge-as-no",
+    "name": "Galeon Norge AS",
+    "country": "NO",
+    "address": "8GMQ+J8G Grimstad, Norwegia",
+    "brandKeys": [
+      "galeon"
+    ]
+  },
+  {
+    "id": "grimstad-badsenter-no",
+    "name": "Grimstad Bådsenter",
+    "country": "NO",
+    "city": "Grimstad",
+    "address": "Pharoes vei 5, 4877 Grimstad",
+    "lat": 58.34452,
+    "lng": 8.57736,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.grimstadbaadsenter.no/"
+  },
+  {
+    "id": "kragstad-as-no",
+    "name": "Kragstad AS",
+    "country": "NO",
+    "city": "Høvik",
+    "address": "Tornsangerveien 25, Fornebu",
+    "lat": 59.89606,
+    "lng": 10.59944,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://kragstad.no/"
+  },
+  {
+    "id": "european-boats-nz",
+    "name": "European Boats",
+    "country": "NZ",
+    "city": "Pauanui",
+    "address": "PO Box 432 Pauanui, Pauanui",
+    "lat": -37.02427,
+    "lng": 175.86481,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.europeanboats.co.nz/"
+  },
+  {
+    "id": "sports-marine-auckland-nz",
+    "name": "SPORTS MARINE AUCKLAND",
+    "country": "NZ",
+    "city": "Auckland",
+    "address": "131 Westhaven Drive Westhaven",
+    "lat": -36.83591,
+    "lng": 174.74295,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://sportsmarine.co.nz/"
+  },
+  {
+    "id": "sports-marine-christchurch-nz",
+    "name": "SPORTS MARINE CHRISTCHURCH",
+    "country": "NZ",
+    "city": "Christchurch",
+    "address": "507 Moorhouse Avenue, Christchurch",
+    "lat": -43.53976,
+    "lng": 172.65234,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://sportsmarine.co.nz/"
+  },
+  {
+    "id": "de-antonio-panama-pa",
+    "name": "De Antonio Panama",
+    "country": "PA",
+    "city": "Panama City",
+    "address": "Panama City",
+    "lat": 8.97145,
+    "lng": -79.53418,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.deantonioyachts.com/"
+  },
+  {
+    "id": "elite-yachts-pa",
+    "name": "Elite Yachts",
+    "country": "PA",
+    "city": "San Francisco",
+    "address": "Oceanía Business Plaza, Torre 2000, Panamá",
+    "lat": 8.97608,
+    "lng": -79.50759,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://eliteyachts.co/"
+  },
+  {
+    "id": "maspor-marine-pa",
+    "name": "MASPOR MARINE",
+    "country": "PA",
+    "city": "San Francisco",
+    "address": "Calle 50 Edificio Rita Angelica, San Francisco, Panama, Panama.",
+    "lat": 8.98912,
+    "lng": -79.50587,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://maspor-marine.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/maspor-marine-panama"
+  },
+  {
+    "id": "asia-marine-yacht-services-ph",
+    "name": "ASIA MARINE YACHT SERVICES",
+    "country": "PH",
+    "city": "Porac",
+    "address": "Unit 8, G/F, Aberdeen Marina Tower, 8 Shum Wan Rd, Aberdeen, Hong Kong",
+    "lat": 15.11502,
+    "lng": 120.56485,
+    "brandKeys": [
+      "galeon"
+    ],
+    "servedCountries": [
+      "HK",
+      "ID",
+      "TW"
+    ],
+    "website": "https://asiamarine.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/asia-marine-yacht-services-limited---hong-kong"
+  },
+  {
+    "id": "dch-marine-philippines-ph",
+    "name": "DCH MARINE PHILIPPINES",
+    "country": "PH",
+    "city": "Manila",
+    "address": "Manila, Philippines",
+    "lat": 14.59045,
+    "lng": 120.98036,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "galeon-yachts-pl",
+    "name": "Galeon Yachts",
+    "country": "PL",
+    "city": "Rotmanka",
+    "address": "Starogardzka 22, 83-010 Straszyn",
+    "lat": 54.27918,
+    "lng": 18.59084,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.galeon.yachts/"
+  },
+  {
+    "id": "nautica-baza-marina-pl",
+    "name": "Nautica Baza Marina",
+    "country": "PL",
+    "city": "Rydzewo",
+    "address": "ul. Mazurska 98, 11-513 Rydzewo",
+    "lat": 53.93068,
+    "lng": 22.35334,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://centrumnautica.pl/"
+  },
+  {
+    "id": "nautica-baza-nautica-pl",
+    "name": "Nautica Baza Nautica",
+    "country": "PL",
+    "city": "Mikołajki",
+    "address": "pl. Kościelny 1 11-730 Mikołajki",
+    "lat": 53.8026,
+    "lng": 21.56991,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://centrumnautica.pl/"
+  },
+  {
+    "id": "nautica-boats-pl",
+    "name": "Nautica Boats",
+    "country": "PL",
+    "city": "Rydzewo",
+    "address": "Mazurska 98 11-513, Rydzewo",
+    "lat": 53.96567,
+    "lng": 21.76047,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.nauticaboatsservice.pl/"
+  },
+  {
+    "id": "nautica-boats-service-pl",
+    "name": "Nautica Boats Service",
+    "country": "PL",
+    "city": "Rydzewo",
+    "address": "Mazurska 98, 11-513 Rydzewo",
+    "lat": 53.96567,
+    "lng": 21.76047,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.centrumnautica.pl/"
+  },
+  {
+    "id": "nautica-centrum-motorowodne-pl",
+    "name": "Nautica Centrum Motorowodne",
+    "country": "PL",
+    "city": "Miłki",
+    "address": "Rydzewo, Ul. Mazurska 98, Miłki",
+    "lat": 53.94243,
+    "lng": 21.87309,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://centrumnautica.pl/"
+  },
+  {
+    "id": "nautica-sol-marina-pl",
+    "name": "Nautica Sol Marina",
+    "country": "PL",
+    "city": "Wiślinka",
+    "address": "ul. Łąkowa 83-011 Wiślinka",
+    "lat": 54.33956,
+    "lng": 18.80628,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://centrumnautica.pl/"
+  },
+  {
+    "id": "opensea-pl",
+    "name": "OpenSea",
+    "country": "PL",
+    "city": "Gdynia",
+    "address": "Zygmunta Augusta 5/A25, Gdynia",
+    "lat": 54.52021,
+    "lng": 18.54027,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.opensea.com.pl/"
+  },
+  {
+    "id": "performance-marine-pl",
+    "name": "Performance Marine",
+    "country": "PL",
+    "city": "Szczecin",
+    "address": "Przestrzenna 76, Szczecin",
+    "lat": 53.39726,
+    "lng": 14.66104,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.performancemarine.pl/"
+  },
+  {
+    "id": "prime-power-pl",
+    "name": "Prime Power",
+    "country": "PL",
+    "city": "Łódź Voivodeship",
+    "address": "Ul. Rokicińska 142 lok 7A, Łódź",
+    "lat": 51.77282,
+    "lng": 19.47849,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.e-primepower.com.pl/"
+  },
+  {
+    "id": "prime-power-pl-2",
+    "name": "Prime Power",
+    "country": "PL",
+    "city": "Siemiany",
+    "address": "Ekomarina Siemiany, Siemiany",
+    "lat": 53.73811,
+    "lng": 19.58728,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.e-primepower.com.pl/"
+  },
+  {
+    "id": "solna-boats-pl",
+    "name": "Solna Boats",
+    "country": "PL",
+    "city": "Kołobrzeg",
+    "address": "Warzelnicza 1, Kołobrzeg",
+    "lat": 54.17961,
+    "lng": 15.55965,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.solnaboats.pl/"
+  },
+  {
+    "id": "super-yachts-elk-pl",
+    "name": "Super Yachts Ełk",
+    "country": "PL",
+    "city": "Elk",
+    "address": "Mickiewicza 13, 19-300, Ełk",
+    "lat": 53.82459,
+    "lng": 22.34884,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://superyachts.pl/"
+  },
+  {
+    "id": "super-yachts-gdansk-pl",
+    "name": "Super Yachts Gdańsk",
+    "country": "PL",
+    "city": "Wiślinka",
+    "address": "ul. Piaskowa 1-3, Wiślinka",
+    "lat": 54.33061,
+    "lng": 18.8006,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://superyachts.pl/"
+  },
+  {
+    "id": "super-yachts-gdynia-pl",
+    "name": "Super Yachts Gdynia",
+    "country": "PL",
+    "city": "Gdynia",
+    "address": "ul. A.Hryniewickiego 10, 81-340 Gdynia",
+    "lat": 54.52216,
+    "lng": 18.55305,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://superyachts.pl/"
+  },
+  {
+    "id": "super-yachts-warszawa-pl",
+    "name": "Super Yachts Warszawa",
+    "country": "PL",
+    "city": "Warsaw",
+    "address": "Puławska 145 02-715 Warszawa",
+    "lat": 52.181,
+    "lng": 21.02345,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://superyachts.pl/"
+  },
+  {
+    "id": "alphayate-pt",
+    "name": "ALPHAYATE",
+    "country": "PT",
+    "city": "Setúbal",
+    "address": "Parque Industrial Sapec Bay 2910-567 Setúbal",
+    "lat": 38.4967,
+    "lng": -8.82717,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://alphayate.com/"
+  },
+  {
+    "id": "argo-yachting-pt",
+    "name": "Argo Yachting",
+    "country": "PT",
+    "address": "Unit 1 The Saltings Swanwick Marina Bidge Road Swanwick Southampton SO21 1F",
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://argoyachting.com/"
+  },
+  {
+    "id": "lux-yachts-pt",
+    "name": "Lux Yachts",
+    "country": "PT",
+    "city": "Quarteira",
+    "address": "Marina de Vilamoura, Villamoura",
+    "lat": 37.10816,
+    "lng": -8.1186,
+    "brandKeys": [
+      "parker"
+    ]
+  },
+  {
+    "id": "yi-yacht-international-pt",
+    "name": "Y.I. Yacht International",
+    "country": "PT",
+    "city": "Cascais",
+    "address": "Marina de Cascais, Terraço 5, 2750-800 Cascais",
+    "lat": 38.69689,
+    "lng": -9.42045,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://yb-nauticgroup.com/"
+  },
+  {
+    "id": "seas-and-deserts-group-qa",
+    "name": "Seas & Deserts Group",
+    "country": "QA",
+    "city": "Doha",
+    "address": "Al Sadd, Doha, Qatar",
+    "lat": 25.27818,
+    "lng": 51.5019,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://seandeserts.com/"
+  },
+  {
+    "id": "marine-shop-ro",
+    "name": "Marine Shop",
+    "country": "RO",
+    "city": "Giurgiu",
+    "address": "Stefan Karadja Str 10, Ruse",
+    "lat": 43.88827,
+    "lng": 26.0064,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.nmmarine.ro/"
+  },
+  {
+    "id": "thrace-labea-romania-ro",
+    "name": "Thrace Labea Romania",
+    "country": "RO",
+    "city": "Bucharest",
+    "address": "Bucharest",
+    "lat": 44.43614,
+    "lng": 26.10268,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://thracelabea.com/"
+  },
+  {
+    "id": "atal-nautica-rs",
+    "name": "Atal Nautica",
+    "country": "RS",
+    "city": "Cukarica Urban Municipality",
+    "address": "Generala Milutina Vlajica 6 Beograd 11000",
+    "lat": 44.76068,
+    "lng": 20.40915,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://atal.si/"
+  },
+  {
+    "id": "ctc-unit-doo-rs",
+    "name": "CTC Unit Doo",
+    "country": "RS",
+    "city": "Rakovica Urban Municipality",
+    "address": "Nicifora Ninkovica 5/2, 11000 Belgrade",
+    "lat": 44.72082,
+    "lng": 20.42907,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://nautika.ctc-unit.com/"
+  },
+  {
+    "id": "sea-pros-yachts-sa",
+    "name": "Sea Pros Yachts",
+    "country": "SA",
+    "city": "Jeddah",
+    "address": "Jeddah, Saudi Arabia",
+    "lat": 21.55044,
+    "lng": 39.17424,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://seapros.com/"
+  },
+  {
+    "id": "ps-marin-sweden-ab-se",
+    "name": "PS Marin Sweden AB",
+    "country": "SE",
+    "city": "Ekerö kommun",
+    "address": "Domherrevägen 19B, 178 39 Ekerö, Szwecja",
+    "lat": 59.28595,
+    "lng": 17.76316,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://psmarin.se/om-oss/"
+  },
+  {
+    "id": "seacastle-ab-gothenburg-se",
+    "name": "SeaCastle AB Gothenburg",
+    "country": "SE",
+    "city": "Gothenburg",
+    "address": "Bjölavägen 15, 421 66 Västra Frölunda",
+    "lat": 57.62402,
+    "lng": 11.90564,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://seacastle.se/"
+  },
+  {
+    "id": "seacastle-ab-stockholm-se",
+    "name": "SeaCastle AB Stockholm",
+    "country": "SE",
+    "city": "Stockby",
+    "address": "Varvsvägen 1, 181 46 Lidingö",
+    "lat": 59.36999,
+    "lng": 18.16242,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://seacastle.se/"
+  },
+  {
+    "id": "skanstull-marin-se",
+    "name": "Skanstull Marin",
+    "country": "SE",
+    "city": "Stockholm",
+    "address": "Stockholm, Sweden",
+    "lat": 59.32512,
+    "lng": 18.07109,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.skanstullmarin.se/"
+  },
+  {
+    "id": "asia-marine-yacht-services-sg",
+    "name": "ASIA MARINE YACHT SERVICES",
+    "country": "SG",
+    "city": "Singapore",
+    "address": "11 Cove Drive, #02-04, Sentosa One Degree 15 Marina Club, Singapore 098497",
+    "lat": 1.24587,
+    "lng": 103.83982,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://asiamarine.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/asia-marine-yacht-services-limited---singapore"
+  },
+  {
+    "id": "dch-marine-singapore-sg",
+    "name": "DCH MARINE Singapore",
+    "country": "SG",
+    "city": "Singapore",
+    "address": "One15 Marine, Sentosa Cove, #02-02",
+    "lat": 1.24811,
+    "lng": 103.84061,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "neptune-yacht-sg",
+    "name": "Neptune Yacht",
+    "country": "SG",
+    "address": "1, Tuas Siuth Ave 6#1-18, Singapore",
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.neptune-yacht.com/"
+  },
+  {
+    "id": "atal-nautica-si",
+    "name": "Atal Nautica",
+    "country": "SI",
+    "address": "Bukovžlak 65 d 3000 Celije",
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://atal.si/"
+  },
+  {
+    "id": "jucca-nautika-si",
+    "name": "Jucca Nautika",
+    "country": "SI",
+    "city": "Ljubljana",
+    "address": "CESTA V MESTNI LOG 88, LJUBLJANA",
+    "lat": 46.03477,
+    "lng": 14.48002,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.jucca-nautica.si/"
+  },
+  {
+    "id": "newera-yachting-ljubljana-si",
+    "name": "NEWERA Yachting Ljubljana",
+    "country": "SI",
+    "city": "Žuleva vas",
+    "address": "Celarčeva 12, 1000 Ljubljana",
+    "lat": 46.04834,
+    "lng": 14.45793,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://newera-yachting.com/"
+  },
+  {
+    "id": "newera-yachting-portoroz-si",
+    "name": "NEWERA Yachting Portorož",
+    "country": "SI",
+    "city": "Seča / Sezza",
+    "address": "Marina Portorož",
+    "lat": 45.50455,
+    "lng": 13.59722,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://newera-yachting.com/"
+  },
+  {
+    "id": "aventura-lifestyle-sro-sk",
+    "name": "Aventura Lifestyle s.r.o.",
+    "country": "SK",
+    "city": "Bratislava",
+    "address": "Bajkalská 29/C, 82101 Bratislava, Slovakia",
+    "lat": 48.15105,
+    "lng": 17.14939,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.aventuraboats.sk/"
+  },
+  {
+    "id": "wiking-yacht-club-slovakia-sk",
+    "name": "Wiking Yacht Club Slovakia",
+    "country": "SK",
+    "city": "Bratislava",
+    "address": "Bratislava, Slovakia",
+    "lat": 48.1435,
+    "lng": 17.10829,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://wiking.hu/"
+  },
+  {
+    "id": "south-bank-marina-tc",
+    "name": "South Bank Marina",
+    "country": "TC",
+    "city": "Providenciales",
+    "address": "1 Long Bay Hwy. Providenciales",
+    "lat": 21.76364,
+    "lng": -72.17531,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://southbank.tc/"
+  },
+  {
+    "id": "asia-marine-yacht-services-th",
+    "name": "ASIA MARINE YACHT SERVICES",
+    "country": "TH",
+    "city": "Ko Kaeo",
+    "address": "20/35, Moo.2, Phuket Boat Lagoon Marina, Thepkrasattri Road, Muang District, Phuket 83000, Thailand",
+    "lat": 7.96175,
+    "lng": 98.38674,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://asiamarine.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/asia-marine-yacht-services-limited---thailand"
+  },
+  {
+    "id": "flow-yacht-club-th",
+    "name": "Flow Yacht Club",
+    "country": "TH",
+    "city": "Bangkok",
+    "address": "1 Ratchadapisek Rd., Yannawa, Bangkok 10120",
+    "lat": 13.71735,
+    "lng": 100.51352,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "servedCountries": [
+      "ID"
+    ],
+    "website": "https://flowyacht.club/"
+  },
+  {
+    "id": "marinexplorer-th",
+    "name": "MarineXplorer",
+    "country": "TH",
+    "city": "Bangkok",
+    "address": "180/24 Soi Sukhumvit 54, Bangkok",
+    "lat": 13.70101,
+    "lng": 100.59932,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.marine-xplorer.com/"
+  },
+  {
+    "id": "motor-field-bangkok-th",
+    "name": "Motor Field Bangkok",
+    "country": "TH",
+    "address": "Rama 2 Road, Samutsakorn",
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://motorfield.com/"
+  },
+  {
+    "id": "motor-field-pattaya-th",
+    "name": "Motor Field Pattaya",
+    "country": "TH",
+    "city": "Ban Na Chom Thian",
+    "address": "Na-Jomtien, Sattahip, Chonburi",
+    "lat": 12.83644,
+    "lng": 100.90633,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://motorfield.com/"
+  },
+  {
+    "id": "motor-field-phuket-th",
+    "name": "Motor Field Phuket",
+    "country": "TH",
+    "city": "Si Sunthon",
+    "address": "Tumbon Ko-Kaeo, Muang Phuket",
+    "lat": 8.05797,
+    "lng": 98.27362,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://motorfield.com/"
+  },
+  {
+    "id": "deniz-yatcilik-ve-turizm-tic-ve-san-ltd-sti-tr",
+    "name": "Deniz Yatcilik ve Turizm Tic. Ve San. Ltd. Sti",
+    "country": "TR",
+    "city": "Beşiktaş",
+    "address": "Tepecik Yolu No 82 Etiler 34337 Beşiktaş / İstanbul / Türkiye",
+    "lat": 41.08736,
+    "lng": 29.03291,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.denizyatcilik.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/deniz-yatcilik-ve-turizm-tic-ve-san-ltd-sti---turkey"
+  },
+  {
+    "id": "galeon-yachting-istanbul-tr",
+    "name": "Galeon Yachting (Istanbul)",
+    "country": "TR",
+    "city": "Pendik",
+    "address": "Pendik Marina, Istanbul",
+    "lat": 40.87141,
+    "lng": 29.23231,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.galeonyachting.com/"
+  },
+  {
+    "id": "mmp-motorlu-araclar-ve-yatcilik-tr",
+    "name": "MMP Motorlu Araclar ve Yatcilik",
+    "country": "TR",
+    "city": "Kadıköy",
+    "address": "Münir Nurettin Selçuk, cad.nr 7/2, Fenerbahce",
+    "lat": 40.96961,
+    "lng": 29.03757,
+    "brandKeys": [
+      "parker"
+    ]
+  },
+  {
+    "id": "nautique-yachting-tr",
+    "name": "Nautique Yachting",
+    "country": "TR",
+    "city": "Kadıköy",
+    "address": "Kalamis Kadikoy - Istanbul",
+    "lat": 40.97022,
+    "lng": 29.03382,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://nautique-yachting.com/"
+  },
+  {
+    "id": "dch-marine-taiwan-tw",
+    "name": "DCH MARINE TAIWAN",
+    "country": "TW",
+    "city": "Taipei",
+    "address": "Taipei, Taiwan",
+    "lat": 25.03752,
+    "lng": 121.56368,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://dchmarine.com/"
+  },
+  {
+    "id": "poseidon-yachts-tw",
+    "name": "Poseidon Yachts",
+    "country": "TW",
+    "city": "Taipei",
+    "address": "No.178, Sec. 2, Nanjing E. Road., Taipei",
+    "lat": 25.05163,
+    "lng": 121.55907,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.poseidon-yachts.com/"
+  },
+  {
+    "id": "kalyna-boats-ua",
+    "name": "Kalyna Boats",
+    "country": "UA",
+    "city": "Kyiv",
+    "address": "Romana Shukhevycha Ave, Kyiv",
+    "lat": 50.49426,
+    "lng": 30.55206,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.kalynaboats.com.ua/"
+  },
+  {
+    "id": "private-enterprice-trio-ua",
+    "name": "Private Enterprice TRIO",
+    "country": "UA",
+    "city": "Kyiv",
+    "address": "Khmelnetskogo,32 01030 Kiev",
+    "lat": 50.46734,
+    "lng": 30.45188,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.galeonboats.com.ua/"
+  },
+  {
+    "id": "regent-yachts-ua",
+    "name": "Regent Yachts",
+    "country": "UA",
+    "address": "101, Stolychne Highway, 03045 Kyjv",
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://regentyachts.com.ua/"
+  },
+  {
+    "id": "hussar-yachts-us",
+    "name": "Hussar Yachts",
+    "country": "US",
+    "city": "Tampa",
+    "address": "Suite #102, 101 S. 12th St., Tampa",
+    "lat": 27.94704,
+    "lng": -82.44683,
+    "brandKeys": [
+      "parker"
+    ],
+    "website": "http://www.hussaryachts.com/"
+  },
+  {
+    "id": "marine-connection-fort-lauderdale-us",
+    "name": "Marine Connection (Fort Lauderdale)",
+    "country": "US",
+    "city": "Fort Lauderdale",
+    "address": "2500 S Federal Hwy, Fort Lauderdale, FL",
+    "lat": 26.09187,
+    "lng": -80.13636,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.marineconnection.com/"
+  },
+  {
+    "id": "marine-connection-islamorada-us",
+    "name": "Marine Connection (Islamorada)",
+    "country": "US",
+    "city": "Islamorada",
+    "address": "81219 Overseas Hwy, Islamorada, FL 33036",
+    "lat": 24.91095,
+    "lng": -80.64362,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.marineconnection.com/"
+  },
+  {
+    "id": "marine-connection-miami-us",
+    "name": "Marine Connection (Miami)",
+    "country": "US",
+    "city": "Miami",
+    "address": "5700 NW 27th Ave, Miami, FL 33142",
+    "lat": 25.82702,
+    "lng": -80.24134,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.marineconnection.com/"
+  },
+  {
+    "id": "marine-connection-stuart-us",
+    "name": "Marine Connection (Stuart)",
+    "country": "US",
+    "city": "Stuart",
+    "address": "2600 SE Monterey Rd, Stuart, FL 34996",
+    "lat": 27.18512,
+    "lng": -80.22656,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.marineconnection.com/"
+  },
+  {
+    "id": "marine-connection-vero-beach-us",
+    "name": "Marine Connection (Vero Beach)",
+    "country": "US",
+    "city": "Vero Beach",
+    "address": "700 US-1, Vero Beach, FL 32962",
+    "lat": 27.61447,
+    "lng": -80.38592,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.marineconnection.com/"
+  },
+  {
+    "id": "marine-connection-west-palm-beach-us",
+    "name": "Marine Connection (West Palm Beach)",
+    "country": "US",
+    "city": "West Palm Beach",
+    "address": "1520 N Old Dixie Hwy, West Palm Beach, FL",
+    "lat": 26.71536,
+    "lng": -80.05329,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.marineconnection.com/"
+  },
+  {
+    "id": "marinemax-amityville-us",
+    "name": "MARINEMAX AMITYVILLE",
+    "country": "US",
+    "city": "Village of Amityville",
+    "address": "144 Ocean Avenue, Amityville, NY 11701",
+    "lat": 40.66548,
+    "lng": -73.41492,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-boston-us",
+    "name": "MARINEMAX BOSTON",
+    "country": "US",
+    "city": "Quincy",
+    "address": "64 Washington Court, Quincy, MA 02169",
+    "lat": 42.25024,
+    "lng": -70.97541,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-brick-us",
+    "name": "MARINEMAX BRICK",
+    "country": "US",
+    "city": "Brick Township",
+    "address": "1500 Riverside Drive North, Brick Township, NJ",
+    "lat": 40.10066,
+    "lng": -74.0953,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-charleston-us",
+    "name": "MARINEMAX CHARLESTON",
+    "country": "US",
+    "city": "Charleston",
+    "address": "152 Sportsman Island Dr. Charleston, SC 29492",
+    "lat": 32.87567,
+    "lng": -79.9322,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-clearwater-us",
+    "name": "MARINEMAX CLEARWATER",
+    "country": "US",
+    "city": "Clearwater",
+    "address": "Highway 19 North, Clearwater, FL 33764",
+    "lat": 27.93806,
+    "lng": -82.73041,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-cocoa-us",
+    "name": "MARINEMAX COCOA",
+    "country": "US",
+    "city": "Cocoa",
+    "address": "1410 West King Street, Cocoa, FL 32922",
+    "lat": 28.35566,
+    "lng": -80.73253,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-dallas-us",
+    "name": "MARINEMAX DALLAS",
+    "country": "US",
+    "city": "Lewisville",
+    "address": "1490 North Stemmons Freeway, Lewisville, TX",
+    "lat": 33.06384,
+    "lng": -97.01502,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-dallas-yacht-center-us",
+    "name": "MARINEMAX DALLAS YACHT CENTER",
+    "country": "US",
+    "city": "Lewisville",
+    "address": "1481 E Hill Park Rd, Lewisville, TX 75056",
+    "lat": 33.07271,
+    "lng": -96.92148,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-danvers-us",
+    "name": "MARINEMAX DANVERS",
+    "country": "US",
+    "city": "Danvers",
+    "address": "10 Hutchinson Dr, Danvers, MA 01923",
+    "lat": 42.55293,
+    "lng": -70.93268,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-excelsior-us",
+    "name": "MARINEMAX EXCELSIOR",
+    "country": "US",
+    "city": "Excelsior",
+    "address": "141 Minnetonka Blvd, Excelsior, MN 55331",
+    "lat": 44.90417,
+    "lng": -93.55909,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-fort-myers-us",
+    "name": "MARINEMAX FORT MYERS",
+    "country": "US",
+    "city": "Fort Myers",
+    "address": "14030 McGregor Boulevard, Fort Myers, FL 33919",
+    "lat": 26.59417,
+    "lng": -81.89173,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-ft-walton-beach-us",
+    "name": "MARINEMAX FT. WALTON BEACH",
+    "country": "US",
+    "city": "Fort Walton Beach",
+    "address": "14 Miracle Strip Parkway Southwest, FL 32548",
+    "lat": 30.41498,
+    "lng": -86.62056,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-grand-lake-us",
+    "name": "MARINEMAX GRAND LAKE",
+    "country": "US",
+    "city": "Delaware County",
+    "address": "28100 OK-125, Monkey Island, OK 74331",
+    "lat": 36.59318,
+    "lng": -94.87684,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-greenville-us",
+    "name": "MARINEMAX GREENVILLE",
+    "country": "US",
+    "city": "Gantt",
+    "address": "14 Burty Road, Greenville, SC 29605",
+    "lat": 34.79022,
+    "lng": -82.41979,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-gulf-shores-us",
+    "name": "MARINEMAX GULF SHORES",
+    "country": "US",
+    "city": "Gulf Shores",
+    "address": "3829 Gulf Shores Parkway, AL 36542",
+    "lat": 30.3036,
+    "lng": -87.6839,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-houston-us",
+    "name": "MARINEMAX HOUSTON",
+    "country": "US",
+    "city": "Seabrook",
+    "address": "3001 Nasa parkway, Seabrook, TX 77586",
+    "lat": 29.5599,
+    "lng": -95.03963,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-huntington-us",
+    "name": "MARINEMAX HUNTINGTON",
+    "country": "US",
+    "city": "Town of Huntington",
+    "address": "155 West Shore Road, Huntington, NY 11743",
+    "lat": 40.88912,
+    "lng": -73.42374,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-inc-us",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Afton",
+    "address": "451107 E. 320 Road, Afton, Oklahoma 74331",
+    "lat": 36.69391,
+    "lng": -94.96287,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-afton"
+  },
+  {
+    "id": "marinemax-inc-us-2",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Baltimore",
+    "address": "1800 S. Clinton Street, Baltimore, Maryland 21224",
+    "lat": 39.27133,
+    "lng": -76.57087,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-baltimore"
+  },
+  {
+    "id": "marinemax-inc-us-3",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Bayport",
+    "address": "200 Fifth Avenue South, Bayport, Minnesota 55003",
+    "lat": 45.02126,
+    "lng": -92.78132,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-bayport"
+  },
+  {
+    "id": "marinemax-inc-us-4",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Brick Township",
+    "address": "1500 Riverside, Brick, New Jersey 08724",
+    "lat": 40.10066,
+    "lng": -74.0953,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-new"
+  },
+  {
+    "id": "marinemax-inc-us-5",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Clearwater",
+    "address": "18025 US Hwy 19 N, Clearwater, FL 33764, Stany Zjednoczone",
+    "lat": 27.93607,
+    "lng": -82.72971,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-inc---usa"
+  },
+  {
+    "id": "marinemax-inc-us-6",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Cumming",
+    "address": "1860 Bald Ridge Marina Road, Cumming, Georgia 30041",
+    "lat": 34.20936,
+    "lng": -84.123,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-cumming"
+  },
+  {
+    "id": "marinemax-inc-us-7",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Grasonville",
+    "address": "106 Wells Cove Road, Grasonville, Maryland 21638",
+    "lat": 38.96683,
+    "lng": -76.24326,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-grasonville"
+  },
+  {
+    "id": "marinemax-inc-us-8",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Hialeah",
+    "address": "700 N.E. 79th Street, Miami, Florida 33138",
+    "lat": 25.8453,
+    "lng": -80.26189,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-2"
+  },
+  {
+    "id": "marinemax-inc-us-9",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Lake Ozark",
+    "address": "3070 Bagnell Dam Blvd., Lake Ozark, Missouri 65049",
+    "lat": 38.18009,
+    "lng": -92.62651,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-lake-ozark"
+  },
+  {
+    "id": "marinemax-inc-us-10",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Lewisville",
+    "address": "1490 N Stemmons FWY, Lewisville, Texas 75067-2505",
+    "lat": 33.06385,
+    "lng": -97.014,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-key-largo"
+  },
+  {
+    "id": "marinemax-inc-us-11",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Naples",
+    "address": "1146 6th Avenue South, Naples, Florida 34102",
+    "lat": 26.14105,
+    "lng": -81.79168,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-fort-myers"
+  },
+  {
+    "id": "marinemax-inc-us-12",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Panama City Beach",
+    "address": "3605 Thomas Drive, Panama City, Florida 32408",
+    "lat": 30.14465,
+    "lng": -85.74801,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-panama-city"
+  },
+  {
+    "id": "marinemax-inc-us-13",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Pensacola",
+    "address": "84 W. Airport Blvd., Pensacola, Florida 32503",
+    "lat": 30.48139,
+    "lng": -87.22353,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-pensacola"
+  },
+  {
+    "id": "marinemax-inc-us-14",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Pompano Beach",
+    "address": "700 South Federal Highway, Pompano Beach, Florida 33062",
+    "lat": 26.22489,
+    "lng": -80.10301,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-pompano-beach"
+  },
+  {
+    "id": "marinemax-inc-us-15",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Port Clinton",
+    "address": "1991 N.E. Catawba Road, Port Clinton, Ohio 43452",
+    "lat": 41.512,
+    "lng": -82.93769,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-port-clinton"
+  },
+  {
+    "id": "marinemax-inc-us-16",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "San Diego",
+    "address": "2540 Shelter Island Drive San Diego, California 92106",
+    "lat": 32.72081,
+    "lng": -117.22651,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/alexander-marine-usa"
+  },
+  {
+    "id": "marinemax-inc-us-17",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Sarasota",
+    "address": "1601 Ken Thompson Parkway, Sarasota, Florida 34236",
+    "lat": 27.33262,
+    "lng": -82.57958,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-sarasota"
+  },
+  {
+    "id": "marinemax-inc-us-18",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Seabrook",
+    "address": "3001 NASA Parkway, Seabrook, Texas 77586",
+    "lat": 29.5599,
+    "lng": -95.03963,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-seabrook"
+  },
+  {
+    "id": "marinemax-inc-us-19",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Somers Point",
+    "address": "600 Bay Avenue, Somers Point, New Jersey 08244",
+    "lat": 39.31467,
+    "lng": -74.59023,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-new-jersey"
+  },
+  {
+    "id": "marinemax-inc-us-20",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Stuart",
+    "address": "2370 SW Palm City Road, Stuart, Florida 34994",
+    "lat": 27.18544,
+    "lng": -80.25705,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-stuart"
+  },
+  {
+    "id": "marinemax-inc-us-21",
+    "name": "MarineMax Inc.",
+    "country": "US",
+    "city": "Warwick",
+    "address": "1 Masthead Dr, Warwick, Rhode Island 02886",
+    "lat": 41.68517,
+    "lng": -71.44971,
+    "brandKeys": [
+      "galeon"
+    ],
+    "website": "https://www.marinemax.com/",
+    "manufacturerUrl": "https://www.galeon.yachts/dealers/marinemax-rhode-island"
+  },
+  {
+    "id": "marinemax-islamorada-us",
+    "name": "MARINEMAX ISLAMORADA",
+    "country": "US",
+    "city": "Islamorada",
+    "address": "80460 Overseas Hwy, Islamorada, FL 33036",
+    "lat": 24.92366,
+    "lng": -80.62915,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-jacksonville-us",
+    "name": "MARINEMAX JACKSONVILLE",
+    "country": "US",
+    "city": "Jacksonville Beach",
+    "address": "Beach Boulevard, Jacksonville Beach, FL",
+    "lat": 30.28836,
+    "lng": -81.3938,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-jupiter-us",
+    "name": "MARINEMAX JUPITER",
+    "country": "US",
+    "city": "Jupiter",
+    "address": "1095 N Hwy A1A, Jupiter, Florida 33477",
+    "lat": 26.93422,
+    "lng": -80.09421,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-kent-island-us",
+    "name": "MARINEMAX KENT ISLAND",
+    "country": "US",
+    "city": "Grasonville",
+    "address": "448 Kent Narrow Way North, Grasonville, MD",
+    "lat": 38.9594,
+    "lng": -76.19722,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-lake-hopatcong-us",
+    "name": "MARINEMAX LAKE HOPATCONG",
+    "country": "US",
+    "city": "Jefferson Township",
+    "address": "134 Espanong Road, NJ 07849",
+    "lat": 40.96116,
+    "lng": -74.61287,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-lake-lanier-us",
+    "name": "MARINEMAX LAKE LANIER",
+    "country": "US",
+    "city": "Cumming",
+    "address": "1860 Bald Ridge Marina Road, Cumming, GA",
+    "lat": 34.20743,
+    "lng": -84.12982,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-lake-norman-us",
+    "name": "MARINEMAX LAKE NORMAN",
+    "country": "US",
+    "city": "Cornelius",
+    "address": "Cornelius, NC 28031",
+    "lat": 35.48171,
+    "lng": -80.859,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-lake-ozark-us",
+    "name": "MARINEMAX LAKE OZARK",
+    "country": "US",
+    "city": "Lake Ozark",
+    "address": "3070 Bagnell Dam Blvd, Lake Ozark, MO 65049",
+    "lat": 38.1802,
+    "lng": -92.62532,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-lake-wylie-us",
+    "name": "MARINEMAX LAKE WYLIE",
+    "country": "US",
+    "city": "York County",
+    "address": "310 Blucher Circle, Lake Wylie, SC 29710",
+    "lat": 35.11079,
+    "lng": -81.04115,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-miami-us",
+    "name": "MARINEMAX MIAMI",
+    "country": "US",
+    "city": "Miami",
+    "address": "700 NE 79th Street Miami, Florida 33138",
+    "lat": 25.84728,
+    "lng": -80.18222,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-naples-us",
+    "name": "MARINEMAX NAPLES",
+    "country": "US",
+    "city": "Naples",
+    "address": "1146 6th Avenue South, Naples, FL 34102",
+    "lat": 26.14124,
+    "lng": -81.79149,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-nisswa-us",
+    "name": "MARINEMAX NISSWA",
+    "country": "US",
+    "city": "Nisswa",
+    "address": "24238 Smiley Road, Nisswa, MN 56468",
+    "lat": 46.50361,
+    "lng": -94.29759,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-norwalk-us",
+    "name": "MARINEMAX NORWALK",
+    "country": "US",
+    "city": "Norwalk",
+    "address": "130 Water Street, Norwalk, CT 06854",
+    "lat": 41.09558,
+    "lng": -73.41434,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-ocean-reef-us",
+    "name": "MARINEMAX OCEAN REEF",
+    "country": "US",
+    "city": "Monroe County",
+    "address": "2 Fishing Village Drive Key Largo, FL 33037",
+    "lat": 25.14117,
+    "lng": -80.40511,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-ocean-view-us",
+    "name": "MARINEMAX OCEAN VIEW",
+    "country": "US",
+    "city": "Dennis Township",
+    "address": "2602 Shore Road, Ocean View, NJ",
+    "lat": 39.18311,
+    "lng": -74.7268,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-osage-beach-us",
+    "name": "MARINEMAX OSAGE BEACH",
+    "country": "US",
+    "city": "Osage Beach",
+    "address": "4543 Osage Beach Parkway, MO 65065",
+    "lat": 38.14706,
+    "lng": -92.62208,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-palm-beach-us",
+    "name": "MARINEMAX PALM BEACH",
+    "country": "US",
+    "city": "North Palm Beach",
+    "address": "2361 PGA Boulevard Palm Beach Gardens, FL",
+    "lat": 26.8447,
+    "lng": -80.06825,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-panama-city-beach-us",
+    "name": "MARINEMAX PANAMA CITY BEACH",
+    "country": "US",
+    "city": "Panama City Beach",
+    "address": "3605 Thomas Drive, FL 32408",
+    "lat": 30.14465,
+    "lng": -85.74801,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-pensacola-us",
+    "name": "MARINEMAX PENSACOLA",
+    "country": "US",
+    "city": "Pensacola",
+    "address": "1901 Cypress St, Pensacola, FL 32502",
+    "lat": 30.40257,
+    "lng": -87.24024,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-pompano-us",
+    "name": "MARINEMAX POMPANO",
+    "country": "US",
+    "city": "Pompano Beach",
+    "address": "700 South Federal Highway Pompano Beach, FL",
+    "lat": 26.22489,
+    "lng": -80.10301,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-rogers-us",
+    "name": "MARINEMAX ROGERS",
+    "country": "US",
+    "city": "Rogers",
+    "address": "20300 County Road 81, Rogers, MN 55374",
+    "lat": 45.18146,
+    "lng": -93.53842,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-sarasota-us",
+    "name": "MARINEMAX SARASOTA",
+    "country": "US",
+    "city": "Sarasota",
+    "address": "1601 Ken Thompson Parkway, Sarasota, FL 34236",
+    "lat": 27.33262,
+    "lng": -82.57958,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-savannah-us",
+    "name": "MARINEMAX SAVANNAH",
+    "country": "US",
+    "city": "Thunderbolt",
+    "address": "3518 Old Tybee Road, Thunderbolt, GA 31410",
+    "lat": 32.03354,
+    "lng": -81.04983,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-somers-point-us",
+    "name": "MARINEMAX SOMERS POINT",
+    "country": "US",
+    "city": "Somers Point",
+    "address": "600 Bay Avenue, Somers Point, NJ 08244",
+    "lat": 39.31467,
+    "lng": -74.59023,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-st-petersburg-us",
+    "name": "MARINEMAX ST. PETERSBURG",
+    "country": "US",
+    "city": "Saint Petersburg",
+    "address": "6810 Gulfport Blvd S, St. Petersburg, FL",
+    "lat": 27.77123,
+    "lng": -82.63403,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-stuart-us",
+    "name": "MARINEMAX STUART",
+    "country": "US",
+    "city": "Stuart",
+    "address": "2370 SW Palm City Road Stuart, Florida 34994",
+    "lat": 27.1776,
+    "lng": -80.25719,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-venice-us",
+    "name": "MARINEMAX VENICE",
+    "country": "US",
+    "city": "Venice",
+    "address": "1485 South Tamiami Trail, Venice, FL 34285",
+    "lat": 27.09515,
+    "lng": -82.44433,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-wakefield-us",
+    "name": "MARINEMAX WAKEFIELD",
+    "country": "US",
+    "city": "South Kingstown",
+    "address": "362 Pond St, Wakefield, RI 02879",
+    "lat": 41.42696,
+    "lng": -71.5005,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-west-palm-beach-us",
+    "name": "MARINEMAX WEST PALM BEACH",
+    "country": "US",
+    "city": "West Palm Beach",
+    "address": "251 Banyan Blvd, West Palm Beach, FL 33401",
+    "lat": 26.7144,
+    "lng": -80.05126,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-westbrook-us",
+    "name": "MARINEMAX WESTBROOK",
+    "country": "US",
+    "city": "Westbrook",
+    "address": "627 Boston Post Road, Westbrook, CT 06498",
+    "lat": 41.27959,
+    "lng": -72.46035,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-wrightsville-beach-us",
+    "name": "MARINEMAX WRIGHTSVILLE BEACH",
+    "country": "US",
+    "city": "Wrightsville Beach",
+    "address": "130 Short Street, NC 28480",
+    "lat": 34.2157,
+    "lng": -77.81194,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "marinemax-yacht-center-us",
+    "name": "MARINEMAX YACHT CENTER",
+    "country": "US",
+    "city": "Pompano Beach",
+    "address": "750 Federal Highway, Pompano Beach, FL",
+    "lat": 26.23852,
+    "lng": -80.10281,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://marinemax.com/"
+  },
+  {
+    "id": "sandy-hook-yachts-destin-us",
+    "name": "Sandy Hook Yachts (Destin)",
+    "country": "US",
+    "city": "Destin",
+    "address": "214 Harbor Blvd, Destin, FL 32541",
+    "lat": 30.39471,
+    "lng": -86.50737,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.sandyhookyachts.com/"
+  },
+  {
+    "id": "sandy-hook-yachts-jersey-city-us",
+    "name": "Sandy Hook Yachts (Jersey City)",
+    "country": "US",
+    "city": "Jersey City",
+    "address": "Liberty Landing Marina, Jersey City, NJ",
+    "lat": 40.71049,
+    "lng": -74.04396,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.sandyhookyachts.com/"
+  },
+  {
+    "id": "sandy-hook-yachts-naples-us",
+    "name": "Sandy Hook Yachts (Naples)",
+    "country": "US",
+    "city": "Naples",
+    "address": "1312 5th Ave S, Naples, FL 34102",
+    "lat": 26.14074,
+    "lng": -81.78793,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.sandyhookyachts.com/"
+  },
+  {
+    "id": "sandy-hook-yachts-sea-bright-us",
+    "name": "Sandy Hook Yachts (Sea Bright)",
+    "country": "US",
+    "city": "Sea Bright",
+    "address": "1300 Ocean Ave, Sea Bright, NJ 07760",
+    "lat": 40.37958,
+    "lng": -73.97455,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.sandyhookyachts.com/"
+  },
+  {
+    "id": "sandy-hook-yachts-tierra-verde-us",
+    "name": "Sandy Hook Yachts (Tierra Verde)",
+    "country": "US",
+    "city": "Tierra Verde",
+    "address": "200 Madonna Blvd, Tierra Verde, FL 33715",
+    "lat": 27.69051,
+    "lng": -82.72469,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://www.sandyhookyachts.com/"
+  },
+  {
+    "id": "silver-seas-newport-beach-us",
+    "name": "SILVER SEAS NEWPORT BEACH",
+    "country": "US",
+    "city": "Newport Beach",
+    "address": "301 Shipyard Way Newport Beach, CA",
+    "lat": 33.61322,
+    "lng": -117.92712,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://silverseasyachts.com/"
+  },
+  {
+    "id": "silver-seas-san-diego-us",
+    "name": "SILVER SEAS SAN DIEGO",
+    "country": "US",
+    "city": "San Diego",
+    "address": "2385 Shelter Island Drive San Diego, CA",
+    "lat": 32.71882,
+    "lng": -117.22553,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://silverseasyachts.com/"
+  },
+  {
+    "id": "silver-seas-sausalito-us",
+    "name": "SILVER SEAS SAUSALITO",
+    "country": "US",
+    "city": "Sausalito",
+    "address": "300 Harbor Drive Sausalito, CA 94965",
+    "lat": 37.86846,
+    "lng": -122.49839,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://silverseasyachts.com/"
+  },
+  {
+    "id": "silver-seas-seattle-us",
+    "name": "SILVER SEAS SEATTLE",
+    "country": "US",
+    "city": "Seattle",
+    "address": "901 Fairview Ave N. Seattle, WA 98109",
+    "lat": 47.62758,
+    "lng": -122.33396,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://silverseasyachts.com/"
+  },
+  {
+    "id": "skipperbud-s-belle-maer-us",
+    "name": "SkipperBud's Belle Maer",
+    "country": "US",
+    "city": "Harrison Township",
+    "address": "Harrison Twp., MI 48045",
+    "lat": 42.58862,
+    "lng": -82.82171,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://skipperbuds.com/"
+  },
+  {
+    "id": "skipperbud-s-grand-haven-us",
+    "name": "SkipperBud's Grand Haven",
+    "country": "US",
+    "city": "Grand Haven",
+    "address": "11 Harbor Island Drive, MI 49417",
+    "lat": 43.07231,
+    "lng": -86.21796,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://skipperbuds.com/"
+  },
+  {
+    "id": "skipperbud-s-marina-del-isle-us",
+    "name": "SkipperBud's Marina Del Isle",
+    "country": "US",
+    "city": "Marblehead",
+    "address": "Marblehead, OH 43440",
+    "lat": 41.54033,
+    "lng": -82.73546,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://skipperbuds.com/"
+  },
+  {
+    "id": "skipperbud-s-north-point-us",
+    "name": "SkipperBud's North Point",
+    "country": "US",
+    "city": "Winthrop Harbor",
+    "address": "Winthrop Harbor, IL 60096",
+    "lat": 42.47893,
+    "lng": -87.82385,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://skipperbuds.com/"
+  },
+  {
+    "id": "skipperbud-s-pewaukee-us",
+    "name": "SkipperBud's Pewaukee",
+    "country": "US",
+    "city": "Village of Pewaukee",
+    "address": "1030 Silvernail Road, WI 53072",
+    "lat": 43.04518,
+    "lng": -88.24282,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://skipperbuds.com/"
+  },
+  {
+    "id": "skipperbud-s-sturgeon-bay-us",
+    "name": "SkipperBud's Sturgeon Bay",
+    "country": "US",
+    "city": "Sturgeon Bay",
+    "address": "705 Quarterdeck Lane, WI 54235",
+    "lat": 44.82134,
+    "lng": -87.37248,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://skipperbuds.com/"
+  },
+  {
+    "id": "nordica-sur-uy",
+    "name": "NORDICA SUR",
+    "country": "UY",
+    "city": "Ciudad de la Costa",
+    "address": "Av de las Americas 4916, Montevideo",
+    "lat": -34.87077,
+    "lng": -56.02939,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://nordicasur.com.uy/"
+  },
+  {
+    "id": "tam-son-yachting-vn",
+    "name": "TAM SON YACHTING",
+    "country": "VN",
+    "city": "Ho Chi Minh City",
+    "address": "Harbour View Building, Ho Chi Minh City",
+    "lat": 10.77373,
+    "lng": 106.7166,
+    "brandKeys": [
+      "saxdor"
+    ],
+    "website": "https://tamsonyachting.com/"
+  },
+  {
+    "id": "yachting-vietnam-vn",
+    "name": "Yachting Vietnam",
+    "country": "VN",
+    "city": "Ho Chi Minh City",
+    "address": "33/1A2 Đ. Đặng Văn Ngữ, Hồ Chí Minh",
+    "lat": 10.77373,
+    "lng": 106.7166,
+    "brandKeys": [
+      "parker"
+    ]
+  },
+  {
+    "id": "yachting-vietnam-vn-2",
+    "name": "Yachting Vietnam",
+    "country": "VN",
+    "city": "Ho Chi Minh City",
+    "address": "Ho Chi Minh City",
+    "lat": 10.77373,
+    "lng": 106.7166,
+    "brandKeys": [
+      "de-antonio"
+    ],
+    "website": "https://yachtingvietnam.com/"
   }
 ]
