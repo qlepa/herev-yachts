@@ -346,7 +346,7 @@ przed deployem produkcji — do włączenia w ustawieniach repo.
 Definition of Done w `CLAUDE.md` dostaje jeden wiersz: „Testy wg macierzy
 w `docs/testing-strategy.md` §7; `pnpm verify` zielone”.
 
-## 8. Plan wdrożenia — jeden krok = jeden PR
+## 8. Plan wdrożenia — jeden krok = jeden commit
 
 **PR T1 — fundament + dziury jednostkowe** ✅ 2026-10-27 (zero nowych
 zależności)

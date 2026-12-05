@@ -4,7 +4,7 @@ Static lead-gen site: premium yachts, 5 brands, a network of hundreds
 of showrooms, leads routed to dealers via Pipedrive. Product
 priorities: SEO, premium visual quality, media performance.
 
-Details on demand: `docs/backlog-mvp.md` (work plan),
+Details on demand: `docs/backlog.md` (work plan, stages A/B/C),
 `docs/launch-checklist.md` (everything to do before go-live — append new items there),
 `docs/demo-decisions.md` (product decisions taken without the client — log every new one there),
 `docs/cms-plan.md` (CMS migration plan + progress tracker — read first

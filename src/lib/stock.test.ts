@@ -5,7 +5,7 @@ import { getTranslations } from './i18n-strings';
 import { LOCALES } from './i18n';
 
 // Runs on the real `stock` collection — these are the business rules of
-// the "available now" listing (docs/backlog-mvp.md, docs/cms-plan.md D14/D15).
+// the "available now" listing (docs/backlog.md, docs/cms-plan.md D14/D15).
 describe('stock', () => {
   test('listing = published, unsold units of that locale, newest first', async () => {
     const all = await getCollection('stock');

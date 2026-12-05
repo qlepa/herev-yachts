@@ -6,14 +6,14 @@ na produkcji.
 
 **Jak korzystać z tego pliku (każda sesja):** zacznij od sekcji „Stan”.
 Po pracy odhacz zadania, zaktualizuj „Stan” i dopisz wpis do „Dziennika”.
-Jeden krok = jeden PR (zasady w `CLAUDE.md`).
+Jeden krok = jeden commit na master (zasady w `CLAUDE.md`).
 
 ## Stan
 
 - **Bieżący krok:** 9.3a — kod zrobiony (2026-10-14); do zamknięcia: filtr
   webhooka + test Strony głównej w Studio (Tomasz)
 - **Następna akcja:** 9.3b (pozostałe strony)
-- **Otwarte z 9.1:** domena `cms.herev.com` (czeka na klienta), powiadomienia
+- **Otwarte z 9.1:** domena `cms.herev.com` (etap C, przy starcie), powiadomienia
   Vercela o nieudanym buildzie, test podglądu w Safari
 - **Blokery:** brak
 - **Ostatnia aktualizacja:** 2026-11-20 (9.3c — kod)
@@ -44,7 +44,7 @@ Jeden krok = jeden PR (zasady w `CLAUDE.md`).
 
 - [ ] `README-CONTENT.md` przestaje obowiązywać po krokach 9.4–9.5 (zespół
       treści przechodzi z plików na CMS). Zmiana kontraktu — wymaga zgody
-      i uprzedzenia klienta.
+      Tomasza (klient dowiaduje się na pokazie).
 - [x] Krok 5 backlogu: `output: 'static'` + adapter (endpointy z
       `prerender = false`) zamiast `output: 'server'` — strony zostają statyczne
       (**tak**, 2026-10-26; zrobione razem z `/api/lead`).
@@ -405,7 +405,7 @@ Kryteria wyjścia:
       `src/assets/{yachts,brands,stock,site}`, nieużywane helpery
       w `src/lib/images.ts`, dane w `src/lib/i18n-strings.ts`;
       `README-CONTENT.md` → przewodnik (po zgodzie)
-- [ ] Aktualizacja `CLAUDE.md`, `docs/backlog-mvp.md`,
+- [ ] Aktualizacja `CLAUDE.md`, `docs/backlog.md`,
       `docs/agency_handover.md`, `docs/integrations.md`,
       `docs/sanity-setup.md`
 - [ ] Scenariusz akceptacyjny z osobą od treści: zmiana tekstu, podmiana
